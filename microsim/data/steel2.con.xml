@@ -1,0 +1,45 @@
+<connections>
+  <connection from="240215422" to="240212325_pre" fromLane="0" toLane="0"/>
+  <connection from="240215422" to="240212325_pre" fromLane="1" toLane="1"/>
+  <connection from="240215422" to="240212325_pre" fromLane="2" toLane="2"/>
+  <connection from="240212325_pre" to="240212325_post" fromLane="0" toLane="1"/>
+  <connection from="240212325_pre" to="240212325_post" fromLane="1" toLane="2"/>
+  <connection from="240212325_pre" to="240212325_post" fromLane="2" toLane="3"/>
+  <connection from="525722666#0" to="kilby_onramp" fromLane="0" toLane="0"/>
+  <connection from="525722666#0" to="31800165" fromLane="0" toLane="0"/>
+  <connection from="525722666#0" to="31800165" fromLane="1" toLane="1"/>
+  <connection from="kilby_onramp" to="240212325_post" fromLane="0" toLane="0"/>
+  <connection from="1370476779#2" to="761354581_pre" fromLane="0" toLane="0"/>
+  <connection from="1370476779#2" to="761354581_pre" fromLane="1" toLane="1"/>
+  <connection from="162240672" to="offramp_wb_slip" fromLane="0" toLane="0"/>
+  <connection from="162240672" to="offramp_eb_merge" fromLane="1" toLane="0"/>
+  <connection from="offramp_wb_slip" to="-1370476779#2" fromLane="0" toLane="0"/>
+  <connection from="761354581_pre" to="761354581" fromLane="0" toLane="0"/>
+  <connection from="761354581_pre" to="761354581" fromLane="1" toLane="1"/>
+  <connection from="offramp_eb_merge" to="761354581" fromLane="0" toLane="2"/>
+  <!-- ALL 3 EB lanes go straight through cleanly (no weave!), lane 2 also serves the tiny 55 vph local left to Mountainview -->
+  <connection from="761354581" to="8113984#0" fromLane="0" toLane="0"/>
+  <connection from="761354581" to="1359237928" fromLane="0" toLane="0"/>
+  <connection from="761354581" to="1359237928" fromLane="1" toLane="1"/>
+  <connection from="761354581" to="1359237928" fromLane="2" toLane="2"/>
+  <connection from="761354581" to="24177019#0" fromLane="2" toLane="0"/>
+  <connection from="-1359237928" to="24177019#0" fromLane="0" toLane="0"/>
+  <connection from="-1359237928" to="-761354576" fromLane="0" toLane="0"/>
+  <connection from="-1359237928" to="-761354576" fromLane="1" toLane="1"/>
+  <connection from="-1359237928" to="8113984#0" fromLane="2" toLane="0"/>
+  <connection from="-8113984#6" to="wald_eb_slip" fromLane="0" toLane="0"/>
+  <connection from="-8113984#6" to="wald_nb_entry" fromLane="1" toLane="0"/>
+  <connection from="-8113984#6" to="wald_nb_entry" fromLane="1" toLane="1"/>
+  <connection from="wald_nb_entry" to="24177019#0" fromLane="0" toLane="0"/>
+  <connection from="wald_nb_entry" to="-761354576" fromLane="1" toLane="1"/>
+  <connection from="-24177019#2" to="-761354576" fromLane="0" toLane="0"/>
+  <connection from="-24177019#2" to="8113984#0" fromLane="0" toLane="0"/>
+  <connection from="-24177019#2" to="1359237928" fromLane="1" toLane="1"/>
+  <connection from="wald_eb_slip" to="119667229" fromLane="0" toLane="0"/>
+  <connection from="1359237928" to="119667229" fromLane="0" toLane="0"/>
+  <connection from="1359237928" to="119667229" fromLane="1" toLane="1"/>
+  <connection from="1359237928" to="119667229" fromLane="2" toLane="2"/>
+  <connection from="119667229" to="525722666#0" fromLane="0" toLane="0"/>
+  <connection from="119667229" to="525722666#0" fromLane="1" toLane="0"/>
+  <connection from="119667229" to="525722666#0" fromLane="2" toLane="1"/>
+</connections>

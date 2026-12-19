@@ -1,0 +1,22 @@
+# Python & uv
+.venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+
+# Regenerable offline base64 monoliths & scratch HTML previews
+nyack_uptown_gateway_policy_brief*.html
+inline_*.html
+
+# Duplicate visuals folder (canonical web assets live in web/assets/)
+visuals/
+
+# Raw SUMO XML logs/routes (regenerable; summary JSONs are tracked!)
+microsim/results/*.xml
+microsim/data/*_patch.*.xml
+
+# Legacy pre-AM/PM trajectory files (replaced by *_am.json and *_pm.json)
+web/sim_data/corridor_baseline.json
+web/sim_data/corridor_option_a.json
+web/sim_data/corridor_option_b.json
+web/sim_data/corridor_3rb.json

@@ -1,0 +1,82 @@
+{
+  "corridor_baseline": {
+    "id": "corridor_baseline",
+    "label": "Today (Baseline Signals)",
+    "avg_delay_s": 755.6,
+    "served_local": 1992,
+    "unfinished_local": 288,
+    "peak_queue": 223,
+    "co2_kg_hr": 3055.0,
+    "kilby_veh_hr": 0,
+    "kilby_avg_mph": 0.0,
+    "groups": {
+      "high_ave": 166.8,
+      "other_local": 634.0,
+      "to_i287_ramp": 1572.3,
+      "corridor_59_9w": 717.9,
+      "us9w_thru": 1502.2,
+      "i87_offramp": 972.6,
+      "waldron_nb": 2815.2
+    }
+  },
+  "corridor_option_a": {
+    "id": "corridor_option_a",
+    "label": "Option A: Dutch Signal + Kilby",
+    "avg_delay_s": 489.8,
+    "served_local": 2619,
+    "unfinished_local": 211,
+    "peak_queue": 109,
+    "co2_kg_hr": 2369.0,
+    "kilby_veh_hr": 431,
+    "kilby_avg_mph": 36.0,
+    "groups": {
+      "waldron_nb": 38.2,
+      "high_ave": 129.9,
+      "i87_offramp": 966.2,
+      "other_local": 340.3,
+      "to_i287_ramp": 634.4,
+      "corridor_59_9w": 571.5,
+      "us9w_thru": 918.4
+    }
+  },
+  "corridor_option_b": {
+    "id": "corridor_option_b",
+    "label": "Option B: Exit 11 RB + Kilby",
+    "avg_delay_s": 276.1,
+    "served_local": 2925,
+    "unfinished_local": 199,
+    "peak_queue": 135,
+    "co2_kg_hr": 2564.0,
+    "kilby_veh_hr": 593,
+    "kilby_avg_mph": 35.6,
+    "groups": {
+      "waldron_nb": 52.5,
+      "high_ave": 170.3,
+      "other_local": 372.3,
+      "i87_offramp": 102.4,
+      "corridor_59_9w": 502.1,
+      "to_i287_ramp": 33.5,
+      "us9w_thru": 1574.0
+    }
+  },
+  "corridor_3rb": {
+    "id": "corridor_3rb",
+    "label": "3-Roundabout Corridor (Exit 11 + 9W)",
+    "avg_delay_s": 48.2,
+    "served_local": 3385,
+    "unfinished_local": 185,
+    "peak_queue": 107,
+    "co2_kg_hr": 1602.0,
+    "kilby_veh_hr": 537,
+    "kilby_avg_mph": 35.6,
+    "groups": {
+      "high_ave": 13.7,
+      "us9w_thru": 17.1,
+      "other_local": 39.3,
+      "i87_offramp": 54.3,
+      "waldron_nb": 56.4,
+      "corridor_59_9w": 60.7,
+      "to_i287_ramp": 67.6
+    }
+  }
+}

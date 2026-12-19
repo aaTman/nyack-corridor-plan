@@ -1,0 +1,18 @@
+{
+  "id": "steelman2_protected_signal",
+  "done": 2989,
+  "trapped": 155,
+  "all_delay_s": 92.4,
+  "ny59eb_thru_s": 92.6,
+  "eb_to_i287_s": 154.8,
+  "ny59wb_thru_s": 19.5,
+  "offramp_s": 164.4,
+  "offramp_n": 491,
+  "wald_right_s": 13.5,
+  "wald_right_n": 138,
+  "wald_left_thru_s": 32.4,
+  "wald_left_thru_n": 115,
+  "mtn_s": 42.2,
+  "peak_local_q": 72,
+  "co2_kg_hr": 1724.9
+}

@@ -1,0 +1,18 @@
+{
+  "id": "steelman_4leg_signal",
+  "done": 2433,
+  "trapped": 132,
+  "all_delay_s": 122.3,
+  "ny59eb_thru_s": 318.1,
+  "eb_to_i287_s": 213.2,
+  "ny59wb_thru_s": 13.5,
+  "offramp_s": 204.2,
+  "offramp_n": 498,
+  "wald_right_s": 9.0,
+  "wald_right_n": 138,
+  "wald_left_thru_s": 31.8,
+  "wald_left_thru_n": 115,
+  "mtn_s": 36.6,
+  "peak_local_q": 77,
+  "co2_kg_hr": 1555.8
+}

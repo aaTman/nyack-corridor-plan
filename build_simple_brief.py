@@ -1,0 +1,664 @@
+"""Archive the detailed technical brief as advanced.html and generate a crisp, plain-English policymaker edition as index.html."""
+import base64
+import pathlib
+import shutil
+
+PLAN_DIR = pathlib.Path(__file__).resolve().parent
+WEB_DIR = PLAN_DIR / "web"
+VIZ_DIR = PLAN_DIR / "visuals"
+
+
+def b64_png(p: pathlib.Path) -> str:
+    return "data:image/png;base64," + base64.b64encode(p.read_bytes()).decode()
+
+
+def b64_mp4(p: pathlib.Path) -> str:
+    return "data:video/mp4;base64," + base64.b64encode(p.read_bytes()).decode()
+
+
+def render_simple_html(asset_fn, video_fn, include_adv_link: bool = True) -> str:
+    img_rb = asset_fn(VIZ_DIR / "phase2_2x1_roundabout_mockup.png")
+    img_dutch = asset_fn(VIZ_DIR / "dutch_protected_signal_mockup.png")
+    img_sp1 = asset_fn(VIZ_DIR / "siteplan_1_roundabout_real_aerial.png")
+    img_clt = asset_fn(VIZ_DIR / "siteplan_2_clt_before_after.png")
+    img_wall = asset_fn(VIZ_DIR / "siteplan_3_noise_barrier_real_aerial.png")
+    img_kilby_9w = asset_fn(VIZ_DIR / "kilby_and_9w_corridor_detail.png")
+    vid_base_rb = video_fn(VIZ_DIR / "nyack_sumo_rush_hour.mp4")
+    vid_a_vs_b = video_fn(VIZ_DIR / "nyack_sumo_dutch_vs_roundabout.mp4")
+
+    sim_embed = (
+        """    <h3>Explore the Live Interactive Traffic Simulation Map</h3>
+    <p>Pan and zoom freely across the entire corridor—from Exit 11 and the <strong>Kilby Street Thruway on-ramp</strong> all the way east to <strong>Route 59 &amp; US-9W</strong> and <strong>High Avenue &amp; US-9W</strong>. Switch between all four modeled designs live, scrub peak-hour time, and jump directly to any intersection.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 12px;">
+      <a href="sim.html" target="_blank" style="background:#003A70;color:#fff;padding:8px 14px;border-radius:7px;font-size:13.5px;font-weight:700;text-decoration:none;">Open Full-Screen Interactive Map &nearr;</a>
+      <a href="sim.html?period=pm&amp;scen=corridor_3rb" target="_blank" style="background:#d97706;color:#fff;padding:8px 13px;border-radius:7px;font-size:13px;font-weight:700;text-decoration:none;">PM Evening Peak (5:30 PM) &rarr;</a>
+      <a href="sim.html?view=kilby&amp;scen=corridor_3rb" target="_blank" style="background:#0367A6;color:#fff;padding:8px 13px;border-radius:7px;font-size:13px;font-weight:600;text-decoration:none;">Kilby St On-Ramp &rarr;</a>
+      <a href="sim.html?view=rt59_9w&amp;scen=corridor_3rb" target="_blank" style="background:#4B7D43;color:#fff;padding:8px 13px;border-radius:7px;font-size:13px;font-weight:600;text-decoration:none;">RT 59 &amp; US-9W &rarr;</a>
+      <a href="sim.html?view=downtown&amp;scen=corridor_3rb" target="_blank" style="background:#264653;color:#fff;padding:8px 13px;border-radius:7px;font-size:13px;font-weight:600;text-decoration:none;">Downtown Main St &rarr;</a>
+    </div>
+    <div style="border:2px solid #003A70;border-radius:10px;overflow:hidden;background:#0b131e;margin-bottom:18px;">
+      <iframe src="sim.html?embed=1" title="Interactive Nyack Route 59 and US-9W SUMO Traffic Simulation" style="width:100%;height:560px;border:0;display:block;" loading="lazy"></iframe>
+    </div>"""
+        if include_adv_link
+        else ""
+    )
+
+    adv_banner = (
+        '<div class="adv-link">Looking for full traffic counts, all 8 simulation runs, and acoustic calculations? '
+        '<a href="advanced.html">View the Technical Edition &rarr;</a></div>'
+        if include_adv_link
+        else ""
+    )
+
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Reimagining Nyack’s Route 59 Gateway — Policy Brief</title>
+<link rel="stylesheet" href="https://use.typekit.net/hsy6fny.css"/>
+<style>
+  :root {{
+    --nyack-navy: #003A70;
+    --nyack-deep: #033859;
+    --nyack-slate: #264653;
+    --nyack-blue: #0367A6;
+    --nyack-green: #4B7D43;
+    --nyack-gold: #E7A632;
+    --nyack-cream: #f8f6f2;
+    --nyack-crimson: #9E0909;
+    --ink: #1a202c;
+    --muted: #525d68;
+    --border: #dde3e8;
+  }}
+  * {{ box-sizing: border-box; }}
+  body {{
+    margin: 0;
+    background: var(--nyack-cream);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.65;
+    font-size: 16px;
+  }}
+  h1, h2, h3 {{ font-family: "ivypresto-headline", Georgia, "Times New Roman", serif; }}
+  header {{
+    background: linear-gradient(135deg, var(--nyack-navy) 0%, var(--nyack-deep) 55%, var(--nyack-slate) 100%);
+    color: #fff;
+    border-bottom: 6px solid var(--nyack-gold);
+    padding: 44px 24px 58px;
+  }}
+  .container {{ max-width: 960px; margin: 0 auto; }}
+  header h1 {{
+    font-size: 38px;
+    line-height: 1.15;
+    margin: 0 0 12px;
+    font-weight: 700;
+  }}
+  header p.lead {{
+    font-size: 17px;
+    color: #dcebf7;
+    max-width: 760px;
+    margin: 0;
+  }}
+  main {{ padding: 30px 24px 56px; }}
+  .kpi-row {{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-top: -56px;
+    margin-bottom: 26px;
+  }}
+  .kpi {{
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px 18px;
+    box-shadow: 0 6px 20px rgba(0,58,112,0.10);
+    border-top: 4px solid var(--nyack-blue);
+  }}
+  .kpi.green {{ border-top-color: var(--nyack-green); }}
+  .kpi.gold {{ border-top-color: var(--nyack-gold); }}
+  .kpi.crimson {{ border-top-color: var(--nyack-crimson); }}
+  .kpi .lbl {{ font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 700; }}
+  .kpi .val {{ font-family: "ivypresto-headline", Georgia, serif; font-size: 25px; font-weight: 700; color: var(--nyack-navy); margin: 4px 0; }}
+  .kpi .sub {{ font-size: 12.5px; color: var(--muted); line-height: 1.35; }}
+
+  section.card {{
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px 30px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+  }}
+  .sec-head {{
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 2px solid var(--nyack-cream);
+    padding-bottom: 10px;
+    margin-bottom: 16px;
+    gap: 12px;
+    flex-wrap: wrap;
+  }}
+  .sec-head h2 {{ margin: 0; font-size: 26px; color: var(--nyack-navy); }}
+  h3 {{ color: var(--nyack-navy); font-size: 19px; margin: 22px 0 8px; }}
+  p {{ margin: 0 0 14px; }}
+  ul {{ margin: 8px 0 16px; padding-left: 20px; }}
+  li {{ margin-bottom: 7px; }}
+
+  .callout {{
+    background: #f4f8fb;
+    border-left: 4px solid var(--nyack-blue);
+    padding: 15px 18px;
+    border-radius: 0 8px 8px 0;
+    margin: 16px 0;
+    font-size: 15px;
+  }}
+  .callout.green {{ background: #f2f8f3; border-left-color: var(--nyack-green); }}
+  .callout.gold {{ background: #fdf8ee; border-left-color: var(--nyack-gold); }}
+  .callout.crimson {{ background: #fdf3f3; border-left-color: var(--nyack-crimson); }}
+
+  figure {{
+    margin: 18px 0;
+    background: var(--nyack-cream);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }}
+  figure img, figure video {{
+    width: 100%;
+    height: auto;
+    display: block;
+    background: #0e151e;
+  }}
+  figcaption {{
+    padding: 12px 16px;
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.45;
+  }}
+  figcaption strong {{ color: var(--nyack-navy); }}
+
+  .table-wrap {{
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin: 14px 0;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+  }}
+  table {{
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0;
+    font-size: 14px;
+  }}
+  th, td {{
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: top;
+  }}
+  tr:last-child td {{ border-bottom: none; }}
+  th {{
+    background: var(--nyack-navy);
+    color: #fff;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }}
+  tr:nth-child(even) td {{ background: #fafbfd; }}
+  .badge {{
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #fff;
+    white-space: nowrap;
+  }}
+  .bg-f {{ background: var(--nyack-crimson); }}
+  .bg-b {{ background: var(--nyack-blue); }}
+  .bg-a {{ background: var(--nyack-green); }}
+
+  .grid-2 {{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 8px;
+  }}
+  .pill-box {{
+    background: var(--nyack-cream);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 18px;
+  }}
+  .pill-box h3 {{ margin-top: 0; font-size: 17px; }}
+
+  .adv-link {{
+    background: #eef4fa;
+    border: 1px solid #c9dceb;
+    border-radius: 10px;
+    padding: 14px 18px;
+    text-align: center;
+    font-size: 14.5px;
+    color: var(--nyack-navy);
+    margin-top: 8px;
+  }}
+  .adv-link a {{
+    color: var(--nyack-blue);
+    font-weight: 700;
+    text-decoration: none;
+  }}
+  .adv-link a:hover {{ text-decoration: underline; }}
+
+  footer {{
+    background: var(--nyack-deep);
+    color: #c8dceb;
+    padding: 22px;
+    font-size: 13px;
+    text-align: center;
+  }}
+  footer a {{ color: #e9c46a; }}
+  @media (max-width: 720px) {{
+    .kpi-row {{ grid-template-columns: repeat(2, 1fr); margin-top: 0; }}
+    .grid-2 {{ grid-template-columns: 1fr; }}
+    header h1 {{ font-size: 28px; }}
+    section.card {{ padding: 20px 18px; }}
+  }}
+</style>
+</head>
+<body>
+<header>
+  <div class="container">
+    <h1>A Safer, Quieter, More Walkable Route 59 Gateway for Nyack</h1>
+    <p class="lead">A practical plan to remove a dangerous highway left turn, build permanently affordable neighborhood homes, and shield hillside streets from Thruway noise—designed to fit directly into Nyack’s Uptown Gateway planning effort.</p>
+  </div>
+</header>
+
+<main class="container">
+  <div class="kpi-row">
+    <div class="kpi">
+      <div class="lbl">Safer Highway Access</div>
+      <div class="val">7,084 cars/day</div>
+      <div class="sub">Moved off a dangerous left turn onto a simple right-hand ramp</div>
+    </div>
+    <div class="kpi green">
+      <div class="lbl">Less Traffic &amp; Smog</div>
+      <div class="val">Up to 82% less wait</div>
+      <div class="sub">Rush-hour queues drop from 149 cars to 20; emissions fall 42%</div>
+    </div>
+    <div class="kpi gold">
+      <div class="lbl">New Village Homes</div>
+      <div class="val">130–185 homes</div>
+      <div class="sub">Walkable cottage courts &amp; mixed-use rentals kept affordable for good</div>
+    </div>
+    <div class="kpi crimson">
+      <div class="lbl">Quieter Hillside</div>
+      <div class="val">Half as loud</div>
+      <div class="sub">A hillside sound wall protects Upper Depew, Lawrence, Dickinson &amp; the Middle School</div>
+    </div>
+  </div>
+
+  <!-- BIG IDEA -->
+  <section class="card">
+    <div class="sec-head">
+      <h2>The Big Idea: Fix Three Problems Together</h2>
+    </div>
+    <p>Right now, entering Nyack from the west along <strong>Route 59 near Exit 11</strong> feels like a highway strip, not a Hudson River village. Every day, more than <strong>7,000 drivers cut left across Route 59</strong> to reach the Thruway ramp at Mountainview Avenue, backing up traffic and risking serious crashes. Meanwhile, sprawling parking lots sit underused along Route 59, and <strong>115,000+ daily Thruway vehicles</strong> roar up the hillside into residential streets and Nyack Middle School.</p>
+    <div class="callout crimson">
+      <strong>Verified Safety Record (Federal FARS &amp; NYS DMV Data):</strong> Between 2010 and 2024, <strong>2 pedestrians were killed</strong> right at the Exit 11 / Mountainview stretch of Route 59 (Nov 2015 near McDonald’s and Feb 2018 directly under the Thruway overpass), with <strong>4 fatalities</strong> along the wider Central Nyack–downtown corridor and <strong>17 fatalities across Rockland County’s Route 59</strong>—<strong>71% of whom were people walking or biking</strong>. In the Village of Nyack alone, State crash data logged <strong>147 injury crashes</strong> in just four years (2021–2024), including <strong>35 crashes involving pedestrians or cyclists</strong>. This documented record strengthens eligibility for federal <em>Safe Streets (SS4A)</em> and <em>Highway Safety (HSIP)</em> grants.
+    </div>
+    <div class="callout green">
+      <strong>Why bundling these three changes unlocks state &amp; federal funding:</strong> Standalone highway sound walls almost never get funded by the State. However, when a sound wall is built as part of a physical highway ramp improvement, federal rules <em>require</em> the State to study and fund noise barriers—allowing Nyack to fix traffic, quiet the hillside, and reclaim nearly 2 acres of prime gateway land in one coordinated project.
+    </div>
+  </section>
+
+  <!-- 1. TRAFFIC -->
+  <section class="card">
+    <div class="sec-head">
+      <h2>1. Fix the Ramp &amp; Reclaim the Gateway Intersection</h2>
+    </div>
+    <p><strong>First, move the I-287 Eastbound on-ramp:</strong> Close the curving ramp at Mountainview Avenue and open a simple, right-hand exit ramp off Route 59 East near Kilby Street that runs gently alongside the Thruway. Drivers heading to the Mario M. Cuomo Bridge no longer have to cross oncoming traffic—and the old ramp becomes a ~2-acre green gateway park next to Old World Food Market. (Downtown Nyack drivers already reach the bridge via Route 9W at Exit 10.)</p>
+    <p><strong>Second, simplify the off-ramp:</strong> Split the I-87 Southbound off-ramp just north of Route 59 so westbound drivers turn right freely without waiting, while eastbound drivers merge smoothly into Route 59.</p>
+    <p><strong>Third, build dedicated bus pull-out lanes with egress tapers:</strong> Every Route 59 bus stop along the corridor—including the Hudson Link, TOR, and Coach USA stops near Waldron Avenue and Old World Food Market—gets a <strong>recessed setback bay with a dedicated merge-out lane for egress</strong>. Buses pull completely out of moving traffic while riders board, then accelerate and re-enter smoothly without blocking through lanes, trapping right-turn traffic, or backing up the gateway intersection.</p>
+
+    <figure>
+      <img src="{img_sp1}" alt="Overview of the ramp relocation and gateway redesign on a real aerial photo of Nyack"/>
+      <figcaption><strong>Corridor Overview:</strong> Remove the dangerous left-turn ramp at Mountainview (red), turn the reclaimed land into a green Gateway Park (green), and open a smooth right-hand highway ramp near Kilby Street (blue).</figcaption>
+    </figure>
+
+    <h3>Two Great Choices for the Route 59 &amp; Waldron Intersection</h3>
+    <p>Once the highway ramps are fixed, Nyack has two proven options for the Route 59 &amp; Waldron Avenue intersection. We tested both in a full rush-hour computer traffic simulation using real State traffic counts. Both include a dedicated right-turn lane for Waldron Avenue neighbors heading east toward downtown or the new highway ramp.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>What Matters Most</th>
+            <th>Today (No Change)</th>
+            <th>Option A: Protected Signal<br/><em>(Lower Cost · Pedestrian First)</em></th>
+            <th>Option B: Modern Roundabout<br/><em>(Fastest Flow · Traffic Calming)</em></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Estimated Cost</strong></td>
+            <td>$0</td>
+            <td><strong>$1.8M – $3.0M</strong> (~3× cheaper)</td>
+            <td>$6.0M – $9.0M (target state/federal grants)</td>
+          </tr>
+          <tr>
+            <td><strong>Average Rush-Hour Wait</strong></td>
+            <td><span class="badge bg-f">Over 3 minutes</span></td>
+            <td><span class="badge bg-b">~1.5 min (50% faster)</span></td>
+            <td><span class="badge bg-a">~34 sec (82% faster)</span></td>
+          </tr>
+          <tr>
+            <td><strong>Cars Backed Up at Peak</strong></td>
+            <td>149 cars</td>
+            <td>72 cars</td>
+            <td><strong>20 cars</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Exiting Waldron Ave</strong></td>
+            <td>Long backups</td>
+            <td><strong>14s right / 32s left</strong> (fastest for neighbors)</td>
+            <td>22s right / 62s left (uses brief peak-only signal pause)</td>
+          </tr>
+          <tr>
+            <td><strong>Walking &amp; Biking Safety</strong></td>
+            <td>Unsafe, wide crossings</td>
+            <td><strong>100% red-light walk signals</strong> + protected corner islands</td>
+            <td>Slows all cars to &le;25 mph + flashing crosswalk beacons</td>
+          </tr>
+          <tr>
+            <td><strong>Extra Land &amp; Fire Trucks</strong></td>
+            <td>None</td>
+            <td><strong>~2.2 acres reclaimed</strong> · Fire/bus green-light override</td>
+            <td>~1.7 acres reclaimed · Eliminates high-speed T-bone crashes</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <figure>
+      <video controls autoplay loop muted playsinline preload="auto">
+        <source src="{vid_base_rb}" type="video/mp4"/>
+      </video>
+      <figcaption><strong>Watch Rush Hour Transform (Today vs. Option B Roundabout):</strong> Red dots are stopped cars; green dots are moving freely. Moving the ramp and redesigning the intersection clears long backups across Route 59 and Waldron Avenue.</figcaption>
+    </figure>
+
+    <figure>
+      <video controls autoplay loop muted playsinline preload="auto">
+        <source src="{vid_a_vs_b}" type="video/mp4"/>
+      </video>
+      <figcaption><strong>Watch Option A (Protected Signal) vs. Option B (Modern Roundabout) Side-by-Side:</strong> Option A gives Waldron neighbors guaranteed green lights and red-light crosswalks at a fraction of the cost; Option B keeps Route 59 and the highway off-ramp moving almost nonstop.</figcaption>
+    </figure>
+
+    <div class="grid-2">
+      <figure style="margin:0;">
+        <img src="{img_dutch}" alt="Plan view of Option A Dutch-style protected signal"/>
+        <figcaption><strong>Option A — Protected Signal ($1.8M–$3M):</strong> Compact 4-way intersection with corner bike islands, guaranteed walk signals, and a larger 2.2-acre Gateway Park.</figcaption>
+      </figure>
+      <figure style="margin:0;">
+        <img src="{img_rb}" alt="Plan view of Option B modern 2x1 roundabout"/>
+        <figcaption><strong>Option B — Modern Roundabout ($6M–$9M):</strong> Forces every driver entering Nyack to slow down, with a Waldron right-turn lane and a brief peak-hour pause so neighbors always get out smoothly.</figcaption>
+      </figure>
+    </div>
+
+    <div class="callout gold">
+      <strong>Smart Phasing Strategy:</strong> Build <strong>Option A (Protected Signal)</strong> first alongside the ramp relocation if local budgets are tight, or pursue <strong>Option B (Roundabout)</strong> if New York State and federal safety grants cover the full build. Either way, moving the ramp delivers the biggest win.
+    </div>
+
+    {sim_embed}
+
+    <h3>Closer Look: The Kilby Street On-Ramp &amp; Extending Roundabouts to US-9W (AM &amp; PM Peaks)</h3>
+    <p><strong>How the Kilby Street Thruway On-Ramp works:</strong> Just west of the Route 59 bridge over I-287, eastbound drivers peel gently right along the existing <strong>Kilby Street right-of-way</strong>—moving <strong>622 rush-hour vehicles/hour in the morning (424–440/hr in the evening)</strong> onto I-287 Eastbound at an average speed of <strong>36.6–37.0 mph</strong> in our simulation. Because Route 59 sits slightly above the Thruway (~210 ft vs. ~195 ft down toward US-9W), the ramp descends smoothly at a gentle downhill grade into a <strong>450–500 ft parallel acceleration lane</strong> along I-287 EB with <strong>zero residential homes acquired</strong>, tucked cleanly behind a retaining wall and the Upper Depew sound barrier.</p>
+    <p><strong>Secondary Goal — A Signal-Free Roundabout Corridor to US-9W (like Route 9 in Westchester):</strong> Roundabouts perform best when traffic is not stopped again at adjacent traffic signals. We simulated both <strong>AM Morning Peak (8:30 AM — eastbound commuter wave toward the Cuomo Bridge)</strong> and <strong>PM Evening Peak (5:30 PM — heavy westbound/northbound return wave off the Cuomo Bridge onto I-287 WB, Route 59 WB, and US-9W NB at realistic 25–32 mph village speeds)</strong>. Converting all three intersections into a coordinated <strong>3-Roundabout Corridor</strong> slashes rush-hour wait time by <strong>96% in the morning (678s &rarr; 25s)</strong> and <strong>73% in the heavier evening rush (636s &rarr; 170s)</strong>, serves up to <strong>4,316 local vehicles/hour (+49–54%)</strong>, and shifts each circle 8–13 ft into open corner aprons so <strong>neither the new SE mixed-use building at 59/9W nor historic corner homes at High/9W are touched</strong>.</p>
+
+    <figure>
+      <img src="{img_kilby_9w}" alt="Zoomed satellite engineering views of the Kilby Street Thruway on-ramp and compact roundabouts at Route 59 and High Avenue along US-9W"/>
+      <figcaption><strong>Left:</strong> Live simulated cars (highlighted in cyan) peeling right off Route 59 EB onto the Kilby Street on-ramp and merging smoothly onto I-287 EB. <strong>Right:</strong> Compact roundabouts at Route 59 &amp; US-9W (~125 ft 2×1 shifted ~13 ft NW) and High Avenue &amp; US-9W (~95 ft single-lane shifted ~8 ft SW), clearing every corner building.</figcaption>
+    </figure>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Full Corridor Scenario (Exit 11 + 59/9W + High/9W)</th>
+            <th>AM Peak Wait<br/><em>(8:30 AM)</em></th>
+            <th>PM Peak Wait<br/><em>(5:30 PM)</em></th>
+            <th>Peak Queued<br/><em>(AM / PM)</em></th>
+            <th>Kilby On-Ramp<br/><em>(AM / PM)</em></th>
+            <th>Served / Hr<br/><em>(AM / PM)</em></th>
+            <th>Corridor CO₂<br/><em>(AM / PM)</em></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Today (3 Traffic Signals + Mtnview Ramp)</strong></td>
+            <td><span class="badge bg-f">678s</span></td>
+            <td><span class="badge bg-f">636s</span></td>
+            <td>218 / 238</td>
+            <td>None</td>
+            <td>2,432 / 2,904</td>
+            <td>3,074 / 3,467 kg/hr</td>
+          </tr>
+          <tr>
+            <td><strong>Option A (Dutch Signal + Existing 9W Signals)</strong></td>
+            <td><span class="badge bg-b">486s (−28%)</span></td>
+            <td><span class="badge bg-b">546s (−14%)</span></td>
+            <td>127 / 164</td>
+            <td>483 / 416 hr</td>
+            <td>2,798 / 2,983</td>
+            <td>2,603 / 3,466 kg/hr</td>
+          </tr>
+          <tr>
+            <td><strong>Option B (Exit 11 Roundabout + 9W Signals)</strong></td>
+            <td><span class="badge bg-b">252s (−63%)</span></td>
+            <td><span class="badge bg-b">326s (−49%)</span></td>
+            <td>172 / 177</td>
+            <td>622 / 440 hr</td>
+            <td>3,086 / 3,500</td>
+            <td>2,723 / 3,024 kg/hr</td>
+          </tr>
+          <tr>
+            <td><strong>Full 3-Roundabout Corridor (Exit 11 + 9W)</strong></td>
+            <td><span class="badge bg-a">25s (−96%)</span></td>
+            <td><span class="badge bg-a">170s (−73%)</span></td>
+            <td><strong>22 / 80</strong></td>
+            <td><strong>622 / 424 @ 37 mph</strong></td>
+            <td><strong>3,741 / 4,316</strong></td>
+            <td><strong>1,602 / 2,554 (−26–48%)</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 2. HOUSING -->
+  <section class="card">
+    <div class="sec-head">
+      <h2>2. Walkable Cottage Courts &amp; Permanently Affordable Homes</h2>
+    </div>
+    <p>Between Waldron Avenue, Route 59, and Upper Depew Avenue sit roughly <strong>22 acres</strong> dominated by asphalt parking lots, low-density strip commercial pads, and outdated zoning that currently bans homes. Because Nyack is already a certified <strong>New York State Pro-Housing Community</strong> with an active state-funded Uptown Gateway study, updating zoning here unlocks significant state housing grants.</p>
+
+    <figure>
+      <img src="{img_clt}" alt="Before and after aerial view showing walkable cottage courts and mixed-use buildings along Route 59"/>
+      <figcaption><strong>Before &amp; After on Actual Nyack Aerial Imagery:</strong> Old World Food Market and all existing neighborhood homes stay intact, while underused parking lots south of Route 59 transform into village-scale mixed-use storefronts and quiet, car-free cottage courtyards connecting down to Upper Depew Avenue.</figcaption>
+    </figure>
+
+    <div class="grid-2">
+      <div class="pill-box">
+        <h3>Thoughtful, Village-Scale Design</h3>
+        <ul>
+          <li><strong>Along Route 59:</strong> Handsome 3-story mixed-use buildings with neighborhood shops downstairs (keeping anchors like Old World Food Market) and apartments above—naturally blocking street noise from the homes behind.</li>
+          <li><strong>Tucked Behind on the Slope:</strong> Clusters of small, 1.5-to-2 story <strong>Cottage Court homes</strong> arranged around shared green courtyards, gardens, and walkways that blend gently into Upper Depew Avenue.</li>
+        </ul>
+      </div>
+      <div class="pill-box">
+        <h3>Affordable Forever (Community Land Trust)</h3>
+        <ul>
+          <li><strong>Community-Owned Land:</strong> Partnering with a local Community Land Trust and the Nyack Housing Authority (next door at Waldron Terrace) keeps the land permanently off the speculative market.</li>
+          <li><strong>Mixed-Income Stability:</strong> A healthy mix of lower-income, workforce (teachers, nurses, local staff), and moderate-income rents lets the buildings pay for their own long-term upkeep.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. SOUND BARRIERS -->
+  <section class="card">
+    <div class="sec-head">
+      <h2>3. Quiet the Hillside with a Smart Sound Wall</h2>
+    </div>
+    <p>Homes along <strong>Upper Depew Avenue, Lawrence Street, Dickinson Avenue, and Nyack Middle School</strong> sit 70 to 150 feet above the Thruway. Because the highway sits in a deep cut below the neighborhood, a wall placed down on the highway shoulder misses noisy truck exhausts and barely helps the hill.</p>
+    <p>Placing a stone-textured, sound-absorbing wall <strong>along the top ridge of the embankment</strong> breaks the direct line of sound to every tier of the hill—cutting perceived highway noise by <strong>more than half</strong> across roughly two-thirds of a mile. Pairing it with quieter highway resurfacing drops noise even further.</p>
+
+    <figure>
+      <img src="{img_wall}" alt="Aerial view of the proposed 3,591-foot hillside sound barrier along Upper Depew Avenue and I-287"/>
+      <figcaption><strong>Ridge-Top Sound Barrier (0.68 miles):</strong> Follows the north wooded ridge of <strong>Upper Depew Avenue</strong> cleanly behind the Route 59 commercial strip (zero buildings impacted), then runs along the Thruway cut crest past South Highland Avenue and Nyack Middle School to shield hundreds of homes and outdoor school fields.</figcaption>
+    </figure>
+  </section>
+
+  <!-- 4. ROADMAP -->
+  <section class="card">
+    <div class="sec-head">
+      <h2>4. How to Make It Happen (3 Simple Steps)</h2>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Step</th>
+            <th>What Happens</th>
+            <th>Who Helps Pay for It</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Step 1: Zoning &amp; Plan</strong><br/><em>Months 1–9</em></td>
+            <td>Add mixed-use &amp; cottage-court zoning into Nyack’s active Uptown Gateway study; coordinate with Orangetown along the western border; collect official traffic &amp; noise measurements.</td>
+            <td>Existing $200k NYS planning grant</td>
+          </tr>
+          <tr>
+            <td><strong>Step 2: Ramp &amp; Sound Wall</strong><br/><em>Years 1–3</em></td>
+            <td>Apply jointly with NYSDOT and the Thruway Authority to relocate the Mountainview ramp to Kilby Street—automatically triggering funding eligibility for the hillside sound wall.</td>
+            <td>NYS Thruway Authority &amp; Federal Reconnecting Communities grants</td>
+          </tr>
+          <tr>
+            <td><strong>Step 3: Gateway &amp; Homes</strong><br/><em>Years 2–5</em></td>
+            <td>Build Option A (Protected Signal) or Option B (Modern Roundabout) with recessed bus-stop setback lanes, open the reclaimed Gateway Park, and launch Phase 1 Community Land Trust homes on catalytic parcels.</td>
+            <td>NYS Pro-Housing &amp; Community Land Trust funds, NY Forward</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    {adv_banner}
+  </section>
+</main>
+
+<footer>
+  Village of Nyack · Route 59 &amp; Exit 11 Gateway Revitalization Brief
+  {" · <a href='advanced.html'>Technical &amp; Simulation Edition</a>" if include_adv_link else ""}
+</footer>
+</body>
+</html>
+"""
+
+
+def main():
+    # 1. Archive existing detailed versions as advanced editions (idempotent: never overwrite existing advanced with simplified)
+    adv_web = WEB_DIR / "advanced.html"
+    src_web = adv_web if adv_web.exists() else (WEB_DIR / "index.html")
+    cur_web = src_web.read_text(encoding="utf-8")
+    back_bar = '<div style="background:#00264a;color:#dcebf7;text-align:center;padding:8px 16px;font-size:13px;">Technical &amp; Engineering Edition · <a href="index.html" style="color:#e9c46a;font-weight:700;text-decoration:none;">&larr; Switch to Executive Summary</a></div>\n'
+    bus_callout = (
+        '\n    <div class="callout">\n'
+        '      <strong>Transit Integration — Dedicated Bus-Stop Setback Lanes for Egress:</strong> All NY-59 transit stops along the corridor '
+        '(Hudson Link, TOR, and Coach USA stops near Waldron Ave and Old World Food Market) will be constructed as <strong>far-side recessed '
+        'bus pull-out bays</strong> with 10–12 ft off-line boarding pads, deceleration entry tapers, and <strong>dedicated acceleration/egress tapers</strong> '
+        '(per AASHTO <em>Guide for Geometric Design of Transit Facilities</em> and NYSDOT HDM). Moving stopped buses completely out of live NY-59 travel '
+        'lanes prevents downstream queue spillback into either Option A (Protected Signal) or Option B (2×1 Roundabout) while giving buses safe, '
+        'unobstructed merge-out egress (paired with optional yield-to-bus / transit signal priority).\n'
+        '    </div>\n'
+    )
+    safety_callout_adv = (
+        '\n    <div class="callout" style="background:#fdf3f3;border-left-color:#9E0909;">\n'
+        '      <strong>Corridor Safety Record (NHTSA FARS 2010–2024 &amp; NYS DMV 2021–2024):</strong> Federal NHTSA FARS census records document '
+        '<strong>2 fatal crashes (100% pedestrians)</strong> directly at the Exit 11 / Mountainview NY-59 gateway '
+        '(Nov 28, 2015 ~50 yds west of Mountainview Ave, FARS #360905; Feb 16, 2018 directly under the I-87/I-287 overpass, FARS #360210), '
+        '<strong>4 fatalities (3 pedestrians, 1 motorist)</strong> along the 1.6-mile Central Nyack–Main St corridor '
+        '(adding May 22, 2018 at Main St &amp; N. Broadway, FARS #360294; May 30, 2023 angle collision at NY-59 &amp; Broome Blvd, FARS #360324), '
+        'and <strong>17 fatalities county-wide on NY-59 (2010–2024)</strong>—of whom <strong>12 of 17 (71%) were vulnerable road users</strong> '
+        '(10 pedestrians, 1 bicyclist, 1 personal conveyance; plus an additional Oct 2026 pedestrian fatality in Nanuet). '
+        'NYS DMV Open Data (<code>e8ky-4vqe</code>, 2021–2024) further logs <strong>147 injury crashes</strong> in the Village of Nyack alone, '
+        'including <strong>35 pedestrian/bicyclist crashes</strong> (28 pedestrians, 7 cyclists)—directly supporting '
+        '<strong>FHWA HSIP</strong> and <strong>USDOT SS4A</strong> safety grant applications.\n'
+        '    </div>\n'
+    )
+    corridor_9w_adv = (
+        '\n    <h3>Interactive Live Simulation Map &amp; Corridor-Wide US-9W Extension (Exit 11 + Kilby + 59/9W + High/9W)</h3>\n'
+        '    <p>To answer stakeholder questions on the <strong>Kilby Street I-287 EB on-ramp geometry</strong> and the steering committee’s secondary goal of extending roundabouts along US-9W (modeled on NYSDOT’s NY-9 roundabout corridor in Westchester), we ran a full 4-scenario Eclipse SUMO 1.29 corridor simulation calibrated to official NYSDOT AADT counts (<strong>NY-59 E: 20,865</strong>; <strong>Main St: 9,972</strong>; <strong>US-9W N: 9,747</strong>; <strong>US-9W S: 6,079</strong>) and published a live interactive trajectory viewer.</p>\n'
+        '    <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 12px;">\n'
+        '      <a href="sim.html" target="_blank" style="background:#003A70;color:#fff;padding:8px 14px;border-radius:7px;font-size:13px;font-weight:700;text-decoration:none;">Open Full-Screen Interactive Map &nearr;</a>\n'
+        '      <a href="sim.html?view=kilby&amp;scen=corridor_3rb" target="_blank" style="background:#0367A6;color:#fff;padding:8px 12px;border-radius:7px;font-size:12.5px;font-weight:600;text-decoration:none;">Zoom to Kilby On-Ramp &rarr;</a>\n'
+        '      <a href="sim.html?view=rt59_9w&amp;scen=corridor_3rb" target="_blank" style="background:#4B7D43;color:#fff;padding:8px 12px;border-radius:7px;font-size:12.5px;font-weight:600;text-decoration:none;">Zoom to RT 59 &amp; US-9W &rarr;</a>\n'
+        '      <a href="sim.html?view=high_9w&amp;scen=corridor_3rb" target="_blank" style="background:#264653;color:#fff;padding:8px 12px;border-radius:7px;font-size:12.5px;font-weight:600;text-decoration:none;">Zoom to High Ave &amp; US-9W &rarr;</a>\n'
+        '    </div>\n'
+        '    <div style="border:2px solid #003A70;border-radius:10px;overflow:hidden;background:#0b131e;margin-bottom:16px;">\n'
+        '      <iframe src="sim.html?embed=1" title="Interactive Nyack Route 59 and US-9W SUMO Traffic Simulation" style="width:100%;height:560px;border:0;display:block;" loading="lazy"></iframe>\n'
+        '    </div>\n'
+        '    <figure>\n'
+        '      <img src="assets/kilby_and_9w_corridor_detail.png" alt="Zoomed satellite views of Kilby St Thruway On-Ramp and US-9W Roundabout Corridor"/>\n'
+        '      <figcaption><strong>Kilby On-Ramp &amp; US-9W Roundabout Corridor:</strong> Left: 537–593 veh/hr peeling off NY-59 EB (~210 ft NAVD88) along the Kilby St ROW into a ~450–500 ft parallel I-287 EB acceleration lane (~194.5 ft toward US-9W; 35.6 mph avg merge speed; 0 residential takes). Right: Compact 2×1 roundabout at NY-59 &amp; US-9W (~125 ft ICD, shifted ~13 ft NW to clear the new SE mixed-use building; single-lane tested first and spilled back west toward Kilby) paired with a ~95 ft single-lane roundabout at High Ave &amp; US-9W (shifted ~8 ft SW to clear historic corner homes; 550 ft spacing).</figcaption>\n'
+        '    </figure>\n'
+        '    <div class="table-wrap">\n'
+        '    <table class="compact-table">\n'
+        '      <thead><tr><th>Full-Corridor Scenario (Exit 11 + 59/9W + High/9W)</th><th>Avg Delay</th><th>US-9W Thru</th><th>High Ave</th><th>59↔9W</th><th>Kilby Ramp</th><th>Served</th><th>CO₂</th></tr></thead>\n'
+        '      <tbody>\n'
+        '        <tr><td><strong>Baseline (3 Signals + Mtnview)</strong></td><td><span class="badge bg-f">755.6s</span></td><td>1,502.2s</td><td>166.8s</td><td>717.9s</td><td>—</td><td>1,992</td><td>3,055</td></tr>\n'
+        '        <tr><td><strong>Option A (Dutch Sig + 9W Sigs)</strong></td><td><span class="badge bg-b">489.8s</span></td><td>918.4s</td><td>129.9s</td><td>571.5s</td><td>431/hr @ 36.0 mph</td><td>2,619</td><td>2,369</td></tr>\n'
+        '        <tr><td><strong>Option B (Exit 11 RB + 9W Sigs)</strong></td><td><span class="badge bg-b">276.1s</span></td><td>1,574.0s</td><td>170.3s</td><td>502.1s</td><td><strong>593/hr @ 35.6 mph</strong></td><td>2,925</td><td>2,564</td></tr>\n'
+        '        <tr><td><strong>Full 3-Roundabout Corridor ★</strong></td><td><span class="badge bg-a">48.2s (−94%)</span></td><td><strong>17.1s</strong></td><td><strong>13.7s</strong></td><td><strong>60.7s</strong></td><td><strong>537/hr @ 35.6 mph</strong></td><td><strong>3,385 (+70%)</strong></td><td><strong>1,602 (−48%)</strong></td></tr>\n'
+        '      </tbody>\n'
+        '    </table>\n'
+        '    </div>\n'
+    )
+    if "Switch to Executive Summary" not in cur_web:
+        cur_web = cur_web.replace("<body>", "<body>\n" + back_bar, 1)
+    if "Corridor Safety Record (NHTSA FARS" not in cur_web:
+        cur_web = cur_web.replace("    <div class=\"callout green\">\n      <strong>The Policy Masterstroke", safety_callout_adv + "    <div class=\"callout green\">\n      <strong>The Policy Masterstroke", 1)
+    if "Dedicated Bus-Stop Setback Lanes for Egress" not in cur_web:
+        cur_web = cur_web.replace("  </section>\n\n  <!-- SECTION 3: HOUSING & CLT -->", bus_callout + "  </section>\n\n  <!-- SECTION 3: HOUSING & CLT -->", 1)
+    if "Interactive Live Simulation Map" not in cur_web:
+        cur_web = cur_web.replace("  </section>\n\n  <!-- SECTION 3: HOUSING & CLT -->", corridor_9w_adv + "  </section>\n\n  <!-- SECTION 3: HOUSING & CLT -->", 1)
+    adv_web.write_text(cur_web, encoding="utf-8")
+
+    # Archive standalone full-embedded offline brief too
+    src_offline = PLAN_DIR / "nyack_uptown_gateway_policy_brief.html"
+    adv_offline = PLAN_DIR / "nyack_uptown_gateway_policy_brief_advanced.html"
+    cur_offline_src = adv_offline if adv_offline.exists() else src_offline
+    cur_offline = cur_offline_src.read_text(encoding="utf-8")
+    if "Corridor Safety Record (NHTSA FARS" not in cur_offline:
+        cur_offline = cur_offline.replace("    <div class=\"callout green\">\n      <strong>The Policy Masterstroke", safety_callout_adv + "    <div class=\"callout green\">\n      <strong>The Policy Masterstroke", 1)
+    if "Dedicated Bus-Stop Setback Lanes for Egress" not in cur_offline:
+        cur_offline = cur_offline.replace("  </section>\n\n  <!-- SECTION 3: HOUSING & CLT -->", bus_callout + "  </section>\n\n  <!-- SECTION 3: HOUSING & CLT -->", 1)
+    adv_offline.write_text(cur_offline, encoding="utf-8")
+
+    # 2. Write simplified web/index.html (lightweight external assets)
+    simple_web = render_simple_html(lambda p: f"assets/{p.name}", lambda p: f"assets/{p.name}", include_adv_link=True)
+    (WEB_DIR / "index.html").write_text(simple_web, encoding="utf-8")
+
+    # 3. Write simplified offline self-contained brief
+    simple_offline = render_simple_html(b64_png, b64_mp4, include_adv_link=False)
+    src_offline.write_text(simple_offline, encoding="utf-8")
+
+    print(f"Archived advanced web edition: {adv_web} ({adv_web.stat().st_size/1024:.1f} KB)")
+    print(f"Archived advanced offline brief: {adv_offline} ({adv_offline.stat().st_size/1024:.0f} KB)")
+    print(f"Built simplified web/index.html: {(WEB_DIR/'index.html').stat().st_size/1024:.1f} KB")
+    print(f"Built simplified offline brief: {src_offline} ({src_offline.stat().st_size/1024:.0f} KB)")
+
+
+if __name__ == "__main__":
+    main()

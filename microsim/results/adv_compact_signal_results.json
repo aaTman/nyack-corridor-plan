@@ -1,0 +1,18 @@
+{
+  "id": "adv_compact_signal",
+  "done": 1680,
+  "trapped": 267,
+  "all_delay_s": 385.7,
+  "ny59eb_thru_s": 492.5,
+  "eb_to_i287_s": 279.9,
+  "ny59wb_thru_s": 601.6,
+  "offramp_s": 335.8,
+  "offramp_n": 341,
+  "wald_right_s": 8.7,
+  "wald_right_n": 138,
+  "wald_left_thru_s": 45.7,
+  "wald_left_thru_n": 115,
+  "mtn_s": 69.1,
+  "peak_local_q": 160,
+  "co2_kg_hr": 2752.1
+}

@@ -1,0 +1,7 @@
+<nodes>
+  <node id="261804249" x="1279.48" y="1840.63" type="traffic_light"/>
+  <node id="i287_kilby_merge" x="1760.66" y="1609.33" type="priority"/>
+  <node id="offramp_split" x="1205.00" y="1905.00" type="priority"/>
+  <node id="ny59_eb_merge" x="1216.00" y="1861.80" type="priority"/>
+  <node id="wald_nb_split" x="1277.48" y="1782.63" type="priority"/>
+</nodes>

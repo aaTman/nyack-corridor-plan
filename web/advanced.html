@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Village of Nyack — Uptown Gateway &amp; Exit 11 Corridor Revitalization Policy Brief</title>
+<link rel="stylesheet" href="https://use.typekit.net/hsy6fny.css"/>
+<style>
+  :root {
+    --nyack-navy: #003A70;
+    --nyack-deep: #033859;
+    --nyack-slate: #264653;
+    --nyack-blue: #0367A6;
+    --nyack-sky: #0E91C9;
+    --nyack-green: #4B7D43;
+    --nyack-sage: #5aa786;
+    --nyack-gold: #E7A632;
+    --nyack-ochre: #e9c46a;
+    --nyack-sand: #BFAB93;
+    --nyack-cream: #f8f6f2;
+    --nyack-crimson: #9E0909;
+    --nyack-amber: #D96E11;
+    --ink: #121212;
+    --muted: #525d68;
+    --border: #dde3e8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--nyack-cream);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.6;
+  }
+  h1, h2, h3, .serif {
+    font-family: "ivypresto-headline", Georgia, "Times New Roman", serif;
+  }
+  header {
+    background: linear-gradient(135deg, var(--nyack-navy) 0%, var(--nyack-deep) 55%, var(--nyack-slate) 100%);
+    color: #fff;
+    border-bottom: 6px solid var(--nyack-gold);
+    padding: 40px 24px 54px;
+  }
+  .container {
+    max-width: 1020px;
+    margin: 0 auto;
+  }
+  header h1 {
+    font-size: 36px;
+    line-height: 1.15;
+    margin: 0 0 12px;
+    font-weight: 700;
+  }
+  header p.lead {
+    font-size: 16px;
+    color: #dcebf7;
+    max-width: 820px;
+    margin: 0;
+  }
+  main {
+    padding: 32px 24px 56px;
+  }
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-top: -54px;
+    margin-bottom: 28px;
+  }
+  .kpi {
+    background: #fff;
+    border-radius: 10px;
+    padding: 18px;
+    box-shadow: 0 6px 20px rgba(0,58,112,0.10);
+    border-top: 4px solid var(--nyack-blue);
+  }
+  .kpi.green { border-top-color: var(--nyack-green); }
+  .kpi.gold { border-top-color: var(--nyack-gold); }
+  .kpi.crimson { border-top-color: var(--nyack-crimson); }
+  .kpi .lbl { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 700; }
+  .kpi .val { font-family: "ivypresto-headline", Georgia, serif; font-size: 25px; font-weight: 700; color: var(--nyack-navy); margin: 4px 0; }
+  .kpi .sub { font-size: 12px; color: var(--muted); line-height: 1.35; }
+
+  section.card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px 30px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+  }
+  .sec-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid var(--nyack-cream);
+    padding-bottom: 10px;
+    margin-bottom: 18px;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .sec-head h2 {
+    margin: 0;
+    font-size: 24px;
+    color: var(--nyack-navy);
+  }
+  .tag {
+    background: #eaf3fa;
+    color: var(--nyack-navy);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 4px 10px;
+    border-radius: 5px;
+  }
+  .callout {
+    background: #f4f8fb;
+    border-left: 4px solid var(--nyack-blue);
+    padding: 14px 16px;
+    border-radius: 0 8px 8px 0;
+    margin: 16px 0;
+    font-size: 14.5px;
+  }
+  .callout.gold { background: #fdf8ee; border-left-color: var(--nyack-gold); }
+  .callout.green { background: #f2f8f3; border-left-color: var(--nyack-green); }
+  .callout.crimson { background: #fdf3f3; border-left-color: var(--nyack-crimson); }
+
+  figure {
+    margin: 18px 0;
+    background: var(--nyack-cream);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  figure img, figure video {
+    width: 100%;
+    height: auto;
+    display: block;
+    background: #0e151e;
+  }
+  figcaption {
+    padding: 12px 16px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  figcaption strong { color: var(--nyack-navy); }
+
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin: 14px 0;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0;
+    font-size: 13px;
+  }
+  th, td {
+    padding: 9px 10px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: top;
+  }
+  tr:last-child td { border-bottom: none; }
+  th {
+    background: var(--nyack-navy);
+    color: #fff;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+  table.compact-table {
+    font-size: 12.2px;
+  }
+  table.compact-table th, table.compact-table td {
+    padding: 8px 8px;
+  }
+  table.compact-table td:first-child {
+    min-width: 195px;
+  }
+  .sub-stat {
+    display: block;
+    font-size: 10.8px;
+    color: var(--muted);
+    margin-top: 2px;
+    white-space: nowrap;
+  }
+  tr:nth-child(even) td { background: #fafbfd; }
+  .badge {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #fff;
+    white-space: nowrap;
+  }
+  .bg-f { background: var(--nyack-crimson); }
+  .bg-b { background: var(--nyack-blue); }
+  .bg-a { background: var(--nyack-green); }
+  .bg-w { background: var(--nyack-amber); }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  footer {
+    background: var(--nyack-deep);
+    color: #c8dceb;
+    padding: 24px;
+    font-size: 12.5px;
+    text-align: center;
+  }
+  @media (max-width: 720px) {
+    .kpi-row { grid-template-columns: repeat(2, 1fr); margin-top: 0; }
+    .grid-2 { grid-template-columns: 1fr; }
+    header h1 { font-size: 27px; }
+  }
+  @media print {
+    body { background: #fff; }
+    section.card { box-shadow: none; break-inside: avoid; }
+    .kpi-row { margin-top: 12px; }
+  }
+</style>
+</head>
+<body>
+<div style="background:#00264a;color:#dcebf7;text-align:center;padding:8px 16px;font-size:13px;">Technical &amp; Engineering Edition · <a href="index.html" style="color:#e9c46a;font-weight:700;text-decoration:none;">&larr; Switch to Executive Summary</a></div>
+
+<header>
+  <div class="container">
+    <h1>Reclaiming Route 59 &amp; I-287: Mobility, Permanently Affordable Housing &amp; Acoustic Relief</h1>
+    <p class="lead">A policymaker briefing prepared to align with Nyack’s state-funded Uptown Gateway Plan (BFJ Planning), Pro-Housing Community certification, and NYSDOT / NYS Thruway Authority capital programs — backed by real 6-inch NYS aerial site imagery and Eclipse SUMO 1.29 microscopic traffic simulation.</p>
+  </div>
+</header>
+
+<main class="container">
+  <div class="kpi-row">
+    <div class="kpi">
+      <div class="lbl">Relocated Ramp Volume</div>
+      <div class="val">7,084 / day</div>
+      <div class="sub">NYSDOT stn 853009 shifted from hazardous EB left turn to Kilby right-diverge</div>
+    </div>
+    <div class="kpi green">
+      <div class="lbl">Phase 2 Final (Fix F2) Delay</div>
+      <div class="val">33.7s (-82%)</div>
+      <div class="sub">100% Waldron &amp; Off-Ramp served · CO₂ -42% · Peak Q −87%</div>
+    </div>
+    <div class="kpi gold">
+      <div class="lbl">CLT &amp; Social Housing</div>
+      <div class="val">130–185 units</div>
+      <div class="sub">22.3 gross ac (~7–9 catalytic ac) mixed-use &amp; walkable cottage courts</div>
+    </div>
+    <div class="kpi crimson">
+      <div class="lbl">Cut-Crest Noise Relief</div>
+      <div class="val">−10 to 14 dBA</div>
+      <div class="sub">3,591 LF barrier cuts perceived Thruway loudness by &gt;50%</div>
+    </div>
+  </div>
+
+  <!-- SECTION 1: EXECUTIVE SUMMARY -->
+  <section class="card">
+    <div class="sec-head">
+      <h2>Executive Summary: Three Interlocking Wins</h2>
+      <span class="tag">Strategic Policy Unlock</span>
+    </div>
+    <p>Nyack’s western gateway along <strong>NYS Route 59 between Waldron Avenue / Mountainview Avenue and I-87/I-287 Exit 11</strong> currently operates as an auto-centric bottleneck: <strong>7,084 vehicles per day</strong> make a hazardous eastbound left-turn maneuver across Route 59 onto the I-87 South / I-287 East on-ramp, surface parking lots and low-density commercial uses occupy roughly <strong>22.3 gross acres</strong> in a Corridor Commercial (CC) zone that has historically barred residential housing, and <strong>114,000–119,000 daily Thruway vehicles</strong> generate relentless highway noise onto Upper Depew Avenue, Lawrence Street, Dickinson Avenue, and Nyack Middle School.</p>
+
+    <div class="callout" style="background:#fdf3f3;border-left-color:#9E0909;">
+      <strong>Corridor Safety Record (NHTSA FARS 2010–2024 &amp; NYS DMV 2021–2024):</strong> Federal NHTSA FARS census records document <strong>2 fatal crashes (100% pedestrians)</strong> directly at the Exit 11 / Mountainview NY-59 gateway (Nov 28, 2015 ~50 yds west of Mountainview Ave, FARS #360905; Feb 16, 2018 directly under the I-87/I-287 overpass, FARS #360210), <strong>4 fatalities (3 pedestrians, 1 motorist)</strong> along the 1.6-mile Central Nyack–Main St corridor (adding May 22, 2018 at Main St &amp; N. Broadway, FARS #360294; May 30, 2023 angle collision at NY-59 &amp; Broome Blvd, FARS #360324), and <strong>17 fatalities county-wide on NY-59 (2010–2024)</strong>—of whom <strong>12 of 17 (71%) were vulnerable road users</strong> (10 pedestrians, 1 bicyclist, 1 personal conveyance; plus an additional Oct 2026 pedestrian fatality in Nanuet). NYS DMV Open Data (<code>e8ky-4vqe</code>, 2021–2024) further logs <strong>147 injury crashes</strong> in the Village of Nyack alone, including <strong>35 pedestrian/bicyclist crashes</strong> (28 pedestrians, 7 cyclists)—directly supporting <strong>FHWA HSIP</strong> and <strong>USDOT SS4A</strong> safety grant applications.
+    </div>
+    <div class="callout green">
+      <strong>The Policy Masterstroke — Bundling Trigger:</strong> Standalone retrofit highway noise walls (FHWA <em>Type II</em>) are voluntary and unfunded under NYSTA/NYSDOT policy—explaining why prior resident advocacy has stalled. By bundling the hillside sound barrier with a physical Exit 11 ramp relocation (a <strong>FHWA 23 CFR Part 772 Type I</strong> interchange modification), the Village unlocks mandatory federal/state noise-abatement evaluation and capital funding eligibility while simultaneously reclaiming ~1.7 acres of ramp right-of-way for Nyack’s Uptown Gateway.
+    </div>
+  </section>
+
+  <!-- SECTION 2: TRAFFIC & SUMO MICROSIMULATION -->
+  <section class="card">
+    <div class="sec-head">
+      <h2>1. Eclipse SUMO Microsimulation &amp; Interchange Engineering</h2>
+      <span class="tag">OpenStreetMap + NYSDOT AADT · Eclipse SUMO 1.29</span>
+    </div>
+    <p>To move beyond spreadsheet estimates, we constructed a calibrated <strong>Eclipse SUMO 1.29 microscopic traffic simulation</strong> directly on Nyack’s real OpenStreetMap network (`nyack_corridor.osm`), simulating a full 60-minute peak hour (+ 10-min warmup, 94% passenger / 6% heavy truck Krauß + LC2013 dynamics) using official NYSDOT AADT volumes (<strong>NY-59 W: 25,314 AADT</strong>; <strong>NY-59 E: 20,865 AADT</strong>; <strong>Mountainview→I-87 SB ramp: 7,084 AADT</strong>; <strong>I-87 SB off-ramp: 6,132 AADT</strong>; <strong>I-287 EB mainline</strong>).</p>
+
+    <figure>
+      <img src="assets/phase2_2x1_roundabout_mockup.png" alt="Upgraded Architectural and Engineering Mockup of Phase 2 Final Recommended 4-Leg 2x1 Hybrid Roundabout with Waldron Slip Lane and Part-Time Metering"/>
+      <figcaption><strong>Phase 2 Final Recommended Design (Fix F2) — Detailed Plan Mockup on Actual 6&quot; NYS Aerial Photo:</strong> To-scale 155 ft ICD 4-leg 2×1 Hybrid (&ldquo;Turbo&rdquo;) Roundabout shifted ~10 ft NE into reclaimed ramp right-of-way, showing the I-87 SB Off-Ramp Y-Split Bypass, the Waldron Ave NB channelized right-turn slip lane with pork-chop pedestrian refuge island and raised crosswalk, the Waldron inductive queue loop linked to an FHWA part-time metering head on NY-59 EB, brick truck apron, RRFB crosswalks, green bike ring, and ~1.7-acre Gateway Park.</figcaption>
+    </figure>
+
+    <div class="callout green">
+      <strong>Eliminating Minor-Leg Starvation on Waldron Avenue NB (Fix F2):</strong> Because combined NY-59 EB + I-87 SB off-ramp flow (~1,650 veh/hr) crosses the south arc continuously, an unassisted roundabout starves Waldron Ave NB (only 32% served in Scenario E). Pairing a <strong>12 ft channelized right-turn slip lane</strong> (serving 56% of Waldron demand—including Waldron Terrace/Upper Depew trips to the new Kilby I-287 ramp—at <strong>22.1s</strong> delay, inside the ~38 ft SE corner pocket) with <strong>FHWA NCHRP 672 part-time queue-triggered metering</strong> (dark/off ~90% of the day; triggers a 12s red pause on NY-59 EB only when ≥2 cars queue on Waldron NB left/thru, active just 17% of peak) flushes <strong>100% of Waldron Ave NB</strong> (left/thru drops from <strong>554s → 61.5s</strong>), maintains free-flow on the I-87 SB off-ramp (<strong>18.4s</strong>, 517/517 served), and cuts corridor CO₂ by <strong>−42%</strong>.
+    </div>
+
+    <figure>
+      <img src="assets/siteplan_1_roundabout_real_aerial.png" alt="Corridor-Wide Engineering Layout on Actual 6-inch NYS Aerial Orthophoto"/>
+      <figcaption><strong>Corridor-Wide Layout — Exit 11 Ramp Relocation &amp; 2×1 Gateway Roundabout (NYS 6&quot; Orthoimagery):</strong> Full corridor context showing Mountainview ramp removal (red), ~1.7-acre reclaimed gateway park west of Old World Food Market (green), 4-leg 2×1 Hybrid Roundabout + Off-Ramp Y-Split (left), and the ~1.5% grade right-diverge Kilby on-ramp peeling off NY-59 EB onto I-287 EB (bottom-right).</figcaption>
+    </figure>
+
+    <h3>Empirical SUMO 1.29 Peak-Hour Comparison (All 8 Tested Configurations)</h3>
+    <div class="table-wrap">
+    <table class="compact-table">
+      <thead>
+        <tr>
+          <th>Simulated Configuration</th>
+          <th>Corridor Delay</th>
+          <th>EB → I-287</th>
+          <th>I-87 Off-Ramp</th>
+          <th>Waldron NB (R / L-T)</th>
+          <th>Peak Q</th>
+          <th>Thruput</th>
+          <th>CO₂ (kg/hr)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Baseline</strong><span class="sub-stat">Actuated signal + Mtnview ramp</span></td>
+          <td><strong>184.6s</strong></td>
+          <td><strong>403.2s</strong></td>
+          <td>176.4s<span class="sub-stat">449 served</span></td>
+          <td>516.5s avg<span class="sub-stat">92 served</span></td>
+          <td>149</td>
+          <td>2,303</td>
+          <td>2084</td>
+        </tr>
+        <tr>
+          <td><strong>Single-Lane Roundabout</strong><span class="sub-stat">5-leg, 120 ft ICD</span></td>
+          <td><span class="badge bg-f">98.8s</span></td>
+          <td>93.3s</td>
+          <td><span class="badge bg-f">1678s</span><span class="sub-stat">51 served!</span></td>
+          <td>337.7s avg<span class="sub-stat">142 served</span></td>
+          <td>59</td>
+          <td>2,303</td>
+          <td>1512</td>
+        </tr>
+        <tr>
+          <td><strong>Phase 1: Kilby + Signal</strong><span class="sub-stat">Re-timed actuated signal</span></td>
+          <td><span class="badge bg-b">135.1s</span></td>
+          <td>175.5s</td>
+          <td>150.0s<span class="sub-stat">497 served</span></td>
+          <td>459.2s avg<span class="sub-stat">108 served</span></td>
+          <td>127</td>
+          <td>2,730</td>
+          <td>1977</td>
+        </tr>
+        <tr>
+          <td><strong>5-Leg 2×1 Hybrid RB</strong><span class="sub-stat">Unmodified off-ramp</span></td>
+          <td><span class="badge bg-w">108.6s</span></td>
+          <td>138.2s</td>
+          <td><span class="badge bg-w">337.1s</span><span class="sub-stat">295 served</span></td>
+          <td>92.4s side avg</td>
+          <td>64</td>
+          <td>2,743</td>
+          <td>1712</td>
+        </tr>
+        <tr>
+          <td><strong>Scenario E: 4-Leg + Bypass</strong><span class="sub-stat">2×1 RB + off-ramp Y-split</span></td>
+          <td><span class="badge bg-b">38.6s</span><span class="sub-stat">-79%</span></td>
+          <td>63.8s</td>
+          <td><span class="badge bg-a">15.8s</span><span class="sub-stat">517 served</span></td>
+          <td><span class="badge bg-f">526s / 554s</span><span class="sub-stat">80 served</span></td>
+          <td>19</td>
+          <td>3,079</td>
+          <td>1313</td>
+        </tr>
+        <tr>
+          <td><strong>Fix F1: + Waldron Slip Only</strong><span class="sub-stat">Right-turn bypass, no meter</span></td>
+          <td><span class="badge bg-b">40.9s</span></td>
+          <td>51.9s</td>
+          <td><span class="badge bg-a">17.7s</span><span class="sub-stat">517 served</span></td>
+          <td>22.2s / <span class="badge bg-f">915s</span><span class="sub-stat">182 served</span></td>
+          <td>30</td>
+          <td>3,153</td>
+          <td>1386</td>
+        </tr>
+        <tr>
+          <td><strong>Option A: Dutch Signal</strong><span class="sub-stat">Protected 4-leg, 78s 2-phase</span></td>
+          <td><span class="badge bg-b">92.4s</span><span class="sub-stat">-50%</span></td>
+          <td>154.8s</td>
+          <td>164.4s<span class="sub-stat">491 served</span></td>
+          <td><span class="badge bg-a">13.5s / 32.4s</span><span class="sub-stat">100% served</span></td>
+          <td>72</td>
+          <td>2,989<span class="sub-stat">+30%</span></td>
+          <td>1725<span class="sub-stat">-17%</span></td>
+        </tr>
+        <tr>
+          <td><strong>Option B ★: Fix F2 RB</strong><span class="sub-stat">4-leg 2×1 + slip + metering</span></td>
+          <td><span class="badge bg-a">33.7s</span><span class="sub-stat">-82%</span></td>
+          <td><strong>59.8s</strong><span class="sub-stat">-85%</span></td>
+          <td><span class="badge bg-a">18.4s</span><span class="sub-stat">517 served</span></td>
+          <td><span class="badge bg-a">22.1s / 61.5s</span><span class="sub-stat">100% served</span></td>
+          <td><strong>20</strong><span class="sub-stat">−87%</span></td>
+          <td><strong>3,053</strong><span class="sub-stat">+33%</span></td>
+          <td><strong>1218</strong><span class="sub-stat">-42%</span></td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3>Adversarial Policy Evaluation: Option A (Dutch Protected Signal) vs. Option B (Fix F2 Roundabout)</h3>
+    <p>Because <strong>~80% of the corridor’s transformation comes from relocating the Mountainview ramp to Kilby Street and Y-splitting the I-87 SB off-ramp</strong>, policymakers should weigh two rigorously tested intersection forms side-by-side:</p>
+    <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Policy &amp; Engineering Dimension</th>
+          <th>Option A: Dutch-Style Protected 4-Leg Signal</th>
+          <th>Option B: Fix F2 4-Leg 2×1 Hybrid Roundabout</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Capital Cost</strong></td>
+          <td><strong>$1.8M – $3.0M</strong> (~3× lower capital outlay)</td>
+          <td>$6.0M – $9.0M (best pursued w/ NYSTA / FHWA grants)</td>
+        </tr>
+        <tr>
+          <td><strong>Traffic Delay &amp; Off-Ramp Flow</strong></td>
+          <td>92.4s avg delay · 164.4s off-ramp · 72 peak queued</td>
+          <td><strong>33.7s avg delay (2.7× faster)</strong> · <strong>18.4s off-ramp (9× faster)</strong> · <strong>20 queued</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Waldron &amp; Mountainview Equity</strong></td>
+          <td><strong>13.5s R / 32.4s L-T</strong> (Waldron) · <strong>42.2s</strong> (Mountainview) — 1.6–2× faster</td>
+          <td>22.1s R / 61.5s L-T (Waldron) · 68.6s (Mountainview) — 100% served</td>
+        </tr>
+        <tr>
+          <td><strong>Pedestrian, Child &amp; ADA/PROWAG Safety</strong></td>
+          <td><strong>100% red-light protected</strong> crossings + LPIs + 4 raised Dutch corner bike islands</td>
+          <td>2-lane yield crossings require RRFB/HAWK beacons; lower crossing speed</td>
+        </tr>
+        <tr>
+          <td><strong>Fatal Crash / Speed Calming</strong></td>
+          <td>Red-light running / angle crashes remain possible at 35–40+ mph</td>
+          <td><strong>Physically enforces ≤25 mph deflection 24/7</strong> (eliminates fatal T-bones)</td>
+        </tr>
+        <tr>
+          <td><strong>Reclaimable NE Land &amp; Preemption</strong></td>
+          <td><strong>~2.2 acres reclaimed (+0.5 ac for CLT/park)</strong> · Full Fire/TOR Opticom preemption &amp; US-9W green wave</td>
+          <td>~1.7 acres reclaimed · Limited emergency preemption</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+
+    <figure>
+      <img src="assets/dutch_protected_signal_mockup.png" alt="Option A Dutch-Style Protected 4-Leg Compact Signal Mockup on Actual 6-inch NYS Aerial"/>
+      <figcaption><strong>Option A (Low-Cost / Pedestrian-First Alternative) — Dutch-Style Protected 4-Leg Signal Mockup:</strong> Combines the exact same Kilby ramp relocation, I-87 SB off-ramp Y-split, and Waldron right-turn slip lane with 4 raised Dutch corner refuge islands, set-back green bike lanes, 100% red-light protected zebra crosswalks with Leading Pedestrian Intervals (LPIs), Opticom Fire/Bus preemption, and a larger <strong>~2.2-acre reclaimed NE Gateway Park / CLT pad</strong> at ~3× lower cost ($1.8M–$3.0M).</figcaption>
+    </figure>
+
+    <figure>
+      <video controls autoplay loop muted playsinline preload="auto">
+        <source src="assets/nyack_sumo_dutch_vs_roundabout.mp4" type="video/mp4"/>
+        Your browser does not support embedded MP4 video.
+      </video>
+      <figcaption><strong>Live Head-to-Head Simulation Video — Option A (Dutch Protected Signal) vs. Option B (Fix F2 Roundabout):</strong> Side-by-side Eclipse SUMO 1.29 peak-hour simulation with identical NYSDOT demand, showing live signal phases (left) vs. continuous 4-leg roundabout + part-time metering flow (right).</figcaption>
+    </figure>
+
+    <figure>
+      <video controls autoplay loop muted playsinline preload="auto">
+        <source src="assets/nyack_sumo_rush_hour.mp4" type="video/mp4"/>
+        Your browser does not support embedded MP4 video.
+      </video>
+      <figcaption><strong>Live Peak-Hour Microsimulation Video (Baseline vs. Phase 2 Final Fix F2):</strong> Real-time Eclipse SUMO 1.29 vehicle trajectories overlaid directly on actual 6&quot; NYS aerial photography at 7.5× playback speed (red = queued &lt;5 mph, amber = slow 5–18 mph, green = free-flow &gt;18 mph), showing live queue counts, the Waldron NB right-turn slip lane, the Kilby St on-ramp, and live FHWA part-time metering pulses on NY-59 EB.</figcaption>
+    </figure>
+
+    <figure>
+      <img src="assets/sumo_aerial_snapshots.png" alt="Geo-Registered Eclipse SUMO Live Vehicle Snapshots on 6-inch Aerial Photo"/>
+      <figcaption><strong>SUMO Peak-Hour Live Vehicle Positions (t = 40 min) on Actual 6&quot; Aerial Imagery:</strong> Every simulated car and truck plotted at its exact WGS84 coordinates and speed class (red = stopped &lt;5 mph, amber = congested 5–18 mph, green = free-flow &gt;18 mph).</figcaption>
+    </figure>
+
+    <figure>
+      <img src="assets/sumo_metrics_dashboard.png" alt="4-Panel Eclipse SUMO Quantitative Results Dashboard"/>
+      <figcaption><strong>SUMO 1.29 Quantitative Performance Dashboard:</strong> Comparing control delay by movement, minute-by-minute queue growth across the 60-minute peak, total throughput &amp; trapped vehicles, and HBEFA3 CO₂ emissions + hard-braking safety events.</figcaption>
+    </figure>
+
+    <div class="callout">
+      <strong>Transit Integration — Dedicated Bus-Stop Setback Lanes for Egress:</strong> All NY-59 transit stops along the corridor (Hudson Link, TOR, and Coach USA stops near Waldron Ave and Old World Food Market) will be constructed as <strong>far-side recessed bus pull-out bays</strong> with 10–12 ft off-line boarding pads, deceleration entry tapers, and <strong>dedicated acceleration/egress tapers</strong> (per AASHTO <em>Guide for Geometric Design of Transit Facilities</em> and NYSDOT HDM). Moving stopped buses completely out of live NY-59 travel lanes prevents downstream queue spillback into either Option A (Protected Signal) or Option B (2×1 Roundabout) while giving buses safe, unobstructed merge-out egress (paired with optional yield-to-bus / transit signal priority).
+    </div>
+
+    <h3>Interactive Live Simulation Map &amp; Corridor-Wide US-9W Extension (Exit 11 + Kilby + 59/9W + High/9W)</h3>
+    <p>To answer stakeholder questions on the <strong>Kilby Street I-287 EB on-ramp geometry</strong> and the steering committee’s secondary goal of extending roundabouts along US-9W (modeled on NYSDOT’s NY-9 roundabout corridor in Westchester), we ran a full 4-scenario Eclipse SUMO 1.29 corridor simulation calibrated to official NYSDOT AADT counts (<strong>NY-59 E: 20,865</strong>; <strong>Main St: 9,972</strong>; <strong>US-9W N: 9,747</strong>; <strong>US-9W S: 6,079</strong>) and published a live interactive trajectory viewer.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 12px;">
+      <a href="sim.html" target="_blank" style="background:#003A70;color:#fff;padding:8px 14px;border-radius:7px;font-size:13px;font-weight:700;text-decoration:none;">Open Full-Screen Interactive Map &nearr;</a>
+      <a href="sim.html?period=pm&amp;scen=corridor_3rb" target="_blank" style="background:#d97706;color:#fff;padding:8px 12px;border-radius:7px;font-size:12.5px;font-weight:700;text-decoration:none;">PM Evening Peak (5:30 PM) &rarr;</a>
+      <a href="sim.html?view=kilby&amp;scen=corridor_3rb" target="_blank" style="background:#0367A6;color:#fff;padding:8px 12px;border-radius:7px;font-size:12.5px;font-weight:600;text-decoration:none;">Kilby On-Ramp &rarr;</a>
+      <a href="sim.html?view=rt59_9w&amp;scen=corridor_3rb" target="_blank" style="background:#4B7D43;color:#fff;padding:8px 12px;border-radius:7px;font-size:12.5px;font-weight:600;text-decoration:none;">RT 59 &amp; US-9W &rarr;</a>
+      <a href="sim.html?view=downtown&amp;scen=corridor_3rb" target="_blank" style="background:#264653;color:#fff;padding:8px 12px;border-radius:7px;font-size:12.5px;font-weight:600;text-decoration:none;">Downtown Main St &rarr;</a>
+    </div>
+    <div style="border:2px solid #003A70;border-radius:10px;overflow:hidden;background:#0b131e;margin-bottom:16px;">
+      <iframe src="sim.html?embed=1" title="Interactive Nyack Route 59 and US-9W SUMO Traffic Simulation" style="width:100%;height:560px;border:0;display:block;" loading="lazy"></iframe>
+    </div>
+    <figure>
+      <img src="assets/kilby_and_9w_corridor_detail.png" alt="Zoomed satellite views of Kilby St Thruway On-Ramp and US-9W Roundabout Corridor"/>
+      <figcaption><strong>Kilby On-Ramp &amp; US-9W Roundabout Corridor (AM &amp; PM Peaks, Calibrated Village Speeds 25–32 mph):</strong> Left: 622 veh/hr AM / 424–440 veh/hr PM peeling off NY-59 EB (~210 ft NAVD88) along the Kilby St ROW into a ~450–500 ft parallel I-287 EB acceleration lane (~194.5 ft toward US-9W; 36.6–37.0 mph avg merge speed; 0 residential takes). Right: Compact 2×1 roundabout at NY-59 &amp; US-9W (~125 ft ICD, shifted ~13 ft NW to clear the new SE mixed-use building) paired with a ~95 ft single-lane roundabout at High Ave &amp; US-9W (shifted ~8 ft SW to clear historic corner homes; 550 ft spacing; exact OSM road curvature preserved into downtown Main St &amp; High Ave). In the heavy PM Cuomo Bridge return surge (6,200 vph I-287 WB + 660 vph Exit 11 NB off-ramp), adding a short High Ave W → US-9W NB right-turn slip is recommended for NYSDOT preliminary design.</figcaption>
+    </figure>
+    <div class="table-wrap">
+    <table class="compact-table">
+      <thead><tr><th>Full-Corridor Scenario (AM 8:30 / PM 5:30)</th><th>AM Wait</th><th>PM Wait</th><th>Peak Q (AM/PM)</th><th>Kilby Ramp (AM/PM)</th><th>Served (AM/PM)</th><th>CO₂ kg/hr (AM/PM)</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Baseline (3 Signals + Mtnview)</strong></td><td><span class="badge bg-f">677.9s</span></td><td><span class="badge bg-f">635.5s</span></td><td>218 / 238</td><td>—</td><td>2,432 / 2,904</td><td>3,074 / 3,467</td></tr>
+        <tr><td><strong>Option A (Dutch Sig + 9W Sigs)</strong></td><td><span class="badge bg-b">486.2s</span></td><td><span class="badge bg-b">546.2s</span></td><td>127 / 164</td><td>483 / 416</td><td>2,798 / 2,983</td><td>2,603 / 3,466</td></tr>
+        <tr><td><strong>Option B (Exit 11 RB + 9W Sigs)</strong></td><td><span class="badge bg-b">252.4s</span></td><td><span class="badge bg-b">325.9s</span></td><td>172 / 177</td><td>622 / 440</td><td>3,086 / 3,500</td><td>2,723 / 3,024</td></tr>
+        <tr><td><strong>Full 3-Roundabout Corridor ★</strong></td><td><span class="badge bg-a">25.0s (−96%)</span></td><td><span class="badge bg-a">170.0s (−73%)</span></td><td><strong>22 / 80</strong></td><td><strong>622 / 424 @ 37 mph</strong></td><td><strong>3,741 / 4,316</strong></td><td><strong>1,602 / 2,554 (−26–48%)</strong></td></tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <!-- SECTION 3: HOUSING & CLT -->
+  <section class="card">
+    <div class="sec-head">
+      <h2>2. Community Land Trust (CLT), Social Housing &amp; Cottage Courts</h2>
+      <span class="tag">Real-Photo Before &amp; After · ~22.3 Gross Acres</span>
+    </div>
+    <p>The corridor bounded by Waldron Avenue, I-287, Route 59, and Upper Depew Avenue—currently dominated by surface parking lots, the Fairbridge Inn Express (47 Route 59), Old World Food Market (40 Route 59), and commercial strip pads—lies squarely inside Nyack’s <strong>$200,000 state-funded Uptown Gateway Plan</strong> study area. Rezoning from auto-oriented Corridor Commercial (CC) to a mixed-use <strong>Uptown Gateway / Cottage Court Overlay</strong> unlocks permanent affordability while preserving existing neighborhood anchors.</p>
+
+    <figure>
+      <img src="assets/siteplan_2_clt_before_after.png" alt="Side-by-Side Real NYS 6-inch Aerial Before and After CLT Cottage Court Revitalization"/>
+      <figcaption><strong>Real-Imagery Before &amp; After — Route 59 Mixed-Use Frontage &amp; Walkable CLT Cottage Courts:</strong> Left: Actual 6-inch NYS aerial orthophoto of today’s parking-lot-dominated corridor. Right: Pixel-aligned site visualization keeping Old World Food Market, I-287, Waldron Ave, Upper Depew Ave, and all neighboring homes intact while transforming the south frontage into 3-story Hudson Valley mixed-use buildings, two car-free Cottage Court pocket neighborhoods, and a reclaimed gateway park.</figcaption>
+    </figure>
+
+    <div class="grid-2">
+      <div>
+        <h3>Acoustic-Responsive Site Typology</h3>
+        <ul>
+          <li><strong>Route 59 Frontage (Acoustic Buffer):</strong> 3–4 story mixed-use social housing with active ground-floor retail (retaining Old World Food Market and local small businesses) shielding interior blocks from arterial traffic noise.</li>
+          <li><strong>Interior Block &amp; Upper Depew Slope:</strong> <strong>Walkable Cottage Courts</strong> (24–36 detached &amp; duplex 1.5–2 story homes) clustered around car-free bluestone courtyards and community gardens matching Upper Depew’s residential scale.</li>
+          <li><strong>Reclaimed Ramp Triangle (~1.7 acres):</strong> Gateway pocket park and stormwater green infrastructure.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Governance &amp; Cross-Subsidy Model</h3>
+        <ul>
+          <li><strong>Nyack / Rockland CLT + VONHA Partnership:</strong> Partner with the Village of Nyack Housing Authority (managing Waldron Terrace right next door) and a non-profit CLT holding perpetual land title via 99-year renewable ground leases with shared-equity resale caps.</li>
+          <li><strong>Mixed-Income Social Housing Mix (~130–185 units):</strong> ~30% deeply affordable (&le;50% AMI), ~40% workforce (60–80% AMI), ~30% moderate/market (100–120% AMI) so rents cross-subsidize operations (Montgomery County / Vienna model).</li>
+          <li><strong>State Funding Stack:</strong> NYS HCR Community Land Trust Support Program, 4%/9% LIHTC, Pro-Housing Community priority grants, and NY Forward ($4.5M momentum).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: SOUND BARRIERS -->
+  <section class="card">
+    <div class="sec-head">
+      <h2>3. I-87/I-287 Acoustic Sound Barrier Analysis</h2>
+      <span class="tag">3,591 LF (0.68 mi) · Real Aerial &amp; USGS NAVD88 Profile</span>
+    </div>
+    <p>Along the <strong>3,591-foot corridor</strong> bordering Upper Depew Avenue, Lawrence Street, Dickinson Avenue, and Nyack Middle School, I-87/I-287 carries <strong>114,142–119,099 AADT</strong> (rising to 152,040 approaching the Mario M. Cuomo Bridge). USGS elevation profiling reveals that I-287 sits inside a <strong>~42-foot cut (203.1 ft)</strong> below the embankment crest (<strong>246 ft</strong>), while Upper Depew (271 ft), Lawrence St (321 ft), and Dickinson Ave / Nyack Middle School (351 ft) climb +68 to +148 ft above highway grade.</p>
+
+    <figure>
+      <img src="assets/siteplan_3_noise_barrier_real_aerial.png" alt="Acoustic Barrier Alignment and Noise Reduction Shadow on Actual 6-inch NYS Aerial Photo"/>
+      <figcaption><strong>Real-Imagery Site Plan 3 — 3,591 LF Cut-Crest Acoustic Barrier &amp; Noise Reduction Contours (NYS 6&quot; Orthoimagery):</strong> Continuous 18 ft absorptive barrier aligned along the real I-287 southwest embankment crest past Upper Depew Ave, the South Highland Ave bridge, and Nyack Middle School—delivering −10 to −14.5 dBA insertion loss (&gt;50% reduction in perceived loudness) across the entire residential hillside.</figcaption>
+    </figure>
+
+    <div class="callout crimson">
+      <strong>Why Cut-Crest Placement + Type I Bundling Is Essential:</strong> A standard 18 ft wall placed down on the highway shoulder (203.5 ft) barely clears heavy truck exhausts (+0.2 to +1.6 ft line-of-sight), yielding only −4.8 to −5.4 dBA. Mounting an <strong>18 ft absorptive precast wall at the cut-slope crest (246 ft)</strong> clears line-of-sight by +28 to +32 ft for −10.0 to −14.5 dBA relief (est. $5.0M–$7.1M, plus ~3 dBA extra with Open-Graded Friction Course quiet resurfacing), legally unlocked via FHWA Type I by bundling with the Exit 11 ramp relocation.
+    </div>
+  </section>
+
+  <!-- SECTION 5: PHASED ROADMAP -->
+  <section class="card">
+    <div class="sec-head">
+      <h2>4. Phased Implementation Roadmap &amp; Funding Strategy</h2>
+      <span class="tag">Action Plan for Village Trustees</span>
+    </div>
+    <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Phase &amp; Horizon</th>
+          <th>Key Actions</th>
+          <th>Lead Agencies</th>
+          <th>Primary Funding Sources</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Phase 0 (Months 0–9)</strong><br/>Zoning &amp; Validation</td>
+          <td>Embed CLT + Cottage Court Overlay into BFJ Uptown Gateway zoning; refine SUMO microsim with field turning counts &amp; acoustic baseline monitoring; align Village of Nyack &amp; Town of Orangetown border standards.</td>
+          <td>Village of Nyack, BFJ Planning, Orangetown</td>
+          <td>Existing $200k NYS HTFC Grant, NYMTC UPWP</td>
+        </tr>
+        <tr>
+          <td><strong>Phase 1 (Years 1–3)</strong><br/>Interchange &amp; Type I Wall</td>
+          <td>Submit NYSTA/NYSDOT Interchange Modification Report (IMR) bundling Mountainview ramp removal + Kilby right-diverge ramp + <strong>Type I</strong> cut-crest sound barrier; re-time Waldron/NY-59 actuated signal.</td>
+          <td>NYSTA, NYSDOT, Rockland County</td>
+          <td>USDOT Reconnecting Communities Pilot, NYSTA Capital, STBG/CMAQ</td>
+        </tr>
+        <tr>
+          <td><strong>Phase 2 (Years 2–5)</strong><br/>Gateway Roundabout &amp; CLT</td>
+          <td>Construct 2×1 Hybrid Gateway Roundabout on reclaimed ramp ROW with RRFB crosswalks; launch Phase 1 CLT Cottage Courts &amp; mixed-use social housing via VONHA/CLT partnership on catalytic parcels.</td>
+          <td>Village of Nyack, VONHA, Rockland/Nyack CLT, NYSDOT</td>
+          <td>NYS HCR CLT Support &amp; LIHTC, Pro-Housing Capital, NY Forward</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+</main>
+
+<footer>
+  Village of Nyack Uptown Gateway Revitalization Concept Brief · Visual system adapted from official nyack.gov branding (#003A70, #0367A6, #4B7D43, #E7A632, #BFAB93) · Imagery: NYS GIS 6-inch Orthoimagery · Simulation: Eclipse SUMO 1.29 + NYSDOT Open Data (6amx-2pbv) + USGS 3DEP/EPQS.
+</footer>
+</body>
+</html>

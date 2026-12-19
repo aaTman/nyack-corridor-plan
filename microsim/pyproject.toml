@@ -1,0 +1,26 @@
+[project]
+name = "nyack-microsim"
+version = "0.1.0"
+description = "Add your description here"
+authors = [
+    { name = "aaTman" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "eclipse-sumo>=1.29.0",
+    "imageio>=2.38.2",
+    "imageio-ffmpeg>=0.8.2",
+    "matplotlib>=3.11.2",
+    "numpy>=2.5.5",
+    "pillow>=13.0.0",
+    "pyproj>=3.8.0",
+    "sumolib>=1.29.0",
+    "traci>=1.29.0",
+]
+
+[project.scripts]
+nyack-microsim = "nyack_microsim:main"
+
+[build-system]
+requires = ["uv_build>=0.13.6,<0.14.0"]
+build-backend = "uv_build"

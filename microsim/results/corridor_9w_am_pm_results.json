@@ -1,0 +1,182 @@
+{
+  "am": {
+    "corridor_baseline": {
+      "id": "corridor_baseline",
+      "period": "am",
+      "label": "Today (Baseline Signals)",
+      "step_s": 0.5,
+      "avg_delay_s": 677.9,
+      "served_local": 2432,
+      "unfinished_local": 287,
+      "peak_queue": 218,
+      "co2_kg_hr": 3074.0,
+      "kilby_veh_hr": 0,
+      "kilby_avg_mph": 0.0,
+      "groups": {
+        "high_ave": 163.2,
+        "other_local": 540.8,
+        "to_i287_ramp": 1372.8,
+        "corridor_59_9w": 597.9,
+        "i87_offramp": 717.8,
+        "us9w_thru": 1478.8,
+        "waldron_nb": 2221.0
+      }
+    },
+    "corridor_option_a": {
+      "id": "corridor_option_a",
+      "period": "am",
+      "label": "Option A: Dutch Signal + Kilby",
+      "step_s": 0.5,
+      "avg_delay_s": 486.2,
+      "served_local": 2798,
+      "unfinished_local": 252,
+      "peak_queue": 127,
+      "co2_kg_hr": 2603.0,
+      "kilby_veh_hr": 483,
+      "kilby_avg_mph": 37.1,
+      "groups": {
+        "waldron_nb": 39.1,
+        "high_ave": 131.5,
+        "other_local": 359.2,
+        "i87_offramp": 1006.8,
+        "corridor_59_9w": 565.4,
+        "to_i287_ramp": 545.7,
+        "us9w_thru": 897.8
+      }
+    },
+    "corridor_option_b": {
+      "id": "corridor_option_b",
+      "period": "am",
+      "label": "Option B: Exit 11 RB + Kilby",
+      "step_s": 0.5,
+      "avg_delay_s": 252.4,
+      "served_local": 3086,
+      "unfinished_local": 251,
+      "peak_queue": 172,
+      "co2_kg_hr": 2723.0,
+      "kilby_veh_hr": 622,
+      "kilby_avg_mph": 36.6,
+      "groups": {
+        "waldron_nb": 54.2,
+        "other_local": 304.5,
+        "i87_offramp": 145.4,
+        "high_ave": 135.9,
+        "corridor_59_9w": 438.1,
+        "to_i287_ramp": 36.6,
+        "us9w_thru": 1299.4
+      }
+    },
+    "corridor_3rb": {
+      "id": "corridor_3rb",
+      "period": "am",
+      "label": "3-Roundabout Corridor (Exit 11 + 9W)",
+      "step_s": 0.5,
+      "avg_delay_s": 25.0,
+      "served_local": 3741,
+      "unfinished_local": 118,
+      "peak_queue": 22,
+      "co2_kg_hr": 1602.0,
+      "kilby_veh_hr": 622,
+      "kilby_avg_mph": 36.6,
+      "groups": {
+        "high_ave": 13.7,
+        "waldron_nb": 33.2,
+        "us9w_thru": 13.6,
+        "other_local": 25.0,
+        "i87_offramp": 21.2,
+        "corridor_59_9w": 24.7,
+        "to_i287_ramp": 40.1
+      }
+    }
+  },
+  "pm": {
+    "corridor_baseline": {
+      "id": "corridor_baseline",
+      "period": "pm",
+      "label": "Today (Baseline Signals)",
+      "step_s": 0.5,
+      "avg_delay_s": 635.5,
+      "served_local": 2904,
+      "unfinished_local": 328,
+      "peak_queue": 238,
+      "co2_kg_hr": 3467.0,
+      "kilby_veh_hr": 0,
+      "kilby_avg_mph": 0.0,
+      "groups": {
+        "high_ave": 264.5,
+        "other_local": 627.6,
+        "to_i287_ramp": 963.5,
+        "corridor_59_9w": 645.8,
+        "i87_offramp": 635.9,
+        "us9w_thru": 1576.7,
+        "waldron_nb": 2763.9
+      }
+    },
+    "corridor_option_a": {
+      "id": "corridor_option_a",
+      "period": "pm",
+      "label": "Option A: Dutch Signal + Kilby",
+      "step_s": 0.5,
+      "avg_delay_s": 546.2,
+      "served_local": 2983,
+      "unfinished_local": 332,
+      "peak_queue": 164,
+      "co2_kg_hr": 3466.0,
+      "kilby_veh_hr": 416,
+      "kilby_avg_mph": 37.1,
+      "groups": {
+        "waldron_nb": 38.2,
+        "other_local": 463.5,
+        "i87_offramp": 879.8,
+        "high_ave": 648.7,
+        "to_i287_ramp": 138.4,
+        "corridor_59_9w": 664.2,
+        "us9w_thru": 1118.9
+      }
+    },
+    "corridor_option_b": {
+      "id": "corridor_option_b",
+      "period": "pm",
+      "label": "Option B: Exit 11 RB + Kilby",
+      "step_s": 0.5,
+      "avg_delay_s": 325.9,
+      "served_local": 3500,
+      "unfinished_local": 246,
+      "peak_queue": 177,
+      "co2_kg_hr": 3024.0,
+      "kilby_veh_hr": 440,
+      "kilby_avg_mph": 36.7,
+      "groups": {
+        "high_ave": 182.2,
+        "i87_offramp": 144.3,
+        "waldron_nb": 143.0,
+        "other_local": 424.1,
+        "corridor_59_9w": 522.4,
+        "to_i287_ramp": 112.9,
+        "us9w_thru": 1371.0
+      }
+    },
+    "corridor_3rb": {
+      "id": "corridor_3rb",
+      "period": "pm",
+      "label": "3-Roundabout Corridor (Exit 11 + 9W)",
+      "step_s": 0.5,
+      "avg_delay_s": 170.0,
+      "served_local": 4316,
+      "unfinished_local": 214,
+      "peak_queue": 80,
+      "co2_kg_hr": 2554.0,
+      "kilby_veh_hr": 424,
+      "kilby_avg_mph": 37.0,
+      "groups": {
+        "high_ave": 251.0,
+        "waldron_nb": 55.3,
+        "i87_offramp": 119.8,
+        "other_local": 230.6,
+        "us9w_thru": 37.4,
+        "corridor_59_9w": 153.6,
+        "to_i287_ramp": 198.7
+      }
+    }
+  }
+}
