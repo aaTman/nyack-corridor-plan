@@ -415,12 +415,12 @@ def render_simple_html(asset_fn, video_fn, include_adv_link: bool = True) -> str
     {sim_embed}
 
     <h3>Closer Look: The Kilby Street On-Ramp &amp; Extending Roundabouts to US-9W (AM &amp; PM Peaks)</h3>
-    <p><strong>How the Kilby Street Thruway On-Ramp works:</strong> Just west of the Route 59 bridge over I-287, eastbound drivers peel gently right along the existing <strong>Kilby Street right-of-way</strong>—moving <strong>622 rush-hour vehicles/hour in the morning (424–440/hr in the evening)</strong> onto I-287 Eastbound at an average speed of <strong>36.6–37.0 mph</strong> in our simulation. Because Route 59 sits slightly above the Thruway (~210 ft vs. ~195 ft down toward US-9W), the ramp descends smoothly at a gentle downhill grade into a <strong>450–500 ft parallel acceleration lane</strong> along I-287 EB with <strong>zero residential homes acquired</strong>, tucked cleanly behind a retaining wall and the Upper Depew sound barrier.</p>
-    <p><strong>Secondary Goal — A Signal-Free Roundabout Corridor to US-9W (like Route 9 in Westchester):</strong> Roundabouts perform best when traffic is not stopped again at adjacent traffic signals. We simulated both <strong>AM Morning Peak (8:30 AM — eastbound commuter wave toward the Cuomo Bridge)</strong> and <strong>PM Evening Peak (5:30 PM — heavy westbound/northbound return wave off the Cuomo Bridge onto I-287 WB, Route 59 WB, and US-9W NB at realistic 25–32 mph village speeds)</strong>. Converting all three intersections into a coordinated <strong>3-Roundabout Corridor</strong> slashes rush-hour wait time by <strong>96% in the morning (678s &rarr; 25s)</strong> and <strong>73% in the heavier evening rush (636s &rarr; 170s)</strong>, serves up to <strong>4,316 local vehicles/hour (+49–54%)</strong>, and shifts each circle 8–13 ft into open corner aprons so <strong>neither the new SE mixed-use building at 59/9W nor historic corner homes at High/9W are touched</strong>.</p>
+    <p><strong>How the Kilby Street Thruway On-Ramp works:</strong> Just west of the Route 59 bridge over I-287, eastbound drivers peel gently right along the existing <strong>Kilby Street right-of-way</strong>—moving <strong>565–621 rush-hour vehicles/hour in the morning (438–442/hr in the evening)</strong> onto I-287 Eastbound at an average speed of <strong>35.8–37.1 mph</strong> in our simulation. Because Route 59 sits slightly above the Thruway (~210 ft vs. ~195 ft down toward US-9W), the ramp descends smoothly at a gentle downhill grade into a <strong>450–500 ft parallel acceleration lane</strong> along I-287 EB with <strong>zero residential homes acquired</strong>, tucked cleanly behind a retaining wall and the Upper Depew sound barrier.</p>
+    <p><strong>Secondary Goal — A Signal-Free Roundabout Corridor to US-9W (like Route 9 in Westchester):</strong> Roundabouts perform best when traffic is not stopped again at adjacent traffic signals. We simulated both <strong>AM Morning Peak (8:30 AM)</strong> and <strong>PM Evening Peak (5:30 PM)</strong> with realistic heavy two-way I-87/I-287 Thruway traffic (11% heavy trucks, 6,200–6,800 vph peak direction) and 25–32 mph village speeds. Converting all three intersections into a coordinated <strong>3-Roundabout Corridor</strong> slashes rush-hour wait time by <strong>95% in the morning (658s &rarr; 34s)</strong> and <strong>69% in the heavier evening rush (649s &rarr; 200s)</strong>, serves up to <strong>4,348 local vehicles/hour (+56–57%)</strong>, and shifts each compact 2×1 circle 10–13 ft into open corner aprons so <strong>neither the new SE mixed-use building at 59/9W nor historic corner homes at High/9W are touched</strong>.</p>
 
     <figure>
       <img src="{img_kilby_9w}" alt="Zoomed satellite engineering views of the Kilby Street Thruway on-ramp and compact roundabouts at Route 59 and High Avenue along US-9W"/>
-      <figcaption><strong>Left:</strong> Live simulated cars (highlighted in cyan) peeling right off Route 59 EB onto the Kilby Street on-ramp and merging smoothly onto I-287 EB. <strong>Right:</strong> Compact roundabouts at Route 59 &amp; US-9W (~125 ft 2×1 shifted ~13 ft NW) and High Avenue &amp; US-9W (~95 ft single-lane shifted ~8 ft SW), clearing every corner building.</figcaption>
+      <figcaption><strong>Left:</strong> Live simulated cars (highlighted in cyan) peeling right off Route 59 EB onto the Kilby Street on-ramp and merging smoothly onto I-287 EB. <strong>Right:</strong> Compact 2×1 roundabouts at Route 59 &amp; US-9W (~125 ft shifted ~13 ft NW) and High Avenue &amp; US-9W (~105 ft shifted ~10 ft SW), clearing every corner building.</figcaption>
     </figure>
 
     <div class="table-wrap">
@@ -439,39 +439,39 @@ def render_simple_html(asset_fn, video_fn, include_adv_link: bool = True) -> str
         <tbody>
           <tr>
             <td><strong>Today (3 Traffic Signals + Mtnview Ramp)</strong></td>
-            <td><span class="badge bg-f">678s</span></td>
-            <td><span class="badge bg-f">636s</span></td>
-            <td>218 / 238</td>
+            <td><span class="badge bg-f">658s</span></td>
+            <td><span class="badge bg-f">649s</span></td>
+            <td>235 / 266</td>
             <td>None</td>
-            <td>2,432 / 2,904</td>
-            <td>3,074 / 3,467 kg/hr</td>
+            <td>2,284 / 2,767</td>
+            <td>3,101 / 3,494 kg/hr</td>
           </tr>
           <tr>
             <td><strong>Option A (Dutch Signal + Existing 9W Signals)</strong></td>
-            <td><span class="badge bg-b">486s (−28%)</span></td>
-            <td><span class="badge bg-b">546s (−14%)</span></td>
-            <td>127 / 164</td>
-            <td>483 / 416 hr</td>
-            <td>2,798 / 2,983</td>
-            <td>2,603 / 3,466 kg/hr</td>
+            <td><span class="badge bg-b">479s (−27%)</span></td>
+            <td><span class="badge bg-b">543s (−16%)</span></td>
+            <td>151 / 173</td>
+            <td>485 / 417 hr</td>
+            <td>2,736 / 2,972</td>
+            <td>2,531 / 3,489 kg/hr</td>
           </tr>
           <tr>
             <td><strong>Option B (Exit 11 Roundabout + 9W Signals)</strong></td>
-            <td><span class="badge bg-b">252s (−63%)</span></td>
-            <td><span class="badge bg-b">326s (−49%)</span></td>
-            <td>172 / 177</td>
-            <td>622 / 440 hr</td>
-            <td>3,086 / 3,500</td>
-            <td>2,723 / 3,024 kg/hr</td>
+            <td><span class="badge bg-b">245s (−63%)</span></td>
+            <td><span class="badge bg-b">289s (−55%)</span></td>
+            <td>160 / 183</td>
+            <td>621 / 442 hr</td>
+            <td>3,121 / 3,458</td>
+            <td>2,524 / 2,973 kg/hr</td>
           </tr>
           <tr>
             <td><strong>Full 3-Roundabout Corridor (Exit 11 + 9W)</strong></td>
-            <td><span class="badge bg-a">25s (−96%)</span></td>
-            <td><span class="badge bg-a">170s (−73%)</span></td>
-            <td><strong>22 / 80</strong></td>
-            <td><strong>622 / 424 @ 37 mph</strong></td>
-            <td><strong>3,741 / 4,316</strong></td>
-            <td><strong>1,602 / 2,554 (−26–48%)</strong></td>
+            <td><span class="badge bg-a">34s (−95%)</span></td>
+            <td><span class="badge bg-a">200s (−69%)</span></td>
+            <td><strong>63 / 84</strong></td>
+            <td><strong>565 / 438 @ 36–37 mph</strong></td>
+            <td><strong>3,571 / 4,348</strong></td>
+            <td><strong>1,544 / 2,714 (−22–50%)</strong></td>
           </tr>
         </tbody>
       </table>

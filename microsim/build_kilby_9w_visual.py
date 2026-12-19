@@ -162,7 +162,7 @@ def main():
     callout_tag(dl, 35, 360, "Hillside Sound Wall +\nRetaining Wall (0 homes taken)", bg=(15, 23, 34), border=(231, 166, 50), font=f_sm)
 
     callout_tag(dr, 14, 14, "B. US-9W CORRIDOR EXTENSION (550 ft spacing · like NY-9 Westchester)", bg=(31, 78, 38), border=(145, 206, 68), font=f_tag)
-    callout_tag(dr, 480, 120, "High Ave & US-9W\n~95 ft ICD (shifted ~8 ft SW)\nClears historic corner homes", bg=(15, 23, 34), border=(231, 166, 50), font=f_sm)
+    callout_tag(dr, 470, 120, "High Ave & US-9W\n~105 ft ICD 2×1 (shifted ~10 ft SW)\nClears historic corner homes", bg=(15, 23, 34), border=(231, 166, 50), font=f_sm)
     callout_tag(dr, 430, 365, "NY-59 / Main St & US-9W\n~125 ft ICD 2×1 (shifted ~13 ft NW)\nClears new SE mixed-use bldg", bg=(15, 23, 34), border=(231, 166, 50), font=f_sm)
     callout_tag(dr, 18, 485, "Live SUMO snapshot · Cyan = Kilby ramp · Green >18 mph · Amber 5–18 · Red <5 mph", bg=(15, 23, 34), border=(120, 140, 165), font=f_sm)
 

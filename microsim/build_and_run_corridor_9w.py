@@ -144,15 +144,16 @@ def build_3rb_network() -> pathlib.Path:
     ]
     n59, e59, con59, _ = make_roundabout_xml(net, "rb59", "261782240", c59[0] - 4.0, c59[1] + 3.0, 19.0, legs_59, ring_lanes=2, ring_speed=11.0)
 
-    # 2. High Ave & US-9W (261782238) — compact single-lane (14.5m / ~95 ft ICD) shifted ~2.5m SW into open apron
+    # 2. High Ave & US-9W (261782238) — compact 2x1 hybrid (16.0m / ~105 ft ICD, 2-lane ring) shifted ~3m SW into open apron
+    #    Handles the heavy 660 vph PM I-87 NB Exit 11 off-ramp alongside unclogged US-9W NB without spilling onto I-287 WB!
     chi = net.getNode("261782238").getCoord()
     legs_hi = [
         ("W", 167.0, "1531815136#0",  "7523730034",  "-1531815136#2", "7523730034",  2, 1, 11.18, "highway.primary"),
-        ("S", -109.0, "-1360090540#2", "12590187254", "1360090540#0", "12590187254", 1, 1, 13.41, "highway.primary"),
+        ("S", -109.0, "-1360090540#2", "12590187254", "1360090540#0", "12590187254", 2, 1, 13.41, "highway.primary"),
         ("E", -16.0, "-1299927420#3", "261800235",   "1299927420#0",  "261800235",   1, 1, 11.18, "highway.tertiary"),
         ("N",  71.0, "801601620#6",   "261777463",   "-801601620#8",  "261777463",   1, 1, 13.41, "highway.primary"),
     ]
-    nhi, ehi, conhi, _ = make_roundabout_xml(net, "rbhi", "261782238", chi[0] - 2.5, chi[1] - 1.5, 14.5, legs_hi, ring_lanes=1, ring_speed=9.8)
+    nhi, ehi, conhi, _ = make_roundabout_xml(net, "rbhi", "261782238", chi[0] - 3.0, chi[1] - 2.0, 16.0, legs_hi, ring_lanes=2, ring_speed=10.2)
 
     nod_p = DATA / "corridor_3rb_patch.nod.xml"
     edg_p = DATA / "corridor_3rb_patch.edg.xml"
@@ -207,10 +208,10 @@ def get_flows(period: str, i287_eb_out: str) -> list[tuple[str, str, str, int]]:
     e_hw_out   = "-24173489"
 
     if period == "am":
-        # AM PEAK (8:00-9:00 AM): Heavy EB/SB commuter wave toward Mario M. Cuomo Bridge & Westchester/NYC
+        # AM PEAK (8:00-9:00 AM): Heavy EB/SB Thruway commuter wave toward Mario M. Cuomo Bridge (114k-152k AADT)
         return [
-            ("i287_main_eb",    e_287_eb_in,  e_287_eb_out, 5400),
-            ("i287_main_wb",    e_287_wb_in,  e_287_wb_out, 3200),
+            ("i287_main_eb",    e_287_eb_in,  e_287_eb_out, 6200),
+            ("i287_main_wb",    e_287_wb_in,  e_287_wb_out, 4400),
             # Exit 11 -> I-287 EB on-ramp (620 vph AM commuter peak = 7,084 AADT @ K=0.088)
             ("ny59eb_to_i287",  e_59w_in,     e_287_eb_out,  500),
             ("wald_to_i287",    e_wald_in,    e_287_eb_out,   65),
@@ -268,8 +269,8 @@ def get_flows(period: str, i287_eb_out: str) -> list[tuple[str, str, str, int]]:
         # I-287 WB (6,200 vph hitting the 4->3 lane drop at Exit 11 + Exit 11 NB on-ramp merge!)
         # NY-59 WB (~1,280 vph at 9W->Exit 11, ~1,620 vph west of Exit 11), US-9W NB (~560+ vph), Exit 11 NB off-ramp (~660 vph)
         return [
-            ("i287_main_eb",    e_287_eb_in,  e_287_eb_out, 3400),
-            ("i287_main_wb",    e_287_wb_in,  e_287_wb_out, 6200),
+            ("i287_main_eb",    e_287_eb_in,  e_287_eb_out, 4800),
+            ("i287_main_wb",    e_287_wb_in,  e_287_wb_out, 6800),
             # Exit 11 -> I-287 EB on-ramp (lighter reverse direction in PM: ~440 vph)
             ("ny59eb_to_i287",  e_59w_in,     e_287_eb_out,  345),
             ("wald_to_i287",    e_wald_in,    e_287_eb_out,   50),
@@ -331,12 +332,21 @@ def build_corridor_routes(run_key: str, period: str, net_path: pathlib.Path, i28
         "<routes>",
         '  <vType id="car" vClass="passenger" accel="2.6" decel="4.5" sigma="0.5" length="4.8" minGap="2.2" maxSpeed="31.3" emissionClass="HBEFA3/PC_G_EU4"/>',
         '  <vType id="truck" vClass="truck" accel="1.3" decel="3.5" sigma="0.4" length="12.0" minGap="3.0" maxSpeed="26.8" emissionClass="HBEFA3/HDV"/>',
+        # Realistic HCM 7th Ed. Thruway mainline car-following (tau=1.35s cars, 1.85s heavy trucks, 11% trucks on I-87/I-287)
+        '  <vType id="hw_car" vClass="passenger" accel="2.2" decel="4.5" sigma="0.6" tau="1.35" length="4.9" minGap="2.5" maxSpeed="24.6" emissionClass="HBEFA3/PC_G_EU4"/>',
+        '  <vType id="hw_truck" vClass="truck" accel="1.0" decel="3.2" sigma="0.5" tau="1.85" length="14.5" minGap="3.5" maxSpeed="21.5" emissionClass="HBEFA3/HDV"/>',
     ]
     for fid, fr, to, vph in flows:
-        vc = max(1, round(vph * 0.94))
-        vt = max(1, round(vph * 0.06))
-        lines.append(f'  <flow id="{fid}_c" type="car" from="{fr}" to="{to}" begin="0" end="{SIM_END}" vehsPerHour="{vc}" departLane="best" departSpeed="max"/>')
-        lines.append(f'  <flow id="{fid}_t" type="truck" from="{fr}" to="{to}" begin="0" end="{SIM_END}" vehsPerHour="{vt}" departLane="best" departSpeed="max"/>')
+        if fid.startswith("i287_main"):
+            vc = max(1, round(vph * 0.89))
+            vt = max(1, round(vph * 0.11))
+            lines.append(f'  <flow id="{fid}_c" type="hw_car" from="{fr}" to="{to}" begin="0" end="{SIM_END}" vehsPerHour="{vc}" departLane="free" departSpeed="max"/>')
+            lines.append(f'  <flow id="{fid}_t" type="hw_truck" from="{fr}" to="{to}" begin="0" end="{SIM_END}" vehsPerHour="{vt}" departLane="free" departSpeed="max"/>')
+        else:
+            vc = max(1, round(vph * 0.94))
+            vt = max(1, round(vph * 0.06))
+            lines.append(f'  <flow id="{fid}_c" type="car" from="{fr}" to="{to}" begin="0" end="{SIM_END}" vehsPerHour="{vc}" departLane="best" departSpeed="max"/>')
+            lines.append(f'  <flow id="{fid}_t" type="truck" from="{fr}" to="{to}" begin="0" end="{SIM_END}" vehsPerHour="{vt}" departLane="best" departSpeed="max"/>')
     lines.append("</routes>")
 
     fp = OUT / f"{run_key}.flows.xml"
@@ -384,7 +394,12 @@ def run_and_export(run_key: str, scen_id: str, period: str, label: str, net_path
         if eid == "162240736":
             traci.edge.setMaxSpeed(eid, 13.41)  # 30 mph tight loop off-ramp
         elif "motorway" in et:
-            if e.getSpeed() > 24.6:
+            # Peak-direction Cuomo Bridge / Exit 11 hill congestion friction (real rush-hour speeds: ~30-35 mph peak dir, 45-50 mph reverse)
+            if period == "am" and eid in ("240212325", "240212325_post", "240212325_pre"):
+                traci.edge.setMaxSpeed(eid, 16.5)   # ~37 mph AM EB approach to Cuomo Bridge
+            elif period == "pm" and eid in ("59048733#0", "59048733#1", "44413097", "44413098"):
+                traci.edge.setMaxSpeed(eid, 14.5)   # ~32 mph PM WB 4->3 lane drop climb past Exit 11
+            elif e.getSpeed() > 24.6:
                 traci.edge.setMaxSpeed(eid, 24.59)  # 55 mph Thruway speed limit
         elif "primary" in et:
             if e.getSpeed() > 15.7:
@@ -464,7 +479,7 @@ def run_and_export(run_key: str, scen_id: str, period: str, label: str, net_path
                     next_id += 1
                 spd = traci.vehicle.getSpeed(vid) * 2.23694
                 ang = int(round(traci.vehicle.getAngle(vid))) % 360
-                is_trk = 1 if traci.vehicle.getTypeID(vid) == "truck" else 0
+                is_trk = 1 if "truck" in traci.vehicle.getTypeID(vid) else 0
                 is_kilby = 2 if (has_kilby and traci.vehicle.getRoadID(vid) == "kilby_onramp") else 0
                 vehs.append([vid_map[vid], round(lon, 5), round(lat, 5), ang, int(round(spd)), is_trk | is_kilby])
                 if not vid.startswith("i287_main"):
@@ -544,7 +559,7 @@ def run_and_export(run_key: str, scen_id: str, period: str, label: str, net_path
             overlays.append({"name": eid, "color": col, "weight": w, "pts": pts})
 
     rbs = []
-    for prefix, r_m, lbl in [("rb", 24.5, "Exit 11 2×1 RB"), ("rb59", 19.5, "59 & 9W 2×1 RB"), ("rbhi", 15.0, "High & 9W RB")]:
+    for prefix, r_m, lbl in [("rb", 24.5, "Exit 11 2×1 RB"), ("rb59", 19.5, "59 & 9W 2×1 RB"), ("rbhi", 16.5, "High & 9W 2×1 RB")]:
         nids = [f"{prefix}_{s}" for s in ("W", "S", "E", "N")]
         if all(net.hasNode(n) for n in nids):
             xs = [net.getNode(n).getCoord()[0] for n in nids]
