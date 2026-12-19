@@ -44,8 +44,9 @@ def render_simple_html(asset_fn, video_fn, include_adv_link: bool = True) -> str
     )
 
     adv_banner = (
-        '<div class="adv-link">Looking for full traffic counts, all 8 simulation runs, and acoustic calculations? '
-        '<a href="advanced.html">View the Technical Edition &rarr;</a></div>'
+        '<div class="adv-link">Want full traffic counts, all 8 simulation runs, or the open-source Eclipse SUMO model? '
+        '<a href="advanced.html">View the Technical Edition &rarr;</a> &nbsp;&middot;&nbsp; '
+        '<a href="https://github.com/aaTman/nyack-corridor-plan" target="_blank" rel="noopener">Open-Source Code &amp; Data on GitHub &nearr;</a></div>'
         if include_adv_link
         else ""
     )
@@ -560,7 +561,7 @@ def render_simple_html(asset_fn, video_fn, include_adv_link: bool = True) -> str
 
 <footer>
   Village of Nyack · Route 59 &amp; Exit 11 Gateway Revitalization Brief
-  {" · <a href='advanced.html'>Technical &amp; Simulation Edition</a>" if include_adv_link else ""}
+  {" · <a href='advanced.html'>Technical &amp; Simulation Edition</a> · <a href='https://github.com/aaTman/nyack-corridor-plan' target='_blank' rel='noopener'>GitHub Repository &nearr;</a>" if include_adv_link else " · <a href='https://github.com/aaTman/nyack-corridor-plan' target='_blank' rel='noopener'>GitHub Repository &nearr;</a>"}
 </footer>
 </body>
 </html>
