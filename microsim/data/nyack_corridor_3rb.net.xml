@@ -2973,6 +2973,9 @@
         <phase duration="39" state="rrrGGgGrr" minDur="10" maxDur="50" />
         <phase duration="6" state="rrryyyGrr" />
     </tlLogic>
+    <tlLogic id="7521423798" type="static" programID="0" offset="0">
+        <phase duration="90" state="GGGGG" />
+    </tlLogic>
     <tlLogic id="ny59_eb_merge" type="static" programID="0" offset="0">
         <phase duration="82" state="GG" />
         <phase duration="3" state="yy" />
@@ -3689,7 +3692,7 @@
         <request index="3" response="00000" foes="00000" cont="0" />
         <request index="4" response="00000" foes="00000" cont="0" />
     </junction>
-    <junction id="7521423798" type="priority" x="1339.00" y="1822.40" incLanes="-1369647654#5_0 -1369647654#5_1 wald_eb_slip_0 1359237928_0 1359237928_1" intLanes=":7521423798_0_0 :7521423798_0_1 :7521423798_2_0 :7521423798_3_0 :7521423798_3_1" shape="1342.35,1830.41 1344.52,1823.64 1342.42,1817.60 1333.48,1812.44 1332.10,1814.06 1331.25,1814.47 1330.30,1814.61 1329.25,1814.48 1328.09,1814.08 1326.79,1817.00 1328.28,1817.96 1328.45,1818.40 1328.23,1818.83 1327.63,1819.23 1326.65,1819.62 1330.54,1831.81 1332.99,1830.94 1334.87,1830.20 1336.47,1829.68 1338.06,1829.48 1339.92,1829.69">
+    <junction id="7521423798" type="traffic_light" x="1339.00" y="1822.40" incLanes="-1369647654#5_0 -1369647654#5_1 wald_eb_slip_0 1359237928_0 1359237928_1" intLanes=":7521423798_0_0 :7521423798_0_1 :7521423798_2_0 :7521423798_3_0 :7521423798_3_1" shape="1342.35,1830.41 1344.52,1823.64 1342.42,1817.60 1333.48,1812.44 1332.10,1814.06 1331.25,1814.47 1330.30,1814.61 1329.25,1814.48 1328.09,1814.08 1326.79,1817.00 1328.28,1817.96 1328.45,1818.40 1328.23,1818.83 1327.63,1819.23 1326.65,1819.62 1330.54,1831.81 1332.99,1830.94 1334.87,1830.20 1336.47,1829.68 1338.06,1829.48 1339.92,1829.69">
         <request index="0" response="00000" foes="00000" cont="0" />
         <request index="1" response="00000" foes="00000" cont="0" />
         <request index="2" response="00000" foes="00000" cont="0" />
@@ -3998,8 +4001,8 @@
     <connection from="-1360090539#1" to="-1360090540#2" fromLane="0" toLane="1" via=":12590187254_1_1" dir="s" state="M" />
     <connection from="-1360090540#2" to="rbhi_S_E" fromLane="0" toLane="0" via=":rbhi_S_0_0" dir="r" state="m" visibility="9.00" />
     <connection from="-1360090540#2" to="rbhi_S_E" fromLane="1" toLane="1" via=":rbhi_S_0_1" dir="r" state="m" visibility="9.00" />
-    <connection from="-1369647654#5" to="-1359237928" fromLane="0" toLane="0" via=":7521423798_0_0" dir="s" state="M" />
-    <connection from="-1369647654#5" to="-1359237928" fromLane="1" toLane="1" via=":7521423798_0_1" dir="s" state="M" />
+    <connection from="-1369647654#5" to="-1359237928" fromLane="0" toLane="0" via=":7521423798_0_0" tl="7521423798" linkIndex="0" dir="s" state="O" />
+    <connection from="-1369647654#5" to="-1359237928" fromLane="1" toLane="1" via=":7521423798_0_1" tl="7521423798" linkIndex="1" dir="s" state="O" />
     <connection from="-1370476779#0" to="-1548740248#2" fromLane="0" toLane="0" via=":261776462_0_0" dir="s" state="M" />
     <connection from="-1370476779#0" to="-1548740248#2" fromLane="1" toLane="1" via=":261776462_0_1" dir="s" state="M" />
     <connection from="-1370476779#0" to="-1370476780" fromLane="1" toLane="0" via=":261776462_2_0" dir="l" state="m" />
@@ -4138,8 +4141,8 @@
     <connection from="-24176689#5" to="-24176689#4" fromLane="0" toLane="0" via=":261803436_3_0" dir="s" state="M" />
     <connection from="-24176689#5" to="24174151#0" fromLane="0" toLane="0" via=":261803436_4_0" dir="l" state="m" />
     <connection from="-24176689#5" to="24176689#5" fromLane="0" toLane="0" via=":261803436_5_0" dir="t" state="m" />
-    <connection from="-24177019#2" to="rb_N_NW" fromLane="0" toLane="0" via=":rb_N_3_0" dir="r" state="m" visibility="9.00" />
-    <connection from="-24177019#2" to="rb_N_NW" fromLane="0" toLane="1" via=":rb_N_3_1" dir="r" state="m" visibility="9.00" />
+    <connection from="-24177019#2" to="rb_N_NW" fromLane="0" toLane="0" keepClear="0" via=":rb_N_3_0" dir="r" state="m" visibility="24.00" />
+    <connection from="-24177019#2" to="rb_N_NW" fromLane="0" toLane="1" keepClear="0" via=":rb_N_3_1" dir="r" state="m" visibility="24.00" />
     <connection from="-24177028#3" to="-8113984#8" fromLane="0" toLane="0" via=":359997582_0_0" dir="s" state="M" />
     <connection from="-24177028#3" to="24172357#0" fromLane="0" toLane="0" via=":359997582_1_0" dir="l" state="m" />
     <connection from="-24177028#3" to="24177028#0" fromLane="0" toLane="0" via=":359997582_2_0" dir="t" state="m" />
@@ -4269,8 +4272,8 @@
     <connection from="1356643957" to="1356643956" fromLane="0" toLane="0" via=":12556198293_0_0" dir="s" state="M" />
     <connection from="1356643957" to="1356643956" fromLane="0" toLane="1" via=":12556198293_0_1" dir="s" state="M" />
     <connection from="1356643958" to="1356643957" fromLane="0" toLane="0" via=":12556198294_0_0" dir="s" state="M" />
-    <connection from="1359237928" to="119667229" fromLane="0" toLane="1" pass="1" via=":7521423798_3_0" dir="s" state="M" />
-    <connection from="1359237928" to="119667229" fromLane="1" toLane="2" pass="1" via=":7521423798_3_1" dir="s" state="M" />
+    <connection from="1359237928" to="119667229" fromLane="0" toLane="1" pass="1" via=":7521423798_3_0" tl="7521423798" linkIndex="3" dir="s" state="O" />
+    <connection from="1359237928" to="119667229" fromLane="1" toLane="2" pass="1" via=":7521423798_3_1" tl="7521423798" linkIndex="4" dir="s" state="O" />
     <connection from="1360090539#0" to="1356643958" fromLane="0" toLane="0" via=":261782239_0_0" dir="s" state="M" />
     <connection from="1360090539#0" to="32049841#0" fromLane="0" toLane="0" via=":261782239_1_0" dir="l" state="m" />
     <connection from="1360090539#0" to="-1360090539#1" fromLane="0" toLane="0" via=":261782239_2_0" dir="t" state="m" />
@@ -4554,7 +4557,7 @@
     <connection from="965740354" to="1102594588" fromLane="3" toLane="4" via=":7520975165_0_4" dir="s" state="M" />
     <connection from="9770278" to="59048733#1-AddedOnRampEdge" fromLane="0" toLane="0" via=":2479628623_3_0" dir="s" state="M" />
     <connection from="kilby_onramp" to="240212325_post" fromLane="0" toLane="0" via=":i287_kilby_merge_0_0" dir="s" state="M" />
-    <connection from="offramp_eb_merge" to="rb_NW_W" fromLane="0" toLane="1" via=":rb_NW_2_0" dir="r" state="m" visibility="9.00" />
+    <connection from="offramp_eb_merge" to="rb_NW_W" fromLane="0" toLane="1" keepClear="0" via=":rb_NW_2_0" dir="r" state="m" visibility="22.00" />
     <connection from="offramp_wb_slip" to="-1370476779#2" fromLane="0" toLane="0" pass="1" via=":261804245_2_0" dir="s" state="M" />
     <connection from="rb59_E_N" to="-1356643956" fromLane="0" toLane="0" via=":rb59_N_2_0" dir="r" state="M" />
     <connection from="rb59_E_N" to="rb59_N_W" fromLane="0" toLane="0" via=":rb59_N_3_0" dir="s" state="M" />
@@ -4594,9 +4597,9 @@
     <connection from="rbhi_W_S" to="1360090540#0" fromLane="0" toLane="0" via=":rbhi_S_2_0" dir="r" state="M" />
     <connection from="rbhi_W_S" to="rbhi_S_E" fromLane="0" toLane="0" via=":rbhi_S_3_0" dir="s" state="M" />
     <connection from="rbhi_W_S" to="rbhi_S_E" fromLane="1" toLane="1" via=":rbhi_S_3_1" dir="s" state="M" />
-    <connection from="wald_eb_slip" to="119667229" fromLane="0" toLane="0" pass="1" via=":7521423798_2_0" dir="r" state="M" />
-    <connection from="wald_nb_entry" to="rb_S_E" fromLane="0" toLane="0" via=":rb_S_0_0" dir="r" state="m" visibility="9.00" />
-    <connection from="wald_nb_entry" to="rb_S_E" fromLane="0" toLane="1" via=":rb_S_0_1" dir="r" state="m" visibility="9.00" />
+    <connection from="wald_eb_slip" to="119667229" fromLane="0" toLane="0" pass="1" via=":7521423798_2_0" tl="7521423798" linkIndex="2" dir="r" state="O" />
+    <connection from="wald_nb_entry" to="rb_S_E" fromLane="0" toLane="0" keepClear="0" via=":rb_S_0_0" dir="r" state="m" visibility="24.00" />
+    <connection from="wald_nb_entry" to="rb_S_E" fromLane="0" toLane="1" keepClear="0" via=":rb_S_0_1" dir="r" state="m" visibility="24.00" />
 
     <connection from=":10922907425_0" to="1299927429" fromLane="0" toLane="0" dir="s" state="M" />
     <connection from=":10922907425_1" to="-119667180" fromLane="0" toLane="0" dir="s" state="M" />

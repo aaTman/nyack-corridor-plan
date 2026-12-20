@@ -279,6 +279,7 @@
   const SIG_COORDS = {
     e11: [41.09441, -73.93609],
     m:   [41.09452, -73.93669],
+    mw:  [41.09427, -73.93538],
     s59: [41.09239, -73.92871],
     shi: [41.09379, -73.92794],
   };
@@ -294,7 +295,7 @@
       loader.style.display = "flex";
       loader.textContent = `Loading ${currentPeriod.toUpperCase()} peak Eclipse SUMO trajectories...`;
       try {
-        const res = await fetch(`sim_data/${key}.json?v=8`);
+        const res = await fetch(`sim_data/${key}.json?v=9`);
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const json = await res.json();
         const maps = json.frames.map(f => {

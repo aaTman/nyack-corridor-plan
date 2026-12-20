@@ -129,7 +129,7 @@ def rebuild_option_b(base_net: pathlib.Path, g: dict) -> pathlib.Path:
     nod_lines = [
         "<nodes>",
         '  <delete id="261804249"/>',
-        f'  <node id="7521423798" x="{p_752_east[0]:.2f}" y="{p_752_east[1]:.2f}" type="priority"/>',
+        f'  <node id="7521423798" x="{p_752_east[0]:.2f}" y="{p_752_east[1]:.2f}" type="traffic_light"/>',
         f'  <node id="i287_kilby_merge" x="{g["merge_pt"][0]:.2f}" y="{g["merge_pt"][1]:.2f}" type="priority"/>',
         f'  <node id="offramp_split" x="{g["n_split"][0]:.2f}" y="{g["n_split"][1]:.2f}" type="priority"/>',
         f'  <node id="ny59_eb_merge" x="{g["n_eb_merge"][0]:.2f}" y="{g["n_eb_merge"][1]:.2f}" type="traffic_light"/>',

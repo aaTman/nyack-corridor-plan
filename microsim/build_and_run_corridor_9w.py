@@ -449,11 +449,21 @@ def run_and_export(run_key: str, scen_id: str, period: str, label: str, net_path
     hi_tls = next((tid for tid in tls_ids if "261782238" in tid), None)
     s59_tls = next((tid for tid in tls_ids if "261782240" in tid), None)
 
+    has_wb_meter = False
     if enable_metering:
         n_sig = len(traci.trafficlight.getRedYellowGreenState("ny59_eb_merge"))
         all_g, all_y, all_r = "G" * n_sig, "y" * n_sig, "r" * n_sig
         traci.trafficlight.setRedYellowGreenState("ny59_eb_merge", all_g)
         meter_y_until = meter_r_until = meter_cd_until = 0.0
+        # Symmetric FHWA NCHRP 672 queue-triggered WB metering at 7521423798 for I-87 SB off-ramp (EB lanes stay permanent G!)
+        if "7521423798" in tls_ids:
+            has_wb_meter = True
+            clinks = traci.trafficlight.getControlledLinks("7521423798")
+            wb_g = "".join("G" for _ in clinks)
+            wb_y = "".join("y" if (lnk and lnk[0][0].startswith("-1369647654#5")) else "G" for lnk in clinks)
+            wb_r = "".join("r" if (lnk and lnk[0][0].startswith("-1369647654#5")) else "G" for lnk in clinks)
+            traci.trafficlight.setRedYellowGreenState("7521423798", wb_g)
+            wb_y_until = wb_r_until = wb_cd_until = 0.0
 
     q_edges = [e.getID() for e in net.getEdges() if not e.getID().startswith(":") and "motorway" not in (e.getType() or "")]
     has_kilby = net.hasEdge("kilby_onramp")
@@ -473,6 +483,7 @@ def run_and_export(run_key: str, scen_id: str, period: str, label: str, net_path
         step_idx += 1
 
         meter_state = "off"
+        wb_meter_state = "off"
         if enable_metering:
             wald_q = traci.edge.getLastStepHaltingNumber("wald_nb_entry") + traci.lane.getLastStepHaltingNumber("-8113984#6_1")
             if t >= meter_cd_until and t >= meter_r_until and wald_q >= 2:
@@ -488,6 +499,22 @@ def run_and_export(run_key: str, scen_id: str, period: str, label: str, net_path
             else:
                 traci.trafficlight.setRedYellowGreenState("ny59_eb_merge", all_g)
                 meter_state = "green"
+
+            if has_wb_meter:
+                off_q = traci.edge.getLastStepHaltingNumber("offramp_eb_merge") + traci.lane.getLastStepHaltingNumber("162240672_1")
+                if t >= wb_cd_until and t >= wb_r_until and off_q >= 2:
+                    wb_y_until = t + 3.0
+                    wb_r_until = t + 12.0
+                    wb_cd_until = t + 36.0
+                if t < wb_y_until:
+                    traci.trafficlight.setRedYellowGreenState("7521423798", wb_y)
+                    wb_meter_state = "yellow"
+                elif t < wb_r_until:
+                    traci.trafficlight.setRedYellowGreenState("7521423798", wb_r)
+                    wb_meter_state = "red"
+                else:
+                    traci.trafficlight.setRedYellowGreenState("7521423798", wb_g)
+                    wb_meter_state = "green"
 
         if t >= WARMUP:
             if has_kilby and step_idx % 2 == 0:
@@ -532,6 +559,8 @@ def run_and_export(run_key: str, scen_id: str, period: str, label: str, net_path
                 sig["e11"] = "G" if st[1] in ("G", "g") else ("N" if (len(st) > 5 and st[5] in ("G", "g")) else "Y")
             if enable_metering:
                 sig["m"] = meter_state[0].upper()
+                if has_wb_meter:
+                    sig["mw"] = wb_meter_state[0].upper()
             if has_9w_tls:
                 if s59_tls:
                     st59 = traci.trafficlight.getRedYellowGreenState(s59_tls)
