@@ -1,0 +1,87 @@
+# Changelog
+
+All notable changes to the **Nyack Route 59 & Exit 11 Corridor Revitalization Plan** (traffic microsimulations, engineering visuals, interactive map, and policy briefs) are documented in this file.
+
+This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+---
+
+## [1.0.0] - 2026-12-20
+
+### Added
+- **`CHANGELOG.md`** and Semantic Versioning release tags (`v0.1.0`–`v1.0.0`) with GitHub Releases tracking every major simulation and policy brief milestone.
+- **`Signal / Metering` legend item** and updated Exit 11 quick-jump guidance in the live interactive simulator (`web/sim.html`).
+
+### Changed
+- **Re-rendered both Exit 11 MP4 simulation videos** (`nyack_sumo_rush_hour.mp4` and `nyack_sumo_dutch_vs_roundabout.mp4`, cache-busted `?v=9`) using the final verified uniform 2-lane Exit 11 roundabout, 390-ft NY-59 WB off-ramp slip add-lane, separate 1-lane Old Mountainview Avenue leg, Kilby Street on-ramp, and live symmetric EB + WB FHWA queue-triggered metering indicators.
+- **Synchronized all copy, KPIs, tables, and captions** across `web/index.html`, `web/advanced.html`, `web/sim.html`, `build_simple_brief.py`, and `README.md`:
+  - Updated Executive Summary and Technical Edition headline KPIs to the verified full-corridor results (**`48s` AM / `78s` PM** delay, **−94% AM / −88% PM**, **−39–45% CO₂**, PM peak queues down **−85%** from `222` to `34` cars).
+  - Reconciled the Option A vs. Option B gateway comparison table on `web/index.html` with the full-corridor AM/PM simulation outputs (`51s AM / 2.6 min PM` I-87 off-ramp wait in Option B vs. `3.7 / 9.4 min` in Option A).
+  - Clarified Stage 1 (isolated Exit 11 8-configuration screening) vs. Stage 2 (full Exit 11 ↔ US-9W AM & PM corridor evaluation) in `web/advanced.html`.
+
+### Fixed
+- Fixed a reversed peak-queue range string (`175–34 cars`) on `web/index.html` and outdated Kilby on-ramp throughput/speed captions (`622` → `620–625 veh/hr` AM, `442–467` → `442–443 veh/hr` PM, `35.6–37.3` → `35.4–37.4 mph`) on `web/advanced.html`.
+
+---
+
+## [0.5.0] - 2026-12-20
+
+### Added
+- **Symmetric FHWA NCHRP 672 queue-triggered WB metering** at NY-59 WB (`7521423798`) to create reliable entry gaps for the I-87 SB off-ramp NW roundabout leg while keeping NY-59 EB lanes permanently green (`G`).
+
+### Changed
+- **Uniform 2-lane spiral roundabouts across the entire corridor** (`Exit 11 ~157 ft ICD`, `NY-59 & US-9W ~125 ft ICD`, `High Ave & US-9W ~105 ft ICD`) with balanced **2-lane NY-59 EB entry (`63% / 37%`)**.
+- Enforced spiral outer-lane exit rules at 2-lane exits across all three roundabouts, eliminating internal lane X-crossings.
+
+### Fixed
+- Eliminated all circulating ring yields (`0` internal `state="m"` yields and `0` stopped vehicles inside any roundabout ring across peak hours).
+- Resolved excessive I-87 SB off-ramp backup by pairing aggressive gap acceptance (`jmTimegapMinor`) with symmetric peak-only NY-59 WB metering, passing a full 6-point QA audit (roundabout continuity, zero wrong-way/reversing vehicles, exact lane counts, signals/stops, calibrated speeds, and NYSDOT AADT screenlines).
+
+---
+
+## [0.4.0] - 2026-12-20
+
+### Changed
+- **Complete Exit 11 off-ramp & Old Mountainview geometry overhaul:**
+  - Kept **Old Mountainview Avenue strictly 1 lane SB / 1 lane NB** entering its own dedicated north roundabout leg (`rb_N`), with zero pre-roundabout merge with the I-87 off-ramp.
+  - Split the **2-lane I-87 SB off-ramp** north of Route 59 into **1 dedicated westbound bypass slip lane** feeding a **390-ft right-hand add-lane on NY-59 WB** (3 lanes tapering to 2) plus **1 dedicated NW roundabout leg (`rb_NW`)**—eliminating any crossing of NY-59 WB traffic.
+
+### Fixed
+- Trimmed OpenStreetMap polyline vertices on NY-59 EB/WB (`119667229` and `-1369647654#5`) at moved node `7521423798`, completely eliminating reversing/boomerang vehicles west of the Exit 11 roundabout.
+
+---
+
+## [0.3.0] - 2026-12-20
+
+### Added
+- **`bake_realistic_speeds()` pre-routing pass** in `microsim/build_and_run_corridor_9w.py` applying calibrated Village of Nyack speed limits (`25–32 mph` local/arterial, `30 mph` loop ramps, `55 mph` Thruway) directly into `.net.xml` before `duarouter`.
+
+### Fixed
+- Eliminated unrealistic residential cut-through traffic on **Upper Depew Avenue** caused by untagged OSM defaults.
+- Removed sub-meter micro-edges at Exit 11 and fixed merge priorities so all 4 scenarios run on 100% identical AM (`14,505 vph`) and PM (`16,383 vph`) corridor demand.
+
+---
+
+## [0.2.0] - 2026-12-19
+
+### Changed
+- **Upgraded I-87/I-287 Thruway AM & PM mainline calibration** to reflect heavy two-way Mario M. Cuomo Bridge corridor traffic (`6,200–6,800 vph` peak direction, `4,400–4,800 vph` reverse direction) using HCM 7th Ed. headways and **`11%` heavy truck mix**.
+- Upgraded **High Avenue & US-9W** from a single-lane circle to a compact 2-lane roundabout (`~105 ft` ICD, shifted ~10 ft SW into open apron) to absorb heavy PM Exit 11 NB off-ramp + US-9W NB volumes without impacting historic corner homes.
+
+---
+
+## [0.1.0] - 2026-12-19
+
+### Added
+- **Initial public release** of the Nyack Route 59 & Exit 11 Corridor Revitalization Plan (`https://nyack.espr.ai/` and `aaTman/nyack-corridor-plan`):
+  - **Executive Policy Brief** (`web/index.html`) and **Technical & Engineering Edition** (`web/advanced.html`) with public GitHub repository links.
+  - **Live Interactive Eclipse SUMO 1.29 Traffic Simulator** (`web/sim.html`) with AM (8:30 AM) & PM (5:30 PM) peaks, Esri World Imagery + OpenStreetMap basemaps, and instant corridor jump presets.
+  - **Real 6-inch NYS Aerial Site Visualizations** for the Exit 11 ramp relocation to Kilby Street, Dutch-style Option A protected signal vs. Option B roundabout, walkable **Community Land Trust (CLT) Cottage Courts** (~22.3 gross acres, 130–185 units), and the **3,591 LF Upper Depew / I-287 cut-crest acoustic sound barrier** (`−10 to −14.5 dBA`, unlocked via FHWA 23 CFR Part 772 Type I bundling).
+  - **Verified Corridor Safety Analysis** from NHTSA FARS (2010–2024) and NYS DMV Open Data (`e8ky-4vqe`, 2021–2024), plus **dedicated far-side recessed bus-stop setback lanes for egress**.
+
+[1.0.0]: https://github.com/aaTman/nyack-corridor-plan/compare/v0.5.0...v1.0.0
+[0.5.0]: https://github.com/aaTman/nyack-corridor-plan/compare/v0.4.0...v0.5.0
+[0.4.0]: https://github.com/aaTman/nyack-corridor-plan/compare/v0.3.0...v0.4.0
+[0.3.0]: https://github.com/aaTman/nyack-corridor-plan/compare/v0.2.0...v0.3.0
+[0.2.0]: https://github.com/aaTman/nyack-corridor-plan/compare/v0.1.0...v0.2.0
+[0.1.0]: https://github.com/aaTman/nyack-corridor-plan/releases/tag/v0.1.0

@@ -5,6 +5,7 @@ An open-source traffic microsimulation, acoustic engineering, and land-use polic
 - **Live Executive Policy Brief:** https://nyack.espr.ai/
 - **Technical & Engineering Edition:** https://nyack.espr.ai/advanced.html
 - **Live Interactive Traffic Simulator (AM & PM Peak):** https://nyack.espr.ai/sim.html
+- **Release History & Changelog:** [CHANGELOG.md](CHANGELOG.md) · [GitHub Releases](https://github.com/aaTman/nyack-corridor-plan/releases)
 
 ---
 
