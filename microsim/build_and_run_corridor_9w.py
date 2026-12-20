@@ -326,6 +326,41 @@ def get_flows(period: str, i287_eb_out: str) -> list[tuple[str, str, str, int]]:
         ]
 
 
+def bake_realistic_speeds(net_path: pathlib.Path):
+    """Bake real Village of Nyack speed limits directly into .net.xml BEFORE duarouter runs!
+    Prevents duarouter from treating untagged 25 mph residential streets (like Upper Depew Ave) as 50 mph shortcuts."""
+    tree = ET.parse(net_path)
+    root = tree.getroot()
+    changed = 0
+    for edge in root.findall("edge"):
+        eid = edge.attrib.get("id", "")
+        if eid.startswith(":"):
+            continue
+        et = edge.attrib.get("type", "")
+        cap = None
+        if eid == "162240736":
+            cap = 13.41  # 30 mph tight loop off-ramp
+        elif "motorway" in et:
+            cap = 24.59  # 55 mph Thruway
+        elif "primary" in et:
+            cap = 14.30  # 32 mph NY-59 / US-9W
+        elif any(k in et for k in ("secondary", "tertiary", "residential", "unclassified", "service")):
+            cap = 11.18  # 25 mph village streets (Main St, High Ave E, Upper Depew, Waldron)
+        if cap is None:
+            continue
+        for lane in edge.findall("lane"):
+            try:
+                cur = float(lane.attrib.get("speed", "0"))
+            except ValueError:
+                continue
+            if cur > cap + 0.05:
+                lane.attrib["speed"] = f"{cap:.2f}"
+                changed += 1
+    if changed:
+        tree.write(net_path, encoding="utf-8", xml_declaration=True)
+    return changed
+
+
 def build_corridor_routes(run_key: str, period: str, net_path: pathlib.Path, i287_eb_out: str) -> pathlib.Path:
     flows = get_flows(period, i287_eb_out)
     lines = [
@@ -588,6 +623,10 @@ def main():
         ("corridor_option_b", "Option B: Exit 11 RB + Kilby", str(DATA / "nyack_scenario_f_waldron_fix.net.xml"), "240212325_post", True, False, True),
         ("corridor_3rb",      "3-Roundabout Corridor (Exit 11 + 9W)", str(net_3rb), "240212325_post", True, False, False),
     ]
+    # Bake real village speed limits into ALL 4 .net.xml files BEFORE duarouter runs!
+    for _, _, npth, *_ in configs:
+        n_chg = bake_realistic_speeds(pathlib.Path(npth))
+        print(f"Speed-baked {pathlib.Path(npth).name}: {n_chg} lanes capped", flush=True)
     jobs = [(p, *cfg) for p in ("pm", "am") for cfg in configs]
     results = {"am": {}, "pm": {}}
     with ProcessPoolExecutor(max_workers=4) as ex:

@@ -40,22 +40,21 @@ def get_aligned_shared_geometry(base_net: pathlib.Path):
         p_245,
     ]
 
-    # NY-59 EB merge node sits directly ON the real OSM NY-59 EB centerline
-    n_eb_merge = (1240.0, 1848.7)
+    # NY-59 EB merge node sits directly ON the real OSM NY-59 EB centerline (30m west of rb_W -> no 0.2m micro-edge!)
+    n_eb_merge = (1228.96, 1852.34)
     ny59_eb_pre_pts = [
         p_245,
         (1176.92, 1870.23),
         (1199.55, 1862.27),
         (1214.55, 1857.07),
-        (1228.96, 1852.34),
         n_eb_merge,
     ]
 
     # Off-ramp EB branch curves cleanly over existing paved apron into ny59_eb_merge
     offramp_eb_pts = [
         n_split,
-        (1257.5, 1871.0),
-        (1251.5, 1857.0),
+        (1256.0, 1872.0),
+        (1246.0, 1858.5),
         n_eb_merge,
     ]
 
@@ -86,8 +85,8 @@ def get_aligned_shared_geometry(base_net: pathlib.Path):
 
 
 def rebuild_option_b(base_net: pathlib.Path, g: dict) -> pathlib.Path:
-    cx, cy = g["cx"] + 3.0, g["cy"] + 3.0
-    radius = 23.0
+    cx, cy = g["cx"], g["cy"]
+    radius = 21.5
     ring_specs = [("rb_W", 164.0), ("rb_S", -92.0), ("rb_E", -16.0), ("rb_N", 94.0)]
     pts = {nid: (cx + radius * math.cos(math.radians(ang)), cy + radius * math.sin(math.radians(ang)))
            for nid, ang in ring_specs}
@@ -98,21 +97,25 @@ def rebuild_option_b(base_net: pathlib.Path, g: dict) -> pathlib.Path:
         return [(cx + radius * math.cos(math.radians(a1 + diff * (i / steps))),
                  cy + radius * math.sin(math.radians(a1 + diff * (i / steps)))) for i in range(steps + 1)]
 
-    # Waldron split ON real Waldron Ave centerline, north enough so slip stays 100% outside white building!
-    n_wald_split = (1278.6, 1804.0)
-    wald_pre_pts = [pt for pt in g["wald_nb_raw"] if pt[1] < 1803.0] + [n_wald_split]
+    # Shift node 7521423798 ~22m east along NY-59 centerline so 1359237928 / -1359237928 are ~25m long (no 0.2m micro-edge!)
+    p_752_east = (1339.0, 1822.4)
+
+    # Waldron split ON exact OSM Waldron Ave vertex (33m south of rb_S -> clean ~22m wald_nb_entry!)
+    n_wald_split = (1277.38, 1786.17)
+    wald_pre_pts = [pt for pt in g["wald_nb_raw"] if pt[1] < 1785.5] + [n_wald_split]
     wald_sb_pts = [pts["rb_S"]] + [pt for pt in g["wald_sb_raw"] if pt[1] < pts["rb_S"][1] - 1.0]
     slip_shape = [
         n_wald_split,
-        (1281.5, 1817.0),
-        (1288.5, 1826.5),
-        (1302.0, 1829.5),
-        g["p_752"],
+        (1288.0, 1796.0),
+        (1302.0, 1806.0),
+        (1320.0, 1814.0),
+        p_752_east,
     ]
 
     nod_lines = [
         "<nodes>",
         '  <delete id="261804249"/>',
+        f'  <node id="7521423798" x="{p_752_east[0]:.2f}" y="{p_752_east[1]:.2f}" type="priority"/>',
         f'  <node id="i287_kilby_merge" x="{g["merge_pt"][0]:.2f}" y="{g["merge_pt"][1]:.2f}" type="priority"/>',
         f'  <node id="offramp_split" x="{g["n_split"][0]:.2f}" y="{g["n_split"][1]:.2f}" type="priority"/>',
         f'  <node id="ny59_eb_merge" x="{g["n_eb_merge"][0]:.2f}" y="{g["n_eb_merge"][1]:.2f}" type="traffic_light"/>',
@@ -150,10 +153,10 @@ def rebuild_option_b(base_net: pathlib.Path, g: dict) -> pathlib.Path:
         f'  <edge id="offramp_wb_slip" from="offramp_split" to="261804245" numLanes="1" speed="13.41" priority="9" type="highway.motorway_link" shape="{bn.shape_str(g["offramp_wb_pts"])}"/>',
         f'  <edge id="offramp_eb_merge" from="offramp_split" to="ny59_eb_merge" numLanes="1" speed="15.65" priority="10" type="highway.motorway_link" shape="{bn.shape_str(g["offramp_eb_pts"])}"/>',
         f'  <edge id="761354581_pre" from="261804245" to="ny59_eb_merge" numLanes="2" speed="13.41" priority="10" type="highway.primary" shape="{bn.shape_str(g["ny59_eb_pre_pts"])}"/>',
-        '  <edge id="761354581" from="ny59_eb_merge" to="rb_W" numLanes="3" speed="13.41" priority="9" type="highway.primary"/>',
-        '  <edge id="-761354576" from="rb_W" to="261804245" numLanes="2" speed="13.41" priority="9" type="highway.primary"/>',
-        '  <edge id="1359237928" from="rb_E" to="7521423798" numLanes="2" speed="13.41" priority="9" type="highway.primary"/>',
-        '  <edge id="-1359237928" from="7521423798" to="rb_E" numLanes="2" speed="13.41" priority="9" type="highway.primary"/>',
+        '  <edge id="761354581" from="ny59_eb_merge" to="rb_W" numLanes="3" speed="13.41" priority="12" type="highway.primary"/>',
+        '  <edge id="-761354576" from="rb_W" to="261804245" numLanes="2" speed="13.41" priority="12" type="highway.primary"/>',
+        '  <edge id="1359237928" from="rb_E" to="7521423798" numLanes="2" speed="13.41" priority="12" type="highway.primary"/>',
+        '  <edge id="-1359237928" from="7521423798" to="rb_E" numLanes="2" speed="13.41" priority="12" type="highway.primary"/>',
         f'  <edge id="-8113984#6" from="6601940930" to="wald_nb_split" numLanes="2" speed="13.41" priority="7" type="highway.tertiary" shape="{bn.shape_str(wald_pre_pts)}"/>',
         '  <edge id="wald_nb_entry" from="wald_nb_split" to="rb_S" numLanes="1" speed="13.41" priority="6" type="highway.tertiary"/>',
         f'  <edge id="wald_eb_slip" from="wald_nb_split" to="7521423798" numLanes="1" speed="13.41" priority="8" type="highway.tertiary" shape="{bn.shape_str(slip_shape)}"/>',
