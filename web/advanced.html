@@ -248,9 +248,9 @@
       <div class="sub">NYSDOT stn 853009 shifted from hazardous EB left turn to Kilby right-diverge</div>
     </div>
     <div class="kpi green">
-      <div class="lbl">Phase 2 Final (Fix F2) Delay</div>
-      <div class="val">33.7s (-82%)</div>
-      <div class="sub">100% Waldron &amp; Off-Ramp served · CO₂ -42% · Peak Q −87%</div>
+      <div class="lbl">3-Roundabout Corridor Delay</div>
+      <div class="val">48s AM / 78s PM</div>
+      <div class="sub">−94% AM &amp; −88% PM vs. baseline · CO₂ −39–45% · PM Peak Q −85% (222→34)</div>
     </div>
     <div class="kpi gold">
       <div class="lbl">CLT &amp; Social Housing</div>
@@ -286,23 +286,24 @@
       <h2>1. Eclipse SUMO Microsimulation &amp; Interchange Engineering</h2>
       <span class="tag">OpenStreetMap + NYSDOT AADT · Eclipse SUMO 1.29</span>
     </div>
-    <p>To move beyond spreadsheet estimates, we constructed a calibrated <strong>Eclipse SUMO 1.29 microscopic traffic simulation</strong> directly on Nyack’s real OpenStreetMap network (`nyack_corridor.osm`), simulating a full 60-minute peak hour (+ 10-min warmup, 94% passenger / 6% heavy truck Krauß + LC2013 dynamics) using official NYSDOT AADT volumes (<strong>NY-59 W: 25,314 AADT</strong>; <strong>NY-59 E: 20,865 AADT</strong>; <strong>Mountainview→I-87 SB ramp: 7,084 AADT</strong>; <strong>I-87 SB off-ramp: 6,132 AADT</strong>; <strong>I-287 EB mainline</strong>).</p>
+    <p>To move beyond spreadsheet estimates, we constructed a calibrated <strong>Eclipse SUMO 1.29 microscopic traffic simulation</strong> directly on Nyack’s real OpenStreetMap network (<code>nyack_corridor.osm</code>, 0.5 s physics step, Krauß + LC2013 dynamics), evaluated across both <strong>AM Morning Peak (8:30 AM, 14,505 vph corridor + Thruway)</strong> and <strong>PM Evening Peak (5:30 PM, 16,383 vph)</strong> using official NYSDOT AADT counts (<strong>NY-59 W: 25,314 AADT</strong>; <strong>NY-59 E: 20,865 AADT</strong>; <strong>Mountainview→I-87 SB ramp: 7,084 AADT</strong>; <strong>I-87 SB off-ramp: 6,132 AADT</strong>; <strong>I-87/I-287 mainline: 114,142–152,040 AADT</strong> with 11% heavy trucks) and calibrated <strong>25–32 mph</strong> village arterial speeds with zero residential cut-throughs on Upper Depew Avenue.</p>
 
     <figure>
-      <img src="assets/phase2_2x1_roundabout_mockup.png" alt="Upgraded Architectural and Engineering Mockup of Phase 2 Final Recommended 4-Leg 2x1 Hybrid Roundabout with Waldron Slip Lane and Part-Time Metering"/>
-      <figcaption><strong>Phase 2 Final Recommended Design (Fix F2) — Detailed Plan Mockup on Actual 6&quot; NYS Aerial Photo:</strong> To-scale 155 ft ICD 4-leg 2×1 Hybrid (&ldquo;Turbo&rdquo;) Roundabout shifted ~10 ft NE into reclaimed ramp right-of-way, showing the I-87 SB Off-Ramp Y-Split Bypass, the Waldron Ave NB channelized right-turn slip lane with pork-chop pedestrian refuge island and raised crosswalk, the Waldron inductive queue loop linked to an FHWA part-time metering head on NY-59 EB, brick truck apron, RRFB crosswalks, green bike ring, and ~1.7-acre Gateway Park.</figcaption>
+      <img src="assets/phase2_2x1_roundabout_mockup.png" alt="Architectural and Engineering Concept Mockup of the Exit 11 Gateway Roundabout with Waldron Slip Lane and Part-Time Metering"/>
+      <figcaption><strong>Exit 11 Gateway Roundabout Concept &amp; Final Simulated Geometry (on 6&quot; NYS Aerial Photo):</strong> Conceptual site mockup (~157 ft ICD) shifted into reclaimed ramp right-of-way, illustrating the Waldron Ave NB channelized right-turn slip lane with pedestrian refuge island, brick truck apron, RRFB crosswalks, green bike ring, and ~1.7-acre Gateway Park. In the final verified full-corridor SUMO model (live map &amp; videos below), this geometry is refined into a <strong>5-leg uniform 2-lane spiral roundabout</strong> with <strong>zero circulating ring yields</strong>, a <strong>separate 1-lane Old Mountainview Ave north leg</strong> (1 SB / 1 NB, no pre-roundabout merge), a <strong>2-lane I-87 SB off-ramp split</strong> into a <strong>390-ft dedicated NY-59 WB merge add-lane</strong> plus a dedicated NW roundabout leg, balanced <strong>2-lane NY-59 EB entry</strong>, and <strong>symmetric EB + WB FHWA NCHRP 672 queue-triggered metering</strong>.</figcaption>
     </figure>
 
     <div class="callout green">
-      <strong>Eliminating Minor-Leg Starvation on Waldron Avenue NB (Fix F2):</strong> Because combined NY-59 EB + I-87 SB off-ramp flow (~1,650 veh/hr) crosses the south arc continuously, an unassisted roundabout starves Waldron Ave NB (only 32% served in Scenario E). Pairing a <strong>12 ft channelized right-turn slip lane</strong> (serving 56% of Waldron demand—including Waldron Terrace/Upper Depew trips to the new Kilby I-287 ramp—at <strong>22.1s</strong> delay, inside the ~38 ft SE corner pocket) with <strong>FHWA NCHRP 672 part-time queue-triggered metering</strong> (dark/off ~90% of the day; triggers a 12s red pause on NY-59 EB only when ≥2 cars queue on Waldron NB left/thru, active just 17% of peak) flushes <strong>100% of Waldron Ave NB</strong> (left/thru drops from <strong>554s → 61.5s</strong>), maintains free-flow on the I-87 SB off-ramp (<strong>18.4s</strong>, 517/517 served), and cuts corridor CO₂ by <strong>−42%</strong>.
+      <strong>Eliminating Minor-Leg &amp; Off-Ramp Starvation (Fix F2 + Symmetric EB/WB Metering):</strong> Because heavy NY-59 EB + WB flows cross the roundabout continuously, an unassisted ring starves minor legs (only 32% of Waldron Ave NB served in Scenario E). Our final Exit 11 design combines: (1) a <strong>12 ft Waldron NB channelized right-turn slip lane</strong> into the ~38 ft SE corner pocket; (2) a <strong>2-lane I-87 SB off-ramp split</strong> north of NY-59 where the right lane feeds a <strong>390-ft dedicated right-hand add-lane on NY-59 WB</strong> (3 lanes tapering to 2, eliminating any NY-59 WB crossing) while the left lane enters its own NW leg—kept completely separate from <strong>1-lane Old Mountainview Ave</strong>; (3) balanced <strong>2-lane NY-59 EB entry</strong> (63%/37%) into a uniform 2-lane spiral ring (zero circulating yields); and (4) <strong>symmetric FHWA NCHRP 672 part-time queue-triggered metering</strong> on both <strong>NY-59 EB</strong> (flushing Waldron NB) and <strong>NY-59 WB</strong> (metering WB lanes only while EB stays permanent green, flushing the I-87 SB off-ramp NW leg).
     </div>
 
     <figure>
       <img src="assets/siteplan_1_roundabout_real_aerial.png" alt="Corridor-Wide Engineering Layout on Actual 6-inch NYS Aerial Orthophoto"/>
-      <figcaption><strong>Corridor-Wide Layout — Exit 11 Ramp Relocation &amp; 2×1 Gateway Roundabout (NYS 6&quot; Orthoimagery):</strong> Full corridor context showing Mountainview ramp removal (red), ~1.7-acre reclaimed gateway park west of Old World Food Market (green), 4-leg 2×1 Hybrid Roundabout + Off-Ramp Y-Split (left), and the ~1.5% grade right-diverge Kilby on-ramp peeling off NY-59 EB onto I-287 EB (bottom-right).</figcaption>
+      <figcaption><strong>Corridor-Wide Layout — Exit 11 Ramp Relocation &amp; Gateway Roundabout (NYS 6&quot; Orthoimagery):</strong> Full corridor context showing Mountainview ramp removal (red), ~1.7-acre reclaimed gateway park west of Old World Food Market (green), Exit 11 Gateway Roundabout + I-87 SB Off-Ramp Split (left), and the ~1.5% grade right-diverge Kilby on-ramp peeling off NY-59 EB onto I-287 EB (bottom-right).</figcaption>
     </figure>
 
-    <h3>Empirical SUMO 1.29 Peak-Hour Comparison (All 8 Tested Configurations)</h3>
+    <h3>Stage 1: Exit 11 Isolated Interchange Design Progression (8 Tested Configurations, AM Peak)</h3>
+    <p style="font-size:13.5px;color:#525d68;margin-top:-6px;">Before expanding to the full Exit 11 &harr; US-9W corridor (Section 1B below), we systematically screened 8 Exit 11 intersection designs on an isolated AM peak network to isolate why single-lane rings fail, why unassisted roundabouts starve Waldron Avenue, and why Option A (Dutch Signal) and Option B (Fix F2 Roundabout) advanced as the two preferred gateway forms.</p>
     <div class="table-wrap">
     <table class="compact-table">
       <thead>
@@ -410,7 +411,7 @@
         <tr>
           <th>Policy &amp; Engineering Dimension</th>
           <th>Option A: Dutch-Style Protected 4-Leg Signal</th>
-          <th>Option B: Fix F2 4-Leg 2×1 Hybrid Roundabout</th>
+          <th>Option B: 5-Leg Uniform 2-Lane Roundabout (Fix F2+)</th>
         </tr>
       </thead>
       <tbody>
@@ -421,13 +422,13 @@
         </tr>
         <tr>
           <td><strong>Traffic Delay &amp; Off-Ramp Flow</strong></td>
-          <td>92.4s avg delay · 164.4s off-ramp · 72 peak queued</td>
-          <td><strong>33.7s avg delay (2.7× faster)</strong> · <strong>18.4s off-ramp (9× faster)</strong> · <strong>20 queued</strong></td>
+          <td>Full corridor: 105s AM / 306s PM · Off-ramp: 223s AM / 564s PM (Stage 1 isolated: 92.4s)</td>
+          <td><strong>Off-ramp: 51s AM / 157s PM (4× faster)</strong> · Full 3-RB corridor: <strong>48.2s AM (−94%) / 78.4s PM (−88%)</strong></td>
         </tr>
         <tr>
           <td><strong>Waldron &amp; Mountainview Equity</strong></td>
-          <td><strong>13.5s R / 32.4s L-T</strong> (Waldron) · <strong>42.2s</strong> (Mountainview) — 1.6–2× faster</td>
-          <td>22.1s R / 61.5s L-T (Waldron) · 68.6s (Mountainview) — 100% served</td>
+          <td>Full corridor Waldron NB: <strong>43.9s AM</strong> / 121.8s PM (guaranteed green phase)</td>
+          <td>Full corridor Waldron NB: 65.4s AM / <strong>43.5s PM</strong> (<strong>50.2s AM / 22.4s PM</strong> w/ 3-RB corridor) · Separate 1-lane Old Mountainview leg</td>
         </tr>
         <tr>
           <td><strong>Pedestrian, Child &amp; ADA/PROWAG Safety</strong></td>
@@ -458,7 +459,7 @@
         <source src="assets/nyack_sumo_dutch_vs_roundabout.mp4?v=9" type="video/mp4"/>
         Your browser does not support embedded MP4 video.
       </video>
-      <figcaption><strong>Live Head-to-Head Simulation Video — Option A (Dutch Protected Signal) vs. Option B (Fix F2 Roundabout):</strong> Side-by-side Eclipse SUMO 1.29 peak-hour simulation with identical NYSDOT demand, showing live signal phases (left) vs. continuous 4-leg roundabout + part-time metering flow (right).</figcaption>
+      <figcaption><strong>Live Head-to-Head Simulation Video — Option A (Dutch Protected Signal) vs. Option B (Uniform 2-Lane Roundabout):</strong> Side-by-side Eclipse SUMO 1.29 full-corridor AM peak simulation with identical NYSDOT demand (14,505 vph), showing live signal phases (left) vs. continuous 5-leg uniform 2-lane roundabout + 390-ft WB off-ramp slip + separate 1-lane Old Mountainview leg + symmetric EB/WB part-time metering pulses (right).</figcaption>
     </figure>
 
     <figure>
@@ -466,25 +467,25 @@
         <source src="assets/nyack_sumo_rush_hour.mp4?v=9" type="video/mp4"/>
         Your browser does not support embedded MP4 video.
       </video>
-      <figcaption><strong>Live Peak-Hour Microsimulation Video (Baseline vs. Phase 2 Final Fix F2):</strong> Real-time Eclipse SUMO 1.29 vehicle trajectories overlaid directly on actual 6&quot; NYS aerial photography at 7.5× playback speed (red = queued &lt;5 mph, amber = slow 5–18 mph, green = free-flow &gt;18 mph), showing live queue counts, the Waldron NB right-turn slip lane, the Kilby St on-ramp, and live FHWA part-time metering pulses on NY-59 EB.</figcaption>
+      <figcaption><strong>Live Peak-Hour Microsimulation Video (Baseline vs. Option B Uniform 2-Lane Roundabout):</strong> Real-time Eclipse SUMO 1.29 full-corridor AM vehicle trajectories overlaid directly on actual 6&quot; NYS aerial photography (red = queued &lt;5 mph, amber = slow 5–18 mph, green = free-flow &gt;18 mph), showing live queue counts, balanced 2-lane NY-59 EB entry, the 390-ft NY-59 WB off-ramp slip add-lane, the separate 1-lane Old Mountainview leg, the Waldron NB right-turn slip, the Kilby St on-ramp, and live symmetric EB + WB FHWA part-time metering pulses.</figcaption>
     </figure>
 
     <figure>
       <img src="assets/sumo_aerial_snapshots.png" alt="Geo-Registered Eclipse SUMO Live Vehicle Snapshots on 6-inch Aerial Photo"/>
-      <figcaption><strong>SUMO Peak-Hour Live Vehicle Positions (t = 40 min) on Actual 6&quot; Aerial Imagery:</strong> Every simulated car and truck plotted at its exact WGS84 coordinates and speed class (red = stopped &lt;5 mph, amber = congested 5–18 mph, green = free-flow &gt;18 mph).</figcaption>
+      <figcaption><strong>Stage 1 Isolated Interchange Snapshots (t = 40 min) on Actual 6&quot; Aerial Imagery:</strong> Every simulated car and truck plotted at its exact WGS84 coordinates and speed class (red = stopped &lt;5 mph, amber = congested 5–18 mph, green = free-flow &gt;18 mph).</figcaption>
     </figure>
 
     <figure>
       <img src="assets/sumo_metrics_dashboard.png" alt="4-Panel Eclipse SUMO Quantitative Results Dashboard"/>
-      <figcaption><strong>SUMO 1.29 Quantitative Performance Dashboard:</strong> Comparing control delay by movement, minute-by-minute queue growth across the 60-minute peak, total throughput &amp; trapped vehicles, and HBEFA3 CO₂ emissions + hard-braking safety events.</figcaption>
+      <figcaption><strong>Stage 1 Exit 11 Quantitative Screening Dashboard:</strong> Comparing control delay by movement, minute-by-minute queue growth across the 60-minute peak, total throughput &amp; trapped vehicles, and HBEFA3 CO₂ emissions across the initial 8 Exit 11 configurations.</figcaption>
     </figure>
 
     <div class="callout">
-      <strong>Transit Integration — Dedicated Bus-Stop Setback Lanes for Egress:</strong> All NY-59 transit stops along the corridor (Hudson Link, TOR, and Coach USA stops near Waldron Ave and Old World Food Market) will be constructed as <strong>far-side recessed bus pull-out bays</strong> with 10–12 ft off-line boarding pads, deceleration entry tapers, and <strong>dedicated acceleration/egress tapers</strong> (per AASHTO <em>Guide for Geometric Design of Transit Facilities</em> and NYSDOT HDM). Moving stopped buses completely out of live NY-59 travel lanes prevents downstream queue spillback into either Option A (Protected Signal) or Option B (2×1 Roundabout) while giving buses safe, unobstructed merge-out egress (paired with optional yield-to-bus / transit signal priority).
+      <strong>Transit Integration — Dedicated Bus-Stop Setback Lanes for Egress:</strong> All NY-59 transit stops along the corridor (Hudson Link, TOR, and Coach USA stops near Waldron Ave and Old World Food Market) will be constructed as <strong>far-side recessed bus pull-out bays</strong> with 10–12 ft off-line boarding pads, deceleration entry tapers, and <strong>dedicated acceleration/egress tapers</strong> (per AASHTO <em>Guide for Geometric Design of Transit Facilities</em> and NYSDOT HDM). Moving stopped buses completely out of live NY-59 travel lanes prevents downstream queue spillback into either Option A (Protected Signal) or Option B (Uniform 2-Lane Roundabout) while giving buses safe, unobstructed merge-out egress (paired with optional yield-to-bus / transit signal priority).
     </div>
 
-    <h3>Interactive Live Simulation Map &amp; Corridor-Wide US-9W Extension (Exit 11 + Kilby + 59/9W + High/9W)</h3>
-    <p>To answer stakeholder questions on the <strong>Kilby Street I-287 EB on-ramp geometry</strong> and the steering committee’s secondary goal of extending roundabouts along US-9W (modeled on NYSDOT’s NY-9 roundabout corridor in Westchester), we ran a full 4-scenario Eclipse SUMO 1.29 corridor simulation calibrated to official NYSDOT AADT counts (<strong>NY-59 E: 20,865</strong>; <strong>Main St: 9,972</strong>; <strong>US-9W N: 9,747</strong>; <strong>US-9W S: 6,079</strong>) and published a live interactive trajectory viewer.</p>
+    <h3>Stage 2: Interactive Live Simulation Map &amp; Full-Corridor US-9W Extension (Exit 11 + Kilby + 59/9W + High/9W)</h3>
+    <p>To answer stakeholder questions on the <strong>Kilby Street I-287 EB on-ramp geometry</strong> and the steering committee’s secondary goal of extending roundabouts along US-9W (modeled on NYSDOT’s NY-9 roundabout corridor in Westchester), we ran an 8-scenario AM &amp; PM Eclipse SUMO 1.29 full-corridor simulation calibrated to official NYSDOT AADT counts (<strong>NY-59 E: 20,865</strong>; <strong>Main St: 9,972</strong>; <strong>US-9W N: 9,747</strong>; <strong>US-9W S: 6,079</strong>) and verified via an automated QA audit (continuous 2-lane loops with zero circulating yields across all 3 roundabouts, zero wrong-way/reversing vehicles, exact lane counts, calibrated 25–32 mph village speeds, and zero Upper Depew Ave cut-throughs).</p>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 12px;">
       <a href="sim.html" target="_blank" style="background:#003A70;color:#fff;padding:8px 14px;border-radius:7px;font-size:13px;font-weight:700;text-decoration:none;">Open Full-Screen Interactive Map &nearr;</a>
       <a href="sim.html?period=pm&amp;scen=corridor_3rb" target="_blank" style="background:#d97706;color:#fff;padding:8px 12px;border-radius:7px;font-size:12.5px;font-weight:700;text-decoration:none;">PM Evening Peak (5:30 PM) &rarr;</a>
@@ -497,7 +498,7 @@
     </div>
     <figure>
       <img src="assets/kilby_and_9w_corridor_detail.png" alt="Zoomed satellite views of Kilby St Thruway On-Ramp and US-9W Roundabout Corridor"/>
-      <figcaption><strong>Kilby On-Ramp &amp; US-9W Roundabout Corridor (AM &amp; PM Peaks, Heavy Thruway 11% Trucks + Calibrated Village Speeds 25–32 mph):</strong> Left: 622 veh/hr AM / 442–467 veh/hr PM peeling off NY-59 EB (~210 ft NAVD88) along the Kilby St ROW into a ~450–500 ft parallel I-287 EB acceleration lane (~194.5 ft toward US-9W; 35.6–37.3 mph avg merge speed; 0 residential takes). Right: Compact 2×1 roundabout at NY-59 &amp; US-9W (~125 ft ICD, shifted ~13 ft NW to clear the new SE mixed-use building) paired with a compact 2×1 roundabout at High Ave &amp; US-9W (~105 ft ICD, shifted ~10 ft SW to clear historic corner homes; exact OSM road curvature preserved into downtown Main St &amp; High Ave, with zero residential street cut-throughs).</figcaption>
+      <figcaption><strong>Kilby On-Ramp &amp; US-9W Roundabout Corridor (AM &amp; PM Peaks, Heavy Thruway 11% Trucks + Calibrated Village Speeds 25–32 mph):</strong> Left: 620–625 veh/hr AM / 442–443 veh/hr PM peeling off NY-59 EB (~210 ft NAVD88) along the Kilby St ROW into a ~450–500 ft parallel I-287 EB acceleration lane (~194.5 ft toward US-9W; 35.4–37.4 mph avg merge speed; 0 residential takes). Right: Compact uniform 2-lane spiral roundabouts at NY-59 &amp; US-9W (~125 ft ICD, shifted ~13 ft NW to clear the new SE mixed-use building) and High Ave &amp; US-9W (~105 ft ICD, shifted ~10 ft SW to clear historic corner homes; zero circulating ring yields, exact OSM road curvature preserved into downtown Main St &amp; High Ave, and zero residential street cut-throughs on Upper Depew Ave).</figcaption>
     </figure>
     <div class="table-wrap">
     <table class="compact-table">
@@ -594,7 +595,7 @@
         </tr>
         <tr>
           <td><strong>Phase 2 (Years 2–5)</strong><br/>Gateway Roundabout &amp; CLT</td>
-          <td>Construct 2×1 Hybrid Gateway Roundabout on reclaimed ramp ROW with RRFB crosswalks; launch Phase 1 CLT Cottage Courts &amp; mixed-use social housing via VONHA/CLT partnership on catalytic parcels.</td>
+          <td>Construct Uniform 2-Lane Gateway Roundabout (with 390-ft WB off-ramp add-lane, separate 1-lane Old Mountainview leg, Waldron slip, symmetric EB/WB peak metering, recessed bus-stop setback lanes, and RRFB crosswalks) on reclaimed ramp ROW; launch Phase 1 CLT Cottage Courts &amp; mixed-use social housing via VONHA/CLT partnership on catalytic parcels.</td>
           <td>Village of Nyack, VONHA, Rockland/Nyack CLT, NYSDOT</td>
           <td>NYS HCR CLT Support &amp; LIHTC, Pro-Housing Capital, NY Forward</td>
         </tr>
