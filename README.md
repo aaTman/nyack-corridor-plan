@@ -28,9 +28,9 @@ An open-source traffic microsimulation, acoustic engineering, and land-use polic
 | Full-Corridor Scenario (Exit 11 + 59/9W + High/9W) | AM Peak Wait | PM Peak Wait | Peak Queued (AM / PM) | Kilby Ramp (AM / PM) | Served / Hr (AM / PM) | CO₂ kg/hr (AM / PM) |
 |---|---:|---:|---:|---:|---:|---:|
 | **Today (3 Signals + Mtnview Ramp)** | 827.2s | 639.6s | 230 / 222 | — | 2,187 / 2,894 | 3,154 / 3,422 |
-| **Option A (Dutch Signal + 9W Signals)** | 130.7s (−84%) | 365.5s (−43%) | 93 / 235 | 622 / 432 | 3,558 / 3,854 | 2,172 / 3,479 |
-| **Option B (Exit 11 RB + 9W Signals)** | 242.7s (−71%) | 312.8s (−51%) | 111 / 135 | 626 / 441 | 3,231 / 3,598 | 2,414 / 2,741 |
-| **Full 3-Roundabout Corridor ★** | **26.2s (−97%)** | **107.5s (−83%)** | **32 / 56** | **618 / 423 @ 36–37 mph** | **3,723 / 4,354** | **1,573 / 2,221** |
+| **Option A (Dutch Signal + 9W Signals)** | 105.0s (−87%) | 306.4s (−52%) | 102 / 280 | 621 / 417 | 3,601 / 3,811 | 2,171 / 3,239 |
+| **Option B (Exit 11 RB + 9W Signals)** | 234.2s (−72%) | 300.4s (−53%) | 125 / 134 | 622 / 443 | 3,230 / 3,608 | 2,422 / 2,740 |
+| **Full 3-Roundabout Corridor ★** | **25.9s (−97%)** | **137.9s (−78%)** | **26 / 50** | **621 / 425 @ 36–37 mph** | **3,725 / 4,292** | **1,561 / 2,398** |
 
 ---
 

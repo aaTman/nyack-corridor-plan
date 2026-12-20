@@ -109,7 +109,10 @@ def rebuild_option_b(base_net: pathlib.Path, g: dict) -> pathlib.Path:
     ]
 
     # Shift node 7521423798 ~22m east along NY-59 centerline so 1359237928 / -1359237928 are ~20m long (no 0.2m micro-edge!)
+    # AND trim 119667229 / -1369647654#5 OSM shapes to p_752_east so netconvert NEVER leaves an old vertex west of 7521423798!
     p_752_east = (1339.0, 1822.4)
+    ny59_eb_east_pts = [p_752_east] + [pt for pt in g["net"].getEdge("119667229").getShape() if pt[0] > 1341.0]
+    ny59_wb_east_pts = [pt for pt in g["net"].getEdge("-1369647654#5").getShape() if pt[0] > 1341.0] + [p_752_east]
 
     # Waldron split ON exact OSM Waldron Ave vertex (33m south of rb_S -> clean ~14m wald_nb_entry!)
     n_wald_split = (1277.38, 1786.17)
@@ -177,7 +180,8 @@ def rebuild_option_b(base_net: pathlib.Path, g: dict) -> pathlib.Path:
         '  <edge id="-119667180" numLanes="1"/>',
         '  <edge id="-24177019#2" from="60853254" to="rb_N" numLanes="1" speed="13.41" priority="6" type="highway.secondary"/>',
         '  <edge id="24177019#0" from="rb_N" to="60853254" numLanes="1" speed="13.41" priority="6" type="highway.secondary"/>',
-        '  <edge id="119667229" numLanes="3"/>',
+        f'  <edge id="119667229" numLanes="3" shape="{bn.shape_str(ny59_eb_east_pts)}"/>',
+        f'  <edge id="-1369647654#5" shape="{bn.shape_str(ny59_wb_east_pts)}"/>',
     ]
     for eid, fn, tn, a1, a2 in ring_pairs:
         arc = arc_points(a1, a2, steps=8)
@@ -211,6 +215,8 @@ def rebuild_option_b(base_net: pathlib.Path, g: dict) -> pathlib.Path:
 def rebuild_option_a(base_net: pathlib.Path, g: dict) -> pathlib.Path:
     cx, cy = g["cx"], g["cy"]
     p_752_east = (1339.0, 1822.4)
+    ny59_eb_east_pts = [p_752_east] + [pt for pt in g["net"].getEdge("119667229").getShape() if pt[0] > 1341.0]
+    ny59_wb_east_pts = [pt for pt in g["net"].getEdge("-1369647654#5").getShape() if pt[0] > 1341.0] + [p_752_east]
     # Clean Waldron split + south-side slip lane to p_752_east (eliminates 0.2m micro-edges in Option A!)
     n_wald_split = (1277.38, 1786.17)
     wald_pre_pts = [pt for pt in g["wald_nb_raw"] if pt[1] < 1785.5] + [n_wald_split]
@@ -257,7 +263,8 @@ def rebuild_option_a(base_net: pathlib.Path, g: dict) -> pathlib.Path:
   <edge id="-8113984#6" from="6601940930" to="wald_nb_split" numLanes="2" speed="13.41" priority="7" type="highway.tertiary" shape="{bn.shape_str(wald_pre_pts)}"/>
   <edge id="wald_nb_entry" from="wald_nb_split" to="261804249" numLanes="2" speed="13.41" priority="7" type="highway.tertiary"/>
   <edge id="wald_eb_slip" from="wald_nb_split" to="7521423798" numLanes="1" speed="13.41" priority="8" type="highway.tertiary" shape="{bn.shape_str(slip_shape)}"/>
-  <edge id="119667229" numLanes="3"/>
+  <edge id="119667229" numLanes="3" shape="{bn.shape_str(ny59_eb_east_pts)}"/>
+  <edge id="-1369647654#5" shape="{bn.shape_str(ny59_wb_east_pts)}"/>
 </edges>
 """)
 
