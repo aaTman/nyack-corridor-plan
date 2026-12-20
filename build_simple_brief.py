@@ -648,7 +648,7 @@ def main():
     adv_offline.write_text(cur_offline, encoding="utf-8")
 
     # 2. Write simplified web/index.html (lightweight external assets)
-    simple_web = render_simple_html(lambda p: f"assets/{p.name}", lambda p: f"assets/{p.name}", include_adv_link=True)
+    simple_web = render_simple_html(lambda p: f"assets/{p.name}", lambda p: f"assets/{p.name}?v=9", include_adv_link=True)
     (WEB_DIR / "index.html").write_text(simple_web, encoding="utf-8")
 
     # 3. Write simplified offline self-contained brief

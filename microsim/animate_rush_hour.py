@@ -47,6 +47,7 @@ def record_window(scen_id: str, net_path: pathlib.Path, rou_path: pathlib.Path, 
     traci.start(cmd)
     frames = []
 
+    has_wb_meter = False
     if enable_metering:
         n_sig = len(traci.trafficlight.getRedYellowGreenState("ny59_eb_merge"))
         all_g, all_y, all_r = "G" * n_sig, "y" * n_sig, "r" * n_sig
@@ -54,12 +55,21 @@ def record_window(scen_id: str, net_path: pathlib.Path, rou_path: pathlib.Path, 
         meter_y_until = -1.0
         meter_r_until = -1.0
         meter_cd_until = 0.0
+        if "7521423798" in set(traci.trafficlight.getIDList()):
+            has_wb_meter = True
+            clinks = traci.trafficlight.getControlledLinks("7521423798")
+            wb_g = "".join("G" for _ in clinks)
+            wb_y = "".join("y" if (lnk and lnk[0][0].startswith("-1369647654#5")) else "G" for lnk in clinks)
+            wb_r = "".join("r" if (lnk and lnk[0][0].startswith("-1369647654#5")) else "G" for lnk in clinks)
+            traci.trafficlight.setRedYellowGreenState("7521423798", wb_g)
+            wb_y_until = wb_r_until = wb_cd_until = 0.0
 
     while traci.simulation.getTime() < T_END:
         traci.simulationStep()
         t = traci.simulation.getTime()
 
         meter_state = "off"
+        wb_meter_state = "off"
         if enable_metering:
             wald_q = traci.edge.getLastStepHaltingNumber("wald_nb_entry") + traci.lane.getLastStepHaltingNumber("-8113984#6_1")
             if t >= meter_cd_until and t >= meter_r_until and wald_q >= 2:
@@ -76,6 +86,22 @@ def record_window(scen_id: str, net_path: pathlib.Path, rou_path: pathlib.Path, 
                 traci.trafficlight.setRedYellowGreenState("ny59_eb_merge", all_g)
                 meter_state = "green"
 
+            if has_wb_meter:
+                off_q = traci.edge.getLastStepHaltingNumber("offramp_eb_merge") + traci.lane.getLastStepHaltingNumber("162240672_1")
+                if t >= wb_cd_until and t >= wb_r_until and off_q >= 2:
+                    wb_y_until = t + 3.0
+                    wb_r_until = t + 12.0
+                    wb_cd_until = t + 36.0
+                if t < wb_y_until:
+                    traci.trafficlight.setRedYellowGreenState("7521423798", wb_y)
+                    wb_meter_state = "yellow"
+                elif t < wb_r_until:
+                    traci.trafficlight.setRedYellowGreenState("7521423798", wb_r)
+                    wb_meter_state = "red"
+                else:
+                    traci.trafficlight.setRedYellowGreenState("7521423798", wb_g)
+                    wb_meter_state = "green"
+
         if t >= T_START - 1e-6:
             vehs = []
             halted_local = 0
@@ -88,7 +114,7 @@ def record_window(scen_id: str, net_path: pathlib.Path, rou_path: pathlib.Path, 
                     continue
                 spd_mph = traci.vehicle.getSpeed(vid) * 2.23694
                 ang = traci.vehicle.getAngle(vid)
-                is_trk = traci.vehicle.getTypeID(vid) == "truck"
+                is_trk = "truck" in traci.vehicle.getTypeID(vid)
                 vehs.append((lon, lat, spd_mph, ang, is_trk))
                 if not vid.startswith("i287_main"):
                     local_cnt += 1
@@ -102,6 +128,7 @@ def record_window(scen_id: str, net_path: pathlib.Path, rou_path: pathlib.Path, 
                 "avg_mph": round(spd_sum / max(local_cnt, 1), 1),
                 "active": local_cnt,
                 "meter": meter_state,
+                "wb_meter": wb_meter_state,
             })
 
     traci.close()
@@ -166,15 +193,12 @@ def prepare_panel_bases(pw: int, ph: int):
             P(-73.93482, 41.09498), P(-73.93518, 41.09448), P(-73.93565, 41.09442)]
     od.polygon(park, fill=(75, 125, 67, 105), outline=(145, 206, 68, 175))
 
-    # 2x1 Hybrid Roundabout subtle asphalt & island guide directly centered on actual rb_* nodes
-    ring_xy = [net_b.getNode(n).getCoord() for n in ("rb_W", "rb_S", "rb_E", "rb_N")]
-    cx_m = sum(x for x, _ in ring_xy) / 4.0
-    cy_m = sum(y for _, y in ring_xy) / 4.0
-    rcx, rcy = lonlat_to_px(*net_b.convertXY2LonLat(cx_m, cy_m), pw, ph)
+    # 2x1 Hybrid Roundabout subtle asphalt & island guide directly centered on exact Exit 11 circle (1279.48, 1840.63)
+    rcx, rcy = lonlat_to_px(*net_b.convertXY2LonLat(1279.48, 1840.63), pw, ph)
     m_per_px_x = (BBOX_1[2] - BBOX_1[0]) * 83750.0 / pw
     m_per_px_y = (BBOX_1[3] - BBOX_1[1]) * 111050.0 / ph
-    ro_x, ro_y = 26.0 / m_per_px_x, 26.0 / m_per_px_y
-    ri_x, ri_y = 12.0 / m_per_px_x, 12.0 / m_per_px_y
+    ro_x, ro_y = 27.0 / m_per_px_x, 27.0 / m_per_px_y
+    ri_x, ri_y = 12.5 / m_per_px_x, 12.5 / m_per_px_y
     od.ellipse((rcx - ro_x, rcy - ro_y, rcx + ro_x, rcy + ro_y), fill=(48, 56, 66, 200), outline=(231, 166, 50, 210), width=2)
     od.ellipse((rcx - ri_x, rcy - ri_y, rcx + ri_x, rcy + ri_y), fill=(75, 125, 67, 230), outline=(212, 199, 180, 220), width=2)
 
@@ -189,8 +213,8 @@ def prepare_panel_bases(pw: int, ph: int):
 
 
 def main():
-    f_base = record_window("baseline", ROOT / "data/nyack_baseline.net.xml", OUT_DIR / "baseline.rou.xml", enable_metering=False)
-    f_sce = record_window("scenario_f2_bypass_plus_metering", ROOT / "data/nyack_scenario_f_waldron_fix.net.xml", OUT_DIR / "scenario_f2_bypass_plus_metering.rou.xml", enable_metering=True)
+    f_base = record_window("baseline", ROOT / "data/nyack_baseline.net.xml", OUT_DIR / "corridor_baseline_am.rou.xml", enable_metering=False)
+    f_sce = record_window("scenario_f2_bypass_plus_metering", ROOT / "data/nyack_scenario_f_waldron_fix.net.xml", OUT_DIR / "corridor_option_b_am.rou.xml", enable_metering=True)
 
     pw, ph = 632, 356
     hdr_h = 56
@@ -216,6 +240,7 @@ def main():
 
     net_b = sumolib.net.readNet(str(ROOT / "data/nyack_scenario_f_waldron_fix.net.xml"))
     ms_px, ms_py = _node_px(net_b, "ny59_eb_merge", pw, ph)
+    mw_px, mw_py = _node_px(net_b, "7521423798", pw, ph)
 
     for i in range(n_frames):
         fb = f_base[i]
@@ -252,9 +277,12 @@ def main():
                     col = (34, 197, 94)
                 draw_oriented_vehicle(d_panel, px, py, ang, is_trk, col)
 
-        # Live part-time metering beacon indicator on right panel
+        # Live part-time EB & WB metering beacon indicators on right panel
         m_col = (239, 68, 68) if fe["meter"] == "red" else ((245, 158, 11) if fe["meter"] == "yellow" else (34, 197, 94))
         dr.ellipse((ms_px - 6, ms_py - 6, ms_px + 6, ms_py + 6), fill=m_col, outline=(255, 255, 255), width=2)
+        if fe.get("wb_meter", "off") != "off":
+            mw_col = (239, 68, 68) if fe["wb_meter"] == "red" else ((245, 158, 11) if fe["wb_meter"] == "yellow" else (34, 197, 94))
+            dr.ellipse((mw_px - 6, mw_py - 6, mw_px + 6, mw_py + 6), fill=mw_col, outline=(255, 255, 255), width=2)
 
         # Top panel title ribbons (properly sized so zero text touches borders)
         dl.rounded_rectangle((10, 8, 376, 32), radius=5, fill=(122, 10, 10), outline=(255, 160, 155))

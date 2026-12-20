@@ -43,7 +43,7 @@ def record_dutch_signal(net_path: pathlib.Path, rou_path: pathlib.Path) -> list[
                     continue
                 spd_mph = traci.vehicle.getSpeed(vid) * 2.23694
                 ang = traci.vehicle.getAngle(vid)
-                is_trk = traci.vehicle.getTypeID(vid) == "truck"
+                is_trk = "truck" in traci.vehicle.getTypeID(vid)
                 vehs.append((lon, lat, spd_mph, ang, is_trk))
                 if not vid.startswith("i287_main"):
                     local_cnt += 1
@@ -91,8 +91,8 @@ def prepare_dutch_base(pw: int, ph: int) -> Image.Image:
 
 
 def main():
-    f_dutch = record_dutch_signal(ROOT / "data/nyack_steelman2_signal.net.xml", OUT_DIR / "steelman2_signal.rou.xml")
-    f_rb = ar.record_window("scenario_f2_bypass_plus_metering", ROOT / "data/nyack_scenario_f_waldron_fix.net.xml", OUT_DIR / "scenario_f2_bypass_plus_metering.rou.xml", enable_metering=True)
+    f_dutch = record_dutch_signal(ROOT / "data/nyack_steelman2_signal.net.xml", OUT_DIR / "corridor_option_a_am.rou.xml")
+    f_rb = ar.record_window("scenario_f2_bypass_plus_metering", ROOT / "data/nyack_scenario_f_waldron_fix.net.xml", OUT_DIR / "corridor_option_b_am.rou.xml", enable_metering=True)
 
     pw, ph = 632, 356
     hdr_h, ftr_h, gap = 56, 34, 16
@@ -117,6 +117,7 @@ def main():
     net_b = sumolib.net.readNet(str(ROOT / "data/nyack_scenario_f_waldron_fix.net.xml"))
     icx, icy = ar._node_px(net_a, "261804249", pw, ph)
     ms_px, ms_py = ar._node_px(net_b, "ny59_eb_merge", pw, ph)
+    mw_px, mw_py = ar._node_px(net_b, "7521423798", pw, ph)
 
     for i in range(n_frames):
         fd = f_dutch[i]
@@ -146,9 +147,12 @@ def main():
         s_col = (34, 197, 94) if fd["phase"] == "EW GREEN" else ((56, 189, 248) if fd["phase"] == "NS GREEN" else (245, 158, 11))
         dl.ellipse((icx - 6, icy - 6, icx + 6, icy + 6), fill=s_col, outline=(255, 255, 255), width=2)
 
-        # Live metering dot on Option B
+        # Live EB & WB metering dots on Option B
         m_col = (239, 68, 68) if fr["meter"] == "red" else ((245, 158, 11) if fr["meter"] == "yellow" else (34, 197, 94))
         dr.ellipse((ms_px - 6, ms_py - 6, ms_px + 6, ms_py + 6), fill=m_col, outline=(255, 255, 255), width=2)
+        if fr.get("wb_meter", "off") != "off":
+            mw_col = (239, 68, 68) if fr["wb_meter"] == "red" else ((245, 158, 11) if fr["wb_meter"] == "yellow" else (34, 197, 94))
+            dr.ellipse((mw_px - 6, mw_py - 6, mw_px + 6, mw_py + 6), fill=mw_col, outline=(255, 255, 255), width=2)
 
         dl.rounded_rectangle((10, 8, 520, 32), radius=5, fill=(3, 72, 115), outline=(125, 211, 252))
         dl.text((18, 13), "OPTION A: Dutch Protected 4-Leg Signal ($1.8M–$3M · 78s Cycle)", fill=(255, 255, 255), font=f_sub)
