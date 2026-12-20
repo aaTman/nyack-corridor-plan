@@ -415,8 +415,8 @@ def render_simple_html(asset_fn, video_fn, include_adv_link: bool = True) -> str
     {sim_embed}
 
     <h3>Closer Look: The Kilby Street On-Ramp &amp; Extending Roundabouts to US-9W (AM &amp; PM Peaks)</h3>
-    <p><strong>How the Kilby Street Thruway On-Ramp works:</strong> Just west of the Route 59 bridge over I-287, eastbound drivers peel gently right along the existing <strong>Kilby Street right-of-way</strong>—moving <strong>612–625 rush-hour vehicles/hour in the morning (411–427/hr in the evening)</strong> onto I-287 Eastbound at an average speed of <strong>35.7–37.4 mph</strong> in our simulation. Because Route 59 sits slightly above the Thruway (~210 ft vs. ~195 ft down toward US-9W), the ramp descends smoothly at a gentle downhill grade into a <strong>450–500 ft parallel acceleration lane</strong> along I-287 EB with <strong>zero residential homes acquired</strong>, tucked cleanly behind a retaining wall and the Upper Depew sound barrier.</p>
-    <p><strong>Secondary Goal — A Signal-Free Roundabout Corridor to US-9W (like Route 9 in Westchester):</strong> Roundabouts perform best when traffic is not stopped again at adjacent traffic signals. We simulated both <strong>AM Morning Peak (8:30 AM)</strong> and <strong>PM Evening Peak (5:30 PM)</strong> with realistic heavy two-way I-87/I-287 Thruway traffic (11% heavy trucks, 6,200–6,800 vph peak direction) and 25–32 mph village speeds. Converting all three intersections into a coordinated <strong>3-Roundabout Corridor</strong> slashes rush-hour wait time by <strong>90% in the morning (827s &rarr; 82s)</strong> and <strong>66% in the heavier evening rush (640s &rarr; 215s)</strong>, drops peak corridor queues from <strong>222–230 cars down to just 27–38 cars</strong>, serves up to <strong>3,907 local vehicles/hour (+35–64%)</strong>, and shifts each compact 2×1 circle 10–13 ft into open corner aprons so <strong>neither the new SE mixed-use building at 59/9W nor historic corner homes at High/9W are touched</strong>.</p>
+    <p><strong>How the Kilby Street Thruway On-Ramp works:</strong> Just west of the Route 59 bridge over I-287, eastbound drivers peel gently right along the existing <strong>Kilby Street right-of-way</strong>—moving <strong>618–626 rush-hour vehicles/hour in the morning (423–441/hr in the evening)</strong> onto I-287 Eastbound at an average speed of <strong>35.6–37.4 mph</strong> in our simulation. Because Route 59 sits slightly above the Thruway (~210 ft vs. ~195 ft down toward US-9W), the ramp descends smoothly at a gentle downhill grade into a <strong>450–500 ft parallel acceleration lane</strong> along I-287 EB with <strong>zero residential homes acquired</strong>, tucked cleanly behind a retaining wall and the Upper Depew sound barrier.</p>
+    <p><strong>Secondary Goal — A Signal-Free Roundabout Corridor to US-9W (like Route 9 in Westchester):</strong> Roundabouts perform best when traffic is not stopped again at adjacent traffic signals. We simulated both <strong>AM Morning Peak (8:30 AM)</strong> and <strong>PM Evening Peak (5:30 PM)</strong> with realistic heavy two-way I-87/I-287 Thruway traffic (11% heavy trucks, 6,200–6,800 vph peak direction) and 25–32 mph village speeds. Converting all three intersections into a coordinated <strong>3-Roundabout Corridor</strong> slashes rush-hour wait time by <strong>97% in the morning (827s &rarr; 26s)</strong> and <strong>83% in the heavier evening rush (640s &rarr; 108s)</strong>, drops peak corridor queues from <strong>222–230 cars down to just 32–56 cars</strong>, serves up to <strong>4,354 local vehicles/hour (+50–70%)</strong>, and shifts each compact 2×1 circle 10–13 ft into open corner aprons so <strong>neither the new SE mixed-use building at 59/9W nor historic corner homes at High/9W are touched</strong>.</p>
 
     <figure>
       <img src="{img_kilby_9w}" alt="Zoomed satellite engineering views of the Kilby Street Thruway on-ramp and compact roundabouts at Route 59 and High Avenue along US-9W"/>
@@ -448,30 +448,30 @@ def render_simple_html(asset_fn, video_fn, include_adv_link: bool = True) -> str
           </tr>
           <tr>
             <td><strong>Option A (Dutch Signal + Existing 9W Signals)</strong></td>
-            <td><span class="badge bg-b">125s (−85%)</span></td>
-            <td><span class="badge bg-b">264s (−59%)</span></td>
-            <td>111 / 141</td>
-            <td>620 / 441 hr</td>
-            <td>3,551 / 4,052</td>
-            <td>2,138 / 2,931 kg/hr</td>
+            <td><span class="badge bg-b">131s (−84%)</span></td>
+            <td><span class="badge bg-b">366s (−43%)</span></td>
+            <td>93 / 235</td>
+            <td>622 / 432 hr</td>
+            <td>3,558 / 3,854</td>
+            <td>2,172 / 3,479 kg/hr</td>
           </tr>
           <tr>
             <td><strong>Option B (Exit 11 Roundabout + 9W Signals)</strong></td>
-            <td><span class="badge bg-b">240s (−71%)</span></td>
-            <td><span class="badge bg-b">404s (−37%)</span></td>
-            <td>118 / 153</td>
-            <td>625 / 427 hr</td>
-            <td>3,216 / 3,404</td>
-            <td>2,483 / 3,081 kg/hr</td>
+            <td><span class="badge bg-b">243s (−71%)</span></td>
+            <td><span class="badge bg-b">313s (−51%)</span></td>
+            <td>111 / 135</td>
+            <td>626 / 441 hr</td>
+            <td>3,231 / 3,598</td>
+            <td>2,414 / 2,741 kg/hr</td>
           </tr>
           <tr>
             <td><strong>Full 3-Roundabout Corridor (Exit 11 + 9W)</strong></td>
-            <td><span class="badge bg-a">82s (−90%)</span></td>
-            <td><span class="badge bg-a">215s (−66%)</span></td>
-            <td><strong>27 / 38</strong></td>
-            <td><strong>612 / 411 @ 36–37 mph</strong></td>
-            <td><strong>3,593 / 3,907</strong></td>
-            <td><strong>1,810 / 2,643 (−23–43%)</strong></td>
+            <td><span class="badge bg-a">26s (−97%)</span></td>
+            <td><span class="badge bg-a">108s (−83%)</span></td>
+            <td><strong>32 / 56</strong></td>
+            <td><strong>618 / 423 @ 36–37 mph</strong></td>
+            <td><strong>3,723 / 4,354</strong></td>
+            <td><strong>1,573 / 2,221 (−35–50%)</strong></td>
           </tr>
         </tbody>
       </table>

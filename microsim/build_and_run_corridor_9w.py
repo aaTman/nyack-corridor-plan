@@ -594,7 +594,7 @@ def run_and_export(run_key: str, scen_id: str, period: str, label: str, net_path
             overlays.append({"name": eid, "color": col, "weight": w, "pts": pts})
 
     rbs = []
-    for prefix, r_m, lbl in [("rb", 25.5, "Exit 11 2×1 RB"), ("rb59", 19.5, "59 & 9W 2×1 RB"), ("rbhi", 16.5, "High & 9W 2×1 RB")]:
+    for prefix, r_m, lbl in [("rb", 27.0, "Exit 11 2×1 RB"), ("rb59", 19.5, "59 & 9W 2×1 RB"), ("rbhi", 16.5, "High & 9W 2×1 RB")]:
         nids = [f"{prefix}_{s}" for s in ("W", "S", "E", "N")]
         if all(net.hasNode(n) for n in nids):
             if prefix == "rb":

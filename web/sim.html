@@ -294,7 +294,7 @@
       loader.style.display = "flex";
       loader.textContent = `Loading ${currentPeriod.toUpperCase()} peak Eclipse SUMO trajectories...`;
       try {
-        const res = await fetch(`sim_data/${key}.json?v=4`);
+        const res = await fetch(`sim_data/${key}.json?v=5`);
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const json = await res.json();
         const maps = json.frames.map(f => {
