@@ -185,9 +185,8 @@ def rebuild_option_b(base_net: pathlib.Path, g: dict) -> pathlib.Path:
     ]
     for eid, fn, tn, a1, a2 in ring_pairs:
         arc = arc_points(a1, a2, steps=8)
-        nl = 3 if eid == "rb_W_S" else 2
         edg_lines.append(
-            f'  <edge id="{eid}" from="{fn}" to="{tn}" numLanes="{nl}" speed="11.50" priority="13" type="highway.primary" shape="{bn.shape_str(arc)}"/>'
+            f'  <edge id="{eid}" from="{fn}" to="{tn}" numLanes="2" speed="11.50" priority="13" type="highway.primary" shape="{bn.shape_str(arc)}"/>'
         )
     ring_edge_ids = " ".join(p[0] for p in ring_pairs)
     edg_lines.append(f'  <roundabout nodes="rb_W rb_S rb_E rb_N rb_NW" edges="{ring_edge_ids}"/>')

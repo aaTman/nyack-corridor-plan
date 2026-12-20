@@ -124,6 +124,9 @@ def make_roundabout_xml(net, prefix, old_nid, cx, cy, radius, legs, ring_lanes=1
         elif out_l >= 2:
             con_lines.append(f'  <connection from="{prev_reid}" to="{out_e}" fromLane="0" toLane="1"/>')
         for rl in range(ring_lanes):
+            # Standard 2-lane roundabout spiral rule: at 2-lane exits, outer lane (0) exits only so inner lane (1) exits cleanly with ZERO X-crossing!
+            if out_l >= 2 and ring_lanes >= 2 and rl == 0:
+                continue
             con_lines.append(f'  <connection from="{prev_reid}" to="{reid}" fromLane="{rl}" toLane="{rl}"/>')
 
     edg_lines.append(f'  <roundabout nodes="{" ".join(ring_nodes)}" edges="{" ".join(ring_edges)}"/>')
