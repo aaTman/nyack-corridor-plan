@@ -20,27 +20,27 @@ def get_aligned_shared_geometry(base_net: pathlib.Path):
     p_648 = net.getNode("2479628648").getCoord()
     p_752 = net.getNode("7521423798").getCoord()
 
-    # Exact OSM I-87 SB off-ramp vertices from 2479628648 down to (1257.57, 1886.88)
+    # Exact OSM I-87 SB off-ramp vertices from 2479628648 down to (1253.8, 1898.0) — ~25m north of 60853254!
     raw_off = net.getEdge("162240672").getShape()
     offramp_pre_pts = [p_648]
-    n_split = (1257.57, 1886.88)
+    n_split = (1253.8, 1898.0)
     for pt in raw_off:
-        if pt[1] >= 1887.0:
+        if pt[1] >= 1898.5:
             offramp_pre_pts.append(pt)
     offramp_pre_pts.append(n_split)
 
-    # Off-ramp WB slip follows the REAL existing paved right-turn channel onto NY-59 WB
+    # Off-ramp WB slip stays cleanly NORTH of NY-59 WB (-761354576) — zero crossing of WB exit lanes!
     offramp_wb_pts = [
         n_split,
-        (1256.0, 1875.0),
-        (1250.0, 1867.0),
-        (1238.0, 1862.5),
-        (1215.0, 1868.0),
-        (1188.0, 1876.0),
+        (1253.5, 1882.0),
+        (1247.0, 1872.5),
+        (1235.0, 1868.0),
+        (1215.0, 1871.0),
+        (1188.0, 1878.0),
         p_245,
     ]
 
-    # NY-59 EB merge node sits directly ON the real OSM NY-59 EB centerline (30m west of rb_W -> no 0.2m micro-edge!)
+    # NY-59 EB metering node sits directly ON the real OSM NY-59 EB centerline (30m west of rb_W)
     n_eb_merge = (1228.96, 1852.34)
     ny59_eb_pre_pts = [
         p_245,
@@ -50,12 +50,12 @@ def get_aligned_shared_geometry(base_net: pathlib.Path):
         n_eb_merge,
     ]
 
-    # Off-ramp EB branch curves cleanly over existing paved apron into ny59_eb_merge
+    # Off-ramp EB/SB branch for Option A signal enters 261804249 directly from NW (zero crossing of NY-59 WB!)
     offramp_eb_pts = [
         n_split,
-        (1256.0, 1872.0),
-        (1246.0, 1858.5),
-        n_eb_merge,
+        (1261.2, 1874.5),
+        (1266.0, 1862.0),
+        (cx, cy),
     ]
 
     # Kilby right-diverge ramp along existing Kilby St ROW -> I-287 EB
@@ -86,8 +86,9 @@ def get_aligned_shared_geometry(base_net: pathlib.Path):
 
 def rebuild_option_b(base_net: pathlib.Path, g: dict) -> pathlib.Path:
     cx, cy = g["cx"], g["cy"]
-    radius = 21.5
-    ring_specs = [("rb_W", 164.0), ("rb_S", -92.0), ("rb_E", -16.0), ("rb_N", 94.0)]
+    radius = 22.5
+    # Crisp 4-node ring (full ~16m rb_N_W — zero short stubs!): I-87 SB off-ramp enters rb_N directly from NW (ZERO crossing of NY-59 WB!)
+    ring_specs = [("rb_W", 168.0), ("rb_S", -92.0), ("rb_E", -16.0), ("rb_N", 82.0)]
     pts = {nid: (cx + radius * math.cos(math.radians(ang)), cy + radius * math.sin(math.radians(ang)))
            for nid, ang in ring_specs}
 
@@ -97,10 +98,18 @@ def rebuild_option_b(base_net: pathlib.Path, g: dict) -> pathlib.Path:
         return [(cx + radius * math.cos(math.radians(a1 + diff * (i / steps))),
                  cy + radius * math.sin(math.radians(a1 + diff * (i / steps)))) for i in range(steps + 1)]
 
-    # Shift node 7521423798 ~22m east along NY-59 centerline so 1359237928 / -1359237928 are ~25m long (no 0.2m micro-edge!)
+    # Merge off-ramp EB/SB directly into existing Mountainview junction 60853254 (1274.72, 1884.47) -> 2-lane, ~20m north approach -24177019#2 -> rb_N!
+    p_608 = g["net"].getNode("60853254").getCoord()
+    offramp_rb_pts = [
+        g["n_split"],
+        (1263.5, 1891.0),
+        p_608,
+    ]
+
+    # Shift node 7521423798 ~22m east along NY-59 centerline so 1359237928 / -1359237928 are ~20m long (no 0.2m micro-edge!)
     p_752_east = (1339.0, 1822.4)
 
-    # Waldron split ON exact OSM Waldron Ave vertex (33m south of rb_S -> clean ~22m wald_nb_entry!)
+    # Waldron split ON exact OSM Waldron Ave vertex (33m south of rb_S -> clean ~14m wald_nb_entry!)
     n_wald_split = (1277.38, 1786.17)
     wald_pre_pts = [pt for pt in g["wald_nb_raw"] if pt[1] < 1785.5] + [n_wald_split]
     wald_sb_pts = [pts["rb_S"]] + [pt for pt in g["wald_sb_raw"] if pt[1] < pts["rb_S"][1] - 1.0]
@@ -127,10 +136,10 @@ def rebuild_option_b(base_net: pathlib.Path, g: dict) -> pathlib.Path:
     nod_lines.append("</nodes>")
 
     ring_pairs = [
-        ("rb_W_S", "rb_W", "rb_S", 164.0, 268.0),
+        ("rb_W_S", "rb_W", "rb_S", 168.0, 268.0),
         ("rb_S_E", "rb_S", "rb_E", 268.0, 344.0),
-        ("rb_E_N", "rb_E", "rb_N", 344.0,  94.0),
-        ("rb_N_W", "rb_N", "rb_W",  94.0, 164.0),
+        ("rb_E_N", "rb_E", "rb_N", 344.0,  82.0),
+        ("rb_N_W", "rb_N", "rb_W",  82.0, 168.0),
     ]
 
     edg_lines = [
@@ -151,9 +160,9 @@ def rebuild_option_b(base_net: pathlib.Path, g: dict) -> pathlib.Path:
         '  <delete id="162240672"/>',
         f'  <edge id="162240672" from="2479628648" to="offramp_split" numLanes="2" speed="17.88" priority="10" type="highway.motorway_link" shape="{bn.shape_str(g["offramp_pre_pts"])}"/>',
         f'  <edge id="offramp_wb_slip" from="offramp_split" to="261804245" numLanes="1" speed="13.41" priority="9" type="highway.motorway_link" shape="{bn.shape_str(g["offramp_wb_pts"])}"/>',
-        f'  <edge id="offramp_eb_merge" from="offramp_split" to="ny59_eb_merge" numLanes="1" speed="15.65" priority="10" type="highway.motorway_link" shape="{bn.shape_str(g["offramp_eb_pts"])}"/>',
-        f'  <edge id="761354581_pre" from="261804245" to="ny59_eb_merge" numLanes="2" speed="13.41" priority="10" type="highway.primary" shape="{bn.shape_str(g["ny59_eb_pre_pts"])}"/>',
-        '  <edge id="761354581" from="ny59_eb_merge" to="rb_W" numLanes="3" speed="13.41" priority="12" type="highway.primary"/>',
+        f'  <edge id="offramp_eb_merge" from="offramp_split" to="60853254" numLanes="1" speed="13.41" priority="10" type="highway.motorway_link" shape="{bn.shape_str(offramp_rb_pts)}"/>',
+        f'  <edge id="761354581_pre" from="261804245" to="ny59_eb_merge" numLanes="2" speed="13.41" priority="12" type="highway.primary" shape="{bn.shape_str(g["ny59_eb_pre_pts"])}"/>',
+        '  <edge id="761354581" from="ny59_eb_merge" to="rb_W" numLanes="2" speed="13.41" priority="12" type="highway.primary"/>',
         '  <edge id="-761354576" from="rb_W" to="261804245" numLanes="2" speed="13.41" priority="12" type="highway.primary"/>',
         '  <edge id="1359237928" from="rb_E" to="7521423798" numLanes="2" speed="13.41" priority="12" type="highway.primary"/>',
         '  <edge id="-1359237928" from="7521423798" to="rb_E" numLanes="2" speed="13.41" priority="12" type="highway.primary"/>',
@@ -161,7 +170,7 @@ def rebuild_option_b(base_net: pathlib.Path, g: dict) -> pathlib.Path:
         '  <edge id="wald_nb_entry" from="wald_nb_split" to="rb_S" numLanes="1" speed="13.41" priority="6" type="highway.tertiary"/>',
         f'  <edge id="wald_eb_slip" from="wald_nb_split" to="7521423798" numLanes="1" speed="13.41" priority="8" type="highway.tertiary" shape="{bn.shape_str(slip_shape)}"/>',
         f'  <edge id="8113984#0" from="rb_S" to="6601940930" numLanes="1" speed="13.41" priority="6" type="highway.tertiary" shape="{bn.shape_str(wald_sb_pts)}"/>',
-        '  <edge id="-24177019#2" from="60853254" to="rb_N" numLanes="1" speed="13.41" priority="6" type="highway.secondary"/>',
+        '  <edge id="-24177019#2" from="60853254" to="rb_N" numLanes="2" speed="13.41" priority="9" type="highway.secondary"/>',
         '  <edge id="24177019#0" from="rb_N" to="60853254" numLanes="1" speed="13.41" priority="6" type="highway.secondary"/>',
         '  <edge id="119667229" numLanes="3"/>',
     ]
@@ -196,15 +205,16 @@ def rebuild_option_b(base_net: pathlib.Path, g: dict) -> pathlib.Path:
 
 def rebuild_option_a(base_net: pathlib.Path, g: dict) -> pathlib.Path:
     cx, cy = g["cx"], g["cy"]
-    # For Option A compact signal, Waldron split starts cleanly north of the white building
-    n_wald_split = (1279.2, 1812.0)
-    wald_pre_pts = [pt for pt in g["wald_nb_raw"] if pt[1] < 1811.0] + [n_wald_split]
+    p_752_east = (1339.0, 1822.4)
+    # Clean Waldron split + south-side slip lane to p_752_east (eliminates 0.2m micro-edges in Option A!)
+    n_wald_split = (1277.38, 1786.17)
+    wald_pre_pts = [pt for pt in g["wald_nb_raw"] if pt[1] < 1785.5] + [n_wald_split]
     slip_shape = [
         n_wald_split,
-        (1282.5, 1823.5),
-        (1289.5, 1829.8),
-        (1302.5, 1830.2),
-        g["p_752"],
+        (1288.0, 1796.0),
+        (1302.0, 1806.0),
+        (1320.0, 1814.0),
+        p_752_east,
     ]
 
     nod_p = DATA / "adv_signal_patch.nod.xml"
@@ -213,6 +223,7 @@ def rebuild_option_a(base_net: pathlib.Path, g: dict) -> pathlib.Path:
 
     nod_p.write_text(f"""<nodes>
   <node id="261804249" x="{cx:.2f}" y="{cy:.2f}" type="traffic_light"/>
+  <node id="7521423798" x="{p_752_east[0]:.2f}" y="{p_752_east[1]:.2f}" type="priority"/>
   <node id="i287_kilby_merge" x="{g['merge_pt'][0]:.2f}" y="{g['merge_pt'][1]:.2f}" type="priority"/>
   <node id="offramp_split" x="{g['n_split'][0]:.2f}" y="{g['n_split'][1]:.2f}" type="priority"/>
   <node id="ny59_eb_merge" x="{g['n_eb_merge'][0]:.2f}" y="{g['n_eb_merge'][1]:.2f}" type="priority"/>
@@ -233,9 +244,9 @@ def rebuild_option_a(base_net: pathlib.Path, g: dict) -> pathlib.Path:
 
   <edge id="162240672" from="2479628648" to="offramp_split" numLanes="2" speed="17.88" priority="10" type="highway.motorway_link" shape="{bn.shape_str(g['offramp_pre_pts'])}"/>
   <edge id="offramp_wb_slip" from="offramp_split" to="261804245" numLanes="1" speed="13.41" priority="9" type="highway.motorway_link" shape="{bn.shape_str(g['offramp_wb_pts'])}"/>
-  <edge id="offramp_eb_merge" from="offramp_split" to="ny59_eb_merge" numLanes="1" speed="15.65" priority="10" type="highway.motorway_link" shape="{bn.shape_str(g['offramp_eb_pts'])}"/>
-  <edge id="761354581_pre" from="261804245" to="ny59_eb_merge" numLanes="2" speed="13.41" priority="10" type="highway.primary" shape="{bn.shape_str(g['ny59_eb_pre_pts'])}"/>
-  <edge id="761354581" from="ny59_eb_merge" to="261804249" numLanes="3" speed="13.41" priority="10" type="highway.primary"/>
+  <edge id="offramp_eb_merge" from="offramp_split" to="261804249" numLanes="2" speed="13.41" priority="10" type="highway.motorway_link" shape="{bn.shape_str(g['offramp_eb_pts'])}"/>
+  <edge id="761354581_pre" from="261804245" to="ny59_eb_merge" numLanes="2" speed="13.41" priority="12" type="highway.primary" shape="{bn.shape_str(g['ny59_eb_pre_pts'])}"/>
+  <edge id="761354581" from="ny59_eb_merge" to="261804249" numLanes="2" speed="13.41" priority="12" type="highway.primary"/>
   <edge id="-1359237928" numLanes="3"/>
   <edge id="-8113984#6" from="6601940930" to="wald_nb_split" numLanes="2" speed="13.41" priority="7" type="highway.tertiary" shape="{bn.shape_str(wald_pre_pts)}"/>
   <edge id="wald_nb_entry" from="wald_nb_split" to="261804249" numLanes="2" speed="13.41" priority="7" type="highway.tertiary"/>
@@ -256,36 +267,34 @@ def rebuild_option_a(base_net: pathlib.Path, g: dict) -> pathlib.Path:
         "--ramps.guess", "false",
     ])
 
-    # Apply the exact tuned 78s 2-phase protected signal timing to 261804249
+    # Build clean 3-phase protected signal timing dynamically from actual connection link indices on 261804249:
+    # Phase 1 (46s): NY-59 EB + WB; Phase 2 (20s): I-87 SB off-ramp + Mountainview SB; Phase 3 (18s): Waldron NB + Mountainview SB (no conflicting lefts!)
     tree = ET.parse(out)
-    for tl in tree.findall(".//tlLogic"):
+    root = tree.getroot()
+    tl_conns = {}
+    for c in root.findall("connection"):
+        if c.attrib.get("tl") == "261804249":
+            tl_conns[int(c.attrib["linkIndex"])] = (c.attrib["from"], c.attrib["to"], c.attrib.get("dir", ""))
+    for tl in root.findall(".//tlLogic"):
         if tl.attrib.get("id") == "261804249":
-            n_links = len(tl.find("phase").attrib["state"])
+            n_links = max(tl_conns.keys()) + 1
             print(f"Option A tlLogic 261804249 link count: {n_links}")
-            if n_links == 15:
-                for p in list(tl):
-                    tl.remove(p)
-                for dur, st in [
-                    ("50", "GGGgGrrGGGgrrrr"),
-                    ("4",  "yyyyyrryyyyrrrr"),
-                    ("1",  "rrrrrrrrrrrrrrr"),
-                    ("18", "rrrrrGgrrrrGGgG"),
-                    ("4",  "rrrrryyrrrryyyy"),
-                    ("1",  "rrrrrrrrrrrrrrr"),
-                ]:
-                    ET.SubElement(tl, "phase", {"duration": dur, "state": st})
-            elif n_links == 16:
-                for p in list(tl):
-                    tl.remove(p)
-                for dur, st in [
-                    ("50", "GGGgGrrGGGGgrrrr"),
-                    ("4",  "yyyyyrryyyyyrrrr"),
-                    ("1",  "rrrrrrrrrrrrrrrr"),
-                    ("18", "rrrrrGgrrrrrGGgG"),
-                    ("4",  "rrrrryyrrrrryyyy"),
-                    ("1",  "rrrrrrrrrrrrrrrr"),
-                ]:
-                    ET.SubElement(tl, "phase", {"duration": dur, "state": st})
+            p_ew, p_ns = ["r"] * n_links, ["r"] * n_links
+            for idx, (fr, to, dr) in tl_conns.items():
+                if fr in ("761354581", "-1359237928"):
+                    p_ew[idx] = "g" if dr == "l" else "G"
+                else:
+                    # offramp_eb_merge, -24177019#2 (Mountainview SB), wald_nb_entry
+                    p_ns[idx] = "g" if (fr == "wald_nb_entry" and to == "-761354576") else "G"
+            s_ew = "".join(p_ew)
+            s_ns = "".join(p_ns)
+            y_ew = "".join("y" if ch in ("G", "g") else "r" for ch in s_ew)
+            y_ns = "".join("y" if ch in ("G", "g") else "r" for ch in s_ns)
+            all_r = "r" * n_links
+            for p in list(tl):
+                tl.remove(p)
+            for dur, st in [("48", s_ew), ("4", y_ew), ("1", all_r), ("24", s_ns), ("4", y_ns), ("1", all_r)]:
+                ET.SubElement(tl, "phase", {"duration": dur, "state": st})
     tree.write(out, encoding="utf-8", xml_declaration=True)
     return out
 

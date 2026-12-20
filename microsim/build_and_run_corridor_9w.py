@@ -594,12 +594,16 @@ def run_and_export(run_key: str, scen_id: str, period: str, label: str, net_path
             overlays.append({"name": eid, "color": col, "weight": w, "pts": pts})
 
     rbs = []
-    for prefix, r_m, lbl in [("rb", 24.5, "Exit 11 2×1 RB"), ("rb59", 19.5, "59 & 9W 2×1 RB"), ("rbhi", 16.5, "High & 9W 2×1 RB")]:
+    for prefix, r_m, lbl in [("rb", 25.5, "Exit 11 2×1 RB"), ("rb59", 19.5, "59 & 9W 2×1 RB"), ("rbhi", 16.5, "High & 9W 2×1 RB")]:
         nids = [f"{prefix}_{s}" for s in ("W", "S", "E", "N")]
         if all(net.hasNode(n) for n in nids):
-            xs = [net.getNode(n).getCoord()[0] for n in nids]
-            ys = [net.getNode(n).getCoord()[1] for n in nids]
-            lo, la = net.convertXY2LonLat(sum(xs) / 4.0, sum(ys) / 4.0)
+            if prefix == "rb":
+                cx_rb, cy_rb = 1279.48, 1840.63
+            else:
+                xs = [net.getNode(n).getCoord()[0] for n in nids]
+                ys = [net.getNode(n).getCoord()[1] for n in nids]
+                cx_rb, cy_rb = sum(xs) / 4.0, sum(ys) / 4.0
+            lo, la = net.convertXY2LonLat(cx_rb, cy_rb)
             rbs.append({"lat": round(la, 6), "lon": round(lo, 6), "r": r_m, "label": lbl})
 
     out_json = WEB_SIM / f"{run_key}.json"
