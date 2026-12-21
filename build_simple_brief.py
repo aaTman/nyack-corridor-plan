@@ -100,9 +100,38 @@ def render_simple_html(asset_fn, video_fn, include_adv_link: bool = True) -> str
     background: linear-gradient(135deg, var(--nyack-navy) 0%, var(--nyack-deep) 55%, var(--nyack-slate) 100%);
     color: #fff;
     border-bottom: 6px solid var(--nyack-gold);
-    padding: 44px 24px 58px;
+    padding: 24px 24px 58px;
   }}
   .container {{ max-width: 960px; margin: 0 auto; }}
+  .header-actions {{
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }}
+  .hdr-btn {{
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform 0.12s, box-shadow 0.12s, background 0.12s;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.22);
+    white-space: nowrap;
+  }}
+  .hdr-btn:hover {{ transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,0,0,0.3); }}
+  .hdr-btn.plan {{ background: var(--nyack-gold); color: #0a1624; }}
+  .hdr-btn.plan:hover {{ background: #f2b749; }}
+  .hdr-btn.gh {{ background: #fff; color: var(--nyack-navy); }}
+  .hdr-btn.gh:hover {{ background: #eaf3fa; }}
+  .hdr-btn svg {{ width: 16px; height: 16px; fill: currentColor; flex-shrink: 0; }}
+  header p.lead a {{ color: #f6ca6b; text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }}
+  header p.lead a:hover {{ color: #fff; }}
   header h1 {{
     font-size: 38px;
     line-height: 1.15;
@@ -339,8 +368,12 @@ def render_simple_html(asset_fn, video_fn, include_adv_link: bool = True) -> str
 <body>
 <header>
   <div class="container">
+    <div class="header-actions">
+      <a class="hdr-btn plan" href="https://nyackuptowngateway-pea-dpc.hub.arcgis.com/" target="_blank" rel="noopener">Official Uptown Gateway Plan &nearr;</a>
+      <a class="hdr-btn gh" href="https://github.com/aaTman/nyack-corridor-plan" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub Repo &amp; SUMO Model &nearr;</a>
+    </div>
     <h1>A Safer, Quieter, More Walkable Route 59 Gateway for Nyack</h1>
-    <p class="lead">A practical plan to remove a dangerous highway left turn, build permanently affordable neighborhood homes, and shield hillside streets from Thruway noise—designed to fit directly into Nyack’s Uptown Gateway planning effort.</p>
+    <p class="lead">A practical plan to remove a dangerous highway left turn, build permanently affordable neighborhood homes, and shield hillside streets from Thruway noise—designed to fit directly into <a href="https://nyackuptowngateway-pea-dpc.hub.arcgis.com/" target="_blank" rel="noopener">Nyack’s official Uptown Gateway planning effort</a>.</p>
   </div>
 </header>
 

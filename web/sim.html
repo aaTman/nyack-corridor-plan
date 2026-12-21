@@ -234,7 +234,8 @@
   <div class="topbar">
     <div class="brand">
       <a class="back" href="index.html">&larr; Policy Brief</a>
-      <a class="back" href="https://github.com/aaTman/nyack-corridor-plan" target="_blank" rel="noopener" style="color:#7dd3fc;border-color:rgba(125,211,252,0.45);">GitHub &nearr;</a>
+      <a class="back" href="https://nyackuptowngateway-pea-dpc.hub.arcgis.com/" target="_blank" rel="noopener" style="background:#E7A632;color:#0a1624;border-color:#E7A632;font-weight:700;">Uptown Gateway Plan &nearr;</a>
+      <a class="back" href="https://github.com/aaTman/nyack-corridor-plan" target="_blank" rel="noopener" style="background:#fff;color:#003A70;border-color:#fff;font-weight:700;">GitHub &nearr;</a>
       <h1>Nyack Interactive Traffic Microsimulation</h1>
     </div>
     <div class="time-ctrl" title="Switch Morning vs. Evening Rush Hour (independent of design)">
@@ -340,19 +341,23 @@
     center: VIEWS.overview.center,
     zoom: VIEWS.overview.zoom,
     minZoom: 15,
-    maxZoom: 19,
+    maxZoom: 19.5,
+    zoomSnap: 0.25,
+    zoomDelta: 0.25,
+    wheelPxPerZoomLevel: 260,
+    wheelDebounceTime: 40,
     zoomControl: true,
     preferCanvas: true,
   });
 
   const satLayer = L.tileLayer(
     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
-    { maxZoom: 19, maxNativeZoom: 19, attribution: "Esri World Imagery · Eclipse SUMO 1.29" }
+    { maxZoom: 19.5, maxNativeZoom: 19, attribution: "Esri World Imagery · Eclipse SUMO 1.29" }
   ).addTo(map);
 
   const streetLayer = L.tileLayer(
     "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
-    { maxZoom: 19, maxNativeZoom: 19, attribution: "&copy; OpenStreetMap contributors · Eclipse SUMO 1.29" }
+    { maxZoom: 19.5, maxNativeZoom: 19, attribution: "&copy; OpenStreetMap contributors · Eclipse SUMO 1.29" }
   );
 
   const canvas = document.getElementById("simCanvas");
