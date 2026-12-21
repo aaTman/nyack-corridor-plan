@@ -28,14 +28,14 @@ def render_simple_html(asset_fn, video_fn, include_adv_link: bool = True) -> str
 
     sim_embed = (
         """    <h3>Explore the Live Interactive Traffic Simulation Map</h3>
-    <p>Pan and zoom freely across the entire corridor—from <strong>West Broadway</strong>, Exit 11, and the <strong>Kilby Street Thruway on-ramp</strong> all the way east to <strong>Route 59 &amp; US-9W</strong> and <strong>High Avenue &amp; US-9W</strong>. Toggle between <strong>Kilby + Exit 11 Ramps</strong> and <strong>NYSTA West Broadway Ramps</strong>, switch morning vs. evening rush hour, and jump directly to any intersection.</p>
+    <p>Pan and zoom freely across the entire corridor—from <strong>West Broadway</strong>, Exit 11, and the <strong>Kilby Street Thruway on-ramp</strong> all the way east to <strong>Route 59 &amp; US-9W</strong> and <strong>High Avenue &amp; US-9W</strong>. Toggle between <strong>Kilby + Exit 11</strong>, <strong>NYSTA West Broadway Ramps</strong>, and the <strong>Hybrid Best-of-Both-Worlds (Kilby On + West Broadway Off)</strong>—all verified on the exact same <code>--seed 42</code> traffic stream.</p>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 12px;">
       <a href="sim.html" target="_blank" style="background:#003A70;color:#fff;padding:8px 14px;border-radius:7px;font-size:13.5px;font-weight:700;text-decoration:none;">Open Full-Screen Interactive Map &nearr;</a>
+      <a href="sim.html?view=overview&amp;scen=hybrid_3rb" target="_blank" style="background:#15803d;color:#fff;padding:8px 13px;border-radius:7px;font-size:13px;font-weight:700;text-decoration:none;">Hybrid (Kilby On + WBwy Off) ★ &rarr;</a>
       <a href="sim.html?period=pm&amp;scen=corridor_3rb" target="_blank" style="background:#d97706;color:#fff;padding:8px 13px;border-radius:7px;font-size:13px;font-weight:700;text-decoration:none;">PM Evening Peak (5:30 PM) &rarr;</a>
       <a href="sim.html?view=wbwy&amp;scen=wbwy_3rb" target="_blank" style="background:#7c3aed;color:#fff;padding:8px 13px;border-radius:7px;font-size:13px;font-weight:700;text-decoration:none;">NYSTA West Broadway Ramps &rarr;</a>
       <a href="sim.html?view=kilby&amp;scen=corridor_3rb" target="_blank" style="background:#0367A6;color:#fff;padding:8px 13px;border-radius:7px;font-size:13px;font-weight:600;text-decoration:none;">Kilby St On-Ramp &rarr;</a>
       <a href="sim.html?view=rt59_9w&amp;scen=corridor_3rb" target="_blank" style="background:#4B7D43;color:#fff;padding:8px 13px;border-radius:7px;font-size:13px;font-weight:600;text-decoration:none;">RT 59 &amp; US-9W &rarr;</a>
-      <a href="sim.html?view=downtown&amp;scen=corridor_3rb" target="_blank" style="background:#264653;color:#fff;padding:8px 13px;border-radius:7px;font-size:13px;font-weight:600;text-decoration:none;">Downtown Main St &rarr;</a>
     </div>
     <div style="border:2px solid #003A70;border-radius:10px;overflow:hidden;background:#0b131e;margin-bottom:18px;">
       <iframe src="sim.html?embed=1" title="Interactive Nyack Route 59 and US-9W SUMO Traffic Simulation" style="width:100%;height:560px;border:0;display:block;" loading="lazy"></iframe>
@@ -287,8 +287,8 @@ def render_simple_html(asset_fn, video_fn, include_adv_link: bool = True) -> str
     </div>
     <div class="kpi green">
       <div class="lbl">Less Traffic &amp; Smog</div>
-      <div class="val">Up to 94% less wait</div>
-      <div class="sub">3-roundabout corridor cuts AM wait 94% &amp; PM wait 88%; emissions fall 39–45%</div>
+      <div class="val">Up to 96% less wait</div>
+      <div class="sub">3-roundabout corridor cuts AM wait 94–96% &amp; PM wait 87–88%; emissions fall up to 45%</div>
     </div>
     <div class="kpi gold">
       <div class="lbl">New Village Homes</div>
@@ -531,7 +531,66 @@ def render_simple_html(asset_fn, video_fn, include_adv_link: bool = True) -> str
       </table>
     </div>
     <div class="callout">
-      <strong>Key Trade-Off Found by Simulation:</strong> Moving the <strong>I-87 SB off-ramp</strong> to West Broadway clears evening off-ramp traffic dramatically (<strong>42s vs. 694s</strong> in the 3-roundabout corridor) and makes Waldron/Mountainview a cleaner 4-leg circle. However, moving the <strong>on-ramp</strong> to West Broadway <em>relocates the eastbound left turn instead of eliminating it</em>—forcing a new 4-phase traffic signal on Route 59 that cuts AM on-ramp throughput (469 vs. 620/hr, <strong>654s</strong> delay vs. <strong>36s</strong> on Kilby), chokes evening westbound Route 59 traffic (<strong>305s vs. 34s</strong>), and raises corridor emissions <strong>36–62%</strong>. Compare both ramp plans live in the <a href="sim.html?view=wbwy&amp;scen=wbwy_3rb" target="_blank" style="color:#0367A6;font-weight:700;">interactive simulator &nearr;</a>.
+      <strong>Key Trade-Off Found by Simulation:</strong> Moving the <strong>I-87 SB off-ramp</strong> to West Broadway clears evening off-ramp traffic dramatically (<strong>42s vs. 694s</strong> in the 3-roundabout corridor) and makes Waldron/Mountainview a cleaner 4-leg circle. However, moving the <strong>on-ramp</strong> to West Broadway <em>relocates the eastbound left turn instead of eliminating it</em>—forcing a new 4-phase traffic signal on Route 59 that cuts AM on-ramp throughput (469 vs. 620/hr, <strong>654s</strong> delay vs. <strong>36s</strong> on Kilby), chokes evening westbound Route 59 traffic (<strong>305s vs. 34s</strong>), and raises corridor emissions <strong>36–62%</strong>.
+    </div>
+
+    <h3>Best-of-Both-Worlds Hybrid: Kilby Street ON-Ramp + West Broadway OFF-Ramp ★</h3>
+    <p>Combining the winning half of each plan—keeping the free-flow <strong>Kilby Street right-diverge ON-ramp</strong> (so eastbound traffic never stops Route 59 for a left turn) while moving <strong>only the I-87 SB OFF-ramp</strong> to West Broadway (removing the &ldquo;5th leg&rdquo; at Waldron/Mountainview)—delivers the strongest all-around performance tested across identical <code>--seed 42</code> traffic streams (<strong>16,922 AM / 19,113 PM vehicles</strong>, 100% identical IDs and departure times across all scenarios):</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Hybrid Scenario (Kilby On + WBwy Off)</th>
+            <th>AM Peak Wait</th>
+            <th>PM Peak Wait</th>
+            <th>Peak Queued<br/><em>(AM / PM)</em></th>
+            <th>Kilby On-Ramp<br/><em>(AM / PM)</em></th>
+            <th>I-87 Off-Ramp<br/><em>(AM / PM)</em></th>
+            <th>Served / Hr<br/><em>(AM / PM)</em></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Hybrid Option A</strong> · 4-Leg Dutch Signal + 9W Sigs</td>
+            <td><span class="badge bg-b">118s</span></td>
+            <td><span class="badge bg-b">216s</span> <em>(−30% vs Kilby A)</em></td>
+            <td>116 / 157</td>
+            <td>617 / 442</td>
+            <td>96s / 125s</td>
+            <td>3,560 / 4,138</td>
+          </tr>
+          <tr>
+            <td><strong>Hybrid Option B</strong> · 4-Leg Waldron RB (Signal-Free) + 9W Sigs</td>
+            <td><span class="badge bg-b">243s</span></td>
+            <td><span class="badge bg-b">312s</span></td>
+            <td>126 / 152</td>
+            <td>617 / 439</td>
+            <td>71s / 66s</td>
+            <td>3,212 / 3,590</td>
+          </tr>
+          <tr>
+            <td><strong>Hybrid 3-RB</strong> · <strong>100% Signal-Free Roundabouts</strong></td>
+            <td><span class="badge bg-a">43s (−95%)</span></td>
+            <td><span class="badge bg-b">136s (−79%)</span></td>
+            <td>159 / 200</td>
+            <td>616 / 416</td>
+            <td><strong>51s / 60s</strong></td>
+            <td>3,713 / 4,174</td>
+          </tr>
+          <tr>
+            <td><strong>Hybrid 3-RB ★</strong> · + Peak-Only EB Metering at Waldron</td>
+            <td><span class="badge bg-a">34s (−96%)</span></td>
+            <td><span class="badge bg-a">86s (−87%)</span></td>
+            <td><strong>27 / 74</strong></td>
+            <td><strong>618 / 417 @ 36–37 mph</strong></td>
+            <td><strong>52s / 47s</strong></td>
+            <td><strong>3,717 / 4,395</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout green">
+      <strong>Why the Hybrid Stands Out:</strong> Even with <strong>zero signals on all three roundabouts</strong>, the Hybrid 3-Roundabout corridor beats Kilby in the morning (<strong>43s vs. 48s</strong>) and slashes evening I-87 off-ramp waits by <strong>91% (694s &rarr; 60s)</strong>. Adding just a single dark-off-peak EB metering head at Waldron pushes AM delay down to <strong>33.6s (−96%) with only 27 queued cars</strong> and serves the <strong>highest rush-hour throughput of any design tested (3,717 AM / 4,395 PM local vehicles/hr)</strong> while keeping I-87 off-ramp waits under 52 seconds in both peaks. Watch all three ramp plans live in the <a href="sim.html?view=overview&amp;scen=hybrid_3rb" target="_blank" style="color:#15803d;font-weight:700;">interactive simulator &nearr;</a>.
     </div>
   </section>
 
