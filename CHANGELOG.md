@@ -6,6 +6,17 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) an
 
 ---
 
+## [1.2.1] - 2026-12-21
+
+### Changed
+- **Restructured Technical & Engineering Edition (`web/advanced.html`)**:
+  - Promoted the verified full-corridor AM & PM results (**1A: Interactive 3-Way Map & Kilby + US-9W**, **1B: NYSTA West Broadway Ramps + Metering A/B Audit**, **1C: Best-of-Both-Worlds Hybrid + `--seed 42` Parity**, and **1D: Option A vs. Option B Policy Comparison**) to the top of Section 1.
+  - Moved the legacy **Stage 1 Isolated Exit 11 Screening History** (8 AM-peak configurations, isolated snapshots, and screening dashboard) into a clean collapsible engineering `<details>` appendix and removed the stale `"Section 1B below"` cross-reference.
+  - Updated **Section 3 Sound Barrier** caption to match `index.html` (*north wooded ridge of Upper Depew Avenue cleanly behind the Route 59 commercial strip, zero buildings impacted*).
+  - Updated **Section 4 Implementation Roadmap** (`Phase 1` & `Phase 2`) to incorporate the Hybrid option (Kilby ON-ramp + West Broadway OFF-ramp yielding a clean 4-leg Waldron roundabout, plus optional US-9W roundabout extension).
+
+---
+
 ## [1.2.0] - 2026-12-21
 
 ### Added
@@ -102,6 +113,7 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) an
   - **Real 6-inch NYS Aerial Site Visualizations** for the Exit 11 ramp relocation to Kilby Street, Dutch-style Option A protected signal vs. Option B roundabout, walkable **Community Land Trust (CLT) Cottage Courts** (~22.3 gross acres, 130–185 units), and the **3,591 LF Upper Depew / I-287 cut-crest acoustic sound barrier** (`−10 to −14.5 dBA`, unlocked via FHWA 23 CFR Part 772 Type I bundling).
   - **Verified Corridor Safety Analysis** from NHTSA FARS (2010–2024) and NYS DMV Open Data (`e8ky-4vqe`, 2021–2024), plus **dedicated far-side recessed bus-stop setback lanes for egress**.
 
+[1.2.1]: https://github.com/aaTman/nyack-corridor-plan/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/aaTman/nyack-corridor-plan/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/aaTman/nyack-corridor-plan/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/aaTman/nyack-corridor-plan/compare/v0.5.0...v1.0.0
