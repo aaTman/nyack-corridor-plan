@@ -614,34 +614,6 @@
         <figcaption><strong>Stage 1 Exit 11 Quantitative Screening Dashboard:</strong> Early 8-configuration screening dashboard motivating Fix F2 and Option A before full-corridor AM &amp; PM expansion in Sections 1A–1C above.</figcaption>
       </figure>
     </details>
-
-    <h3>Interactive Live Simulation Map &amp; Corridor-Wide US-9W Extension (Exit 11 + Kilby + 59/9W + High/9W)</h3>
-    <p>To answer stakeholder questions on the <strong>Kilby Street I-287 EB on-ramp geometry</strong> and the steering committee’s secondary goal of extending roundabouts along US-9W (modeled on NYSDOT’s NY-9 roundabout corridor in Westchester), we ran a full 8-run AM &amp; PM Eclipse SUMO 1.29 corridor simulation calibrated to official NYSDOT AADT counts (<strong>NY-59 E: 20,865</strong>; <strong>Main St: 9,972</strong>; <strong>US-9W N: 9,747</strong>; <strong>US-9W S: 6,079</strong>) and published a live interactive trajectory viewer.</p>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 12px;">
-      <a href="sim.html" target="_blank" style="background:#003A70;color:#fff;padding:8px 14px;border-radius:7px;font-size:13px;font-weight:700;text-decoration:none;">Open Full-Screen Interactive Map &nearr;</a>
-      <a href="sim.html?period=pm&amp;scen=corridor_3rb" target="_blank" style="background:#d97706;color:#fff;padding:8px 12px;border-radius:7px;font-size:12.5px;font-weight:700;text-decoration:none;">PM Evening Peak (5:30 PM) &rarr;</a>
-      <a href="sim.html?view=kilby&amp;scen=corridor_3rb" target="_blank" style="background:#0367A6;color:#fff;padding:8px 12px;border-radius:7px;font-size:12.5px;font-weight:600;text-decoration:none;">Kilby On-Ramp &rarr;</a>
-      <a href="sim.html?view=rt59_9w&amp;scen=corridor_3rb" target="_blank" style="background:#4B7D43;color:#fff;padding:8px 12px;border-radius:7px;font-size:12.5px;font-weight:600;text-decoration:none;">RT 59 &amp; US-9W &rarr;</a>
-      <a href="sim.html?view=downtown&amp;scen=corridor_3rb" target="_blank" style="background:#264653;color:#fff;padding:8px 12px;border-radius:7px;font-size:12.5px;font-weight:600;text-decoration:none;">Downtown Main St &rarr;</a>
-    </div>
-    <div style="border:2px solid #003A70;border-radius:10px;overflow:hidden;background:#0b131e;margin-bottom:16px;">
-      <iframe src="sim.html?embed=1" title="Interactive Nyack Route 59 and US-9W SUMO Traffic Simulation" style="width:100%;height:560px;border:0;display:block;" loading="lazy"></iframe>
-    </div>
-    <figure>
-      <img src="assets/kilby_and_9w_corridor_detail.png" alt="Zoomed satellite views of Kilby St Thruway On-Ramp and US-9W Roundabout Corridor"/>
-      <figcaption><strong>Kilby On-Ramp &amp; US-9W Roundabout Corridor (AM &amp; PM Peaks, Heavy Thruway 11% Trucks + Calibrated Village Speeds 25–32 mph):</strong> Left: 620–625 veh/hr AM / 442–443 veh/hr PM peeling off NY-59 EB (~210 ft NAVD88) along the Kilby St ROW into a ~450–500 ft parallel I-287 EB acceleration lane (~194.5 ft toward US-9W; 35.4–37.4 mph avg merge speed; 0 residential takes). Right: Compact uniform 2-lane spiral roundabouts at NY-59 &amp; US-9W (~125 ft ICD, shifted ~13 ft NW to clear the new SE mixed-use building) and High Ave &amp; US-9W (~105 ft ICD, shifted ~10 ft SW to clear historic corner homes), verified for zero circulating ring yields, exact OSM curvature into downtown Main St &amp; High Ave, and zero Upper Depew Ave cut-throughs.</figcaption>
-    </figure>
-    <div class="table-wrap">
-    <table class="compact-table">
-      <thead><tr><th>Full-Corridor Scenario (AM 8:30 / PM 5:30)</th><th>AM Wait</th><th>PM Wait</th><th>Peak Q (AM/PM)</th><th>Kilby Ramp (AM/PM)</th><th>Served (AM/PM)</th><th>CO₂ kg/hr (AM/PM)</th></tr></thead>
-      <tbody>
-        <tr><td><strong>Baseline (3 Signals + Mtnview)</strong></td><td><span class="badge bg-f">827.2s</span></td><td><span class="badge bg-f">639.6s</span></td><td>230 / 222</td><td>—</td><td>2,187 / 2,894</td><td>3,154 / 3,422</td></tr>
-        <tr><td><strong>Option A (Dutch Sig + 9W Sigs)</strong></td><td><span class="badge bg-b">105.0s</span></td><td><span class="badge bg-b">306.4s</span></td><td>102 / 280</td><td>621 / 417</td><td>3,601 / 3,811</td><td>2,171 / 3,239</td></tr>
-        <tr><td><strong>Option B (Exit 11 RB + 9W Sigs)</strong></td><td><span class="badge bg-b">238.6s</span></td><td><span class="badge bg-b">310.8s</span></td><td>114 / 128</td><td>625 / 443</td><td>3,210 / 3,589</td><td>2,435 / 2,802</td></tr>
-        <tr><td><strong>Full 3-Roundabout Corridor ★</strong></td><td><span class="badge bg-a">48.2s (−94%)</span></td><td><span class="badge bg-a">78.4s (−88%)</span></td><td><strong>175 / 34</strong></td><td><strong>620 / 442 @ 35–37 mph</strong></td><td><strong>3,654 / 4,340</strong></td><td><strong>1,745 / 2,093 (−39–45%)</strong></td></tr>
-      </tbody>
-    </table>
-    </div>
   </section>
 
   <!-- SECTION 3: HOUSING & CLT -->

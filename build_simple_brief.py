@@ -815,7 +815,7 @@ def main():
         cur_web = cur_web.replace("    <div class=\"callout green\">\n      <strong>The Policy Masterstroke", safety_callout_adv + "    <div class=\"callout green\">\n      <strong>The Policy Masterstroke", 1)
     if "Dedicated Bus-Stop Setback Lanes for Egress" not in cur_web:
         cur_web = cur_web.replace("  </section>\n\n  <!-- SECTION 3: HOUSING & CLT -->", bus_callout + "  </section>\n\n  <!-- SECTION 3: HOUSING & CLT -->", 1)
-    if "Interactive Live Simulation Map" not in cur_web:
+    if "sim.html?embed=1" not in cur_web:
         cur_web = cur_web.replace("  </section>\n\n  <!-- SECTION 3: HOUSING & CLT -->", corridor_9w_adv + "  </section>\n\n  <!-- SECTION 3: HOUSING & CLT -->", 1)
     adv_web.write_text(cur_web, encoding="utf-8")
 
