@@ -6,6 +6,19 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) an
 
 ---
 
+## [1.3.0] - 2026-12-21
+
+### Changed
+- **Redesigned Interactive Simulator Control Hierarchy (`web/sim.html`)**:
+  - Separated **Rush Hour (`AM Peak · 8:30` / `PM Peak · 5:30`)** into an independent time-of-day toggle in the top-right header row, visually distinct from the road design controls.
+  - Added a dedicated, labeled two-group **Design Deck** below the header clearly separating **`1. Highway Ramps`** (`Kilby + Exit 11`, `West Broadway`, `Hybrid ★`) from **`2. Intersections`** (`Today (Baseline)`, `Option A: Dutch Signal`, `Option B: Exit 11 RB`, `3-Roundabout Corridor ★`).
+  - Removed disabled-button friction on `Today (Baseline)` (clicking `Today` cleanly mutes the ramp group; clicking any ramp option switches immediately back to the active intersection design).
+  - Upgraded the floating HUD with an independent `AM / PM PEAK` pill badge and a structured two-line active configuration readout (Ramp Plan + Intersection Design).
+- **Upgraded Embedded Simulator Card (`web/index.html`, `build_simple_brief.py`, `web/advanced.html`)**:
+  - Replaced the flat mixed-topic button bar with a structured 3-column **Ramp Plan Picker** (`Kilby + Exit 11`, `NYSTA West Broadway`, `Hybrid ★`) showing each option's headline AM/PM delay and loading directly into the embedded map (`target="simFrame"`) without spawning extra tabs, alongside a dedicated `Open Full-Screen Map ↗` button.
+
+---
+
 ## [1.2.1] - 2026-12-21
 
 ### Changed
@@ -113,6 +126,7 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) an
   - **Real 6-inch NYS Aerial Site Visualizations** for the Exit 11 ramp relocation to Kilby Street, Dutch-style Option A protected signal vs. Option B roundabout, walkable **Community Land Trust (CLT) Cottage Courts** (~22.3 gross acres, 130–185 units), and the **3,591 LF Upper Depew / I-287 cut-crest acoustic sound barrier** (`−10 to −14.5 dBA`, unlocked via FHWA 23 CFR Part 772 Type I bundling).
   - **Verified Corridor Safety Analysis** from NHTSA FARS (2010–2024) and NYS DMV Open Data (`e8ky-4vqe`, 2021–2024), plus **dedicated far-side recessed bus-stop setback lanes for egress**.
 
+[1.3.0]: https://github.com/aaTman/nyack-corridor-plan/compare/v1.2.1...v1.3.0
 [1.2.1]: https://github.com/aaTman/nyack-corridor-plan/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/aaTman/nyack-corridor-plan/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/aaTman/nyack-corridor-plan/compare/v1.0.0...v1.1.0

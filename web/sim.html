@@ -23,10 +23,10 @@
   html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: var(--bg); color: #f1f5f9; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
   #app { display: flex; flex-direction: column; width: 100%; height: 100%; }
 
-  /* Top Header */
+  /* Top Header: Row 1 (Brand + Independent Rush Hour Toggle) & Row 2 (Labeled Design Deck) */
   .topbar {
     background: linear-gradient(90deg, var(--nyack-navy), var(--nyack-deep));
-    border-bottom: 3px solid var(--nyack-gold);
+    border-bottom: 2px solid var(--nyack-gold);
     padding: 8px 14px;
     display: flex;
     align-items: center;
@@ -35,50 +35,123 @@
     flex-wrap: wrap;
     z-index: 1000;
   }
-  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
   .brand h1 { font-family: "ivypresto-headline", Georgia, serif; font-size: 18px; margin: 0; color: #fff; font-weight: 700; }
   .brand a.back {
-    color: #e9c46a; text-decoration: none; font-size: 12.5px; font-weight: 600;
+    color: #e9c46a; text-decoration: none; font-size: 12px; font-weight: 600;
     padding: 4px 9px; border: 1px solid rgba(233,196,106,0.45); border-radius: 6px;
     white-space: nowrap;
   }
   .brand a.back:hover { background: rgba(233,196,106,0.15); }
   body.embed .brand a.back { display: none; }
   body.embed .topbar { padding: 6px 10px; }
-  body.embed .brand h1 { font-size: 15px; }
+  body.embed .brand h1 { font-size: 14.5px; }
 
-  .scen-bar { display: flex; gap: 6px; flex-wrap: wrap; }
-  .scen-btn {
-    border: 1px solid rgba(255,255,255,0.25);
-    background: rgba(255,255,255,0.08);
-    color: #dbeafe;
-    padding: 5px 10px;
+  .time-ctrl {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .ctrl-lbl {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #93c5fd;
+    white-space: nowrap;
+  }
+  .period-wrap {
+    display: inline-flex;
+    background: rgba(0,0,0,0.38);
+    border: 1px solid rgba(255,255,255,0.24);
+    border-radius: 8px;
+    padding: 2px;
+    gap: 2px;
+  }
+  .per-btn {
+    border: none; background: transparent; color: #cbd5e1; padding: 4px 10px;
+    border-radius: 6px; font-size: 11.5px; font-weight: 700; cursor: pointer; transition: all 0.15s;
+    white-space: nowrap;
+  }
+  .per-btn:hover { color: #fff; background: rgba(255,255,255,0.1); }
+  .per-btn.active { background: #0E91C9; color: #fff; box-shadow: 0 1px 4px rgba(0,0,0,0.35); }
+  .per-btn.active.pm { background: #d97706; color: #fff; }
+
+  /* Row 2: Dedicated Design Selector Deck */
+  .design-deck {
+    background: #0d1a2b;
+    border-bottom: 1px solid var(--border);
+    padding: 6px 14px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    z-index: 999;
+  }
+  body.embed .design-deck { padding: 5px 10px; gap: 10px; }
+  .ctrl-group {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+  .deck-div {
+    width: 1px;
+    height: 22px;
+    background: rgba(148, 179, 209, 0.25);
+  }
+  .seg-wrap {
+    display: inline-flex;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(148,179,209,0.22);
     border-radius: 7px;
-    font-size: 12px;
+    padding: 2px;
+    gap: 2px;
+    flex-wrap: wrap;
+  }
+  .ramp-btn, .scen-btn {
+    border: none;
+    background: transparent;
+    color: #cbd5e1;
+    padding: 4px 9px;
+    border-radius: 5px;
+    font-size: 11.5px;
     font-weight: 600;
     cursor: pointer;
     transition: all 0.15s;
+    white-space: nowrap;
   }
-  .scen-btn:hover { background: rgba(255,255,255,0.18); }
-  .scen-btn.active { background: var(--nyack-gold); color: #0a1624; border-color: #f6ca6b; }
-  .scen-btn.active.green { background: #22c55e; color: #052e16; border-color: #86efac; }
-  .period-wrap { display: inline-flex; background: rgba(0,0,0,0.32); border: 1px solid rgba(255,255,255,0.25); border-radius: 7px; overflow: hidden; }
-  .per-btn {
-    border: none; background: transparent; color: #cbd5e1; padding: 5px 10px;
-    font-size: 12px; font-weight: 700; cursor: pointer; transition: all 0.15s;
-  }
-  .per-btn:hover { color: #fff; background: rgba(255,255,255,0.1); }
-  .per-btn.active { background: #0E91C9; color: #fff; }
-  .per-btn.active.pm { background: #d97706; color: #fff; }
-  .ramp-btn {
-    border: none; background: transparent; color: #cbd5e1; padding: 5px 10px;
-    font-size: 12px; font-weight: 700; cursor: pointer; transition: all 0.15s;
-  }
-  .ramp-btn:hover { color: #fff; background: rgba(255,255,255,0.1); }
-  .ramp-btn.active { background: #0367A6; color: #fff; }
+  .ramp-btn:hover, .scen-btn:hover { color: #fff; background: rgba(255,255,255,0.12); }
+  .ramp-btn.active { background: #0367A6; color: #fff; font-weight: 700; }
   .ramp-btn.active.wbwy { background: #7c3aed; color: #fff; }
   .ramp-btn.active.hybrid { background: #15803d; color: #fff; }
-  .scen-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+  .ramp-btn.muted { opacity: 0.45; }
+  .scen-btn.active { background: var(--nyack-gold); color: #0a1624; font-weight: 700; }
+  .scen-btn.active.green { background: #22c55e; color: #052e16; }
+  .scen-btn.active.base { background: #dc2626; color: #fff; }
+
+  .hud-period {
+    display: inline-block;
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    background: #0E91C9;
+    color: #fff;
+  }
+  .hud-period.pm { background: #d97706; }
+  .hud-sub {
+    font-size: 11px;
+    color: #e2e8f0;
+    font-weight: 700;
+    margin: 2px 0 6px;
+    line-height: 1.3;
+  }
+  .hud-sub span { display: block; font-size: 10.5px; color: #94a3b8; font-weight: 500; }
+  @media (max-width: 820px) {
+    .deck-div { display: none; }
+  }
 
   /* Map Stage */
   .stage { position: relative; flex: 1; width: 100%; min-height: 0; }
@@ -164,20 +237,33 @@
       <a class="back" href="https://github.com/aaTman/nyack-corridor-plan" target="_blank" rel="noopener" style="color:#7dd3fc;border-color:rgba(125,211,252,0.45);">GitHub &nearr;</a>
       <h1>Nyack Interactive Traffic Microsimulation</h1>
     </div>
-    <div class="scen-bar" id="scenBar">
-      <div class="period-wrap" id="periodBar" title="Switch Morning vs. Evening Rush Hour">
-        <button class="per-btn active" data-period="am">AM Peak (8:30 AM)</button>
-        <button class="per-btn pm" data-period="pm">PM Peak (5:30 PM)</button>
+    <div class="time-ctrl" title="Switch Morning vs. Evening Rush Hour (independent of design)">
+      <span class="ctrl-lbl">Rush Hour</span>
+      <div class="period-wrap" id="periodBar">
+        <button class="per-btn active" data-period="am">AM Peak · 8:30</button>
+        <button class="per-btn pm" data-period="pm">PM Peak · 5:30</button>
       </div>
-      <div class="period-wrap" id="rampBar" title="Switch Highway Ramp Configuration">
+    </div>
+  </div>
+
+  <div class="design-deck" id="scenBar">
+    <div class="ctrl-group" title="Step 1: Choose Highway Ramp Configuration">
+      <span class="ctrl-lbl">1. Highway Ramps</span>
+      <div class="seg-wrap" id="rampBar">
         <button class="ramp-btn active" data-ramp="kilby">Kilby + Exit 11</button>
         <button class="ramp-btn wbwy" data-ramp="wbwy">West Broadway</button>
         <button class="ramp-btn hybrid" data-ramp="hybrid">Hybrid (Kilby On + WBwy Off) ★</button>
       </div>
-      <button class="scen-btn" data-base="baseline" data-id="corridor_baseline">Today (Signals)</button>
-      <button class="scen-btn" data-base="option_a" data-id="corridor_option_a">Option A: Dutch Signal</button>
-      <button class="scen-btn" data-base="option_b" data-id="corridor_option_b">Option B: Exit 11 Roundabout</button>
-      <button class="scen-btn active green" data-base="3rb" data-id="corridor_3rb">3-Roundabout Corridor</button>
+    </div>
+    <div class="deck-div"></div>
+    <div class="ctrl-group" title="Step 2: Choose Corridor Intersection Design">
+      <span class="ctrl-lbl">2. Intersections</span>
+      <div class="seg-wrap">
+        <button class="scen-btn base" data-base="baseline" data-id="corridor_baseline">Today (Baseline)</button>
+        <button class="scen-btn" data-base="option_a" data-id="corridor_option_a">Option A: Dutch Signal</button>
+        <button class="scen-btn" data-base="option_b" data-id="corridor_option_b">Option B: Exit 11 RB</button>
+        <button class="scen-btn active green" data-base="3rb" data-id="corridor_3rb">3-Roundabout Corridor ★</button>
+      </div>
     </div>
   </div>
 
@@ -196,14 +282,15 @@
     </div>
 
     <div class="hud" id="hud">
-      <div class="hud-title"><span id="hudName">Loading...</span><span id="hudClock">--:--</span></div>
+      <div class="hud-title"><span class="hud-period" id="hudPeriod">AM PEAK</span><span id="hudClock">--:--</span></div>
+      <div class="hud-sub" id="hudName">Loading...<span></span></div>
       <div class="hud-grid">
         <div class="stat"><div class="k">Corridor Delay</div><div class="v" id="stDelay">--</div></div>
         <div class="stat"><div class="k">Peak Queued</div><div class="v" id="stPeakQ">--</div></div>
         <div class="stat"><div class="k">Live Stopped</div><div class="v" id="stLiveQ">--</div></div>
         <div class="stat"><div class="k" id="stRampLbl">Kilby Ramp</div><div class="v sky" id="stKilby">--</div></div>
       </div>
-      <div class="hud-note" id="hudNote">Pan &amp; zoom freely. Switch between <strong>Kilby + Exit 11</strong>, <strong>West Broadway</strong>, and <strong>Hybrid (Kilby On + WBwy Off, 100% signal-free roundabouts) ★</strong>—all scenarios run on the exact same <code>--seed 42</code> traffic stream.</div>
+      <div class="hud-note" id="hudNote">All plans run on the exact same <code>--seed 42</code> traffic stream (16,922 AM / 19,113 PM vehicles).</div>
     </div>
 
     <div id="loading">Loading Eclipse SUMO trajectory data...</div>
@@ -311,16 +398,33 @@
     return `corridor_${base}`;
   }
 
+  const RAMP_NAMES = {
+    kilby: "Kilby + Exit 11 Ramps",
+    wbwy: "NYSTA West Broadway Ramps",
+    hybrid: "Hybrid (Kilby On + WBwy Off)",
+  };
+  const BASE_NAMES = {
+    baseline: "Today · 3 Signals + Mountainview Ramp",
+    option_a: "Option A · Dutch Signal + 9W Signals",
+    option_b: "Option B · Waldron RB + 9W Signals",
+    "3rb": "Full 3-Roundabout Corridor",
+  };
+
   async function loadScenario(id, period) {
     currentId = id;
     currentPeriod = period || currentPeriod;
-    currentRamp = currentId.startsWith("wbwy_") ? "wbwy" : (currentId.startsWith("hybrid_") ? "hybrid" : "kilby");
+    const isBaseline = (currentId === "corridor_baseline");
+    if (!isBaseline) {
+      currentRamp = currentId.startsWith("wbwy_") ? "wbwy" : (currentId.startsWith("hybrid_") ? "hybrid" : "kilby");
+    }
     currentBase = currentId.replace(/^(corridor|wbwy|hybrid)_/, "");
     const key = `${currentId}_${currentPeriod}`;
-    document.querySelectorAll(".ramp-btn").forEach(b => b.classList.toggle("active", b.dataset.ramp === currentRamp));
+    document.querySelectorAll(".ramp-btn").forEach(b => {
+      b.classList.toggle("active", !isBaseline && b.dataset.ramp === currentRamp);
+      b.classList.toggle("muted", isBaseline);
+    });
     document.querySelectorAll(".scen-btn").forEach(b => {
       b.classList.toggle("active", b.dataset.base === currentBase);
-      if (b.dataset.base === "baseline") b.disabled = (currentRamp !== "kilby");
     });
     document.querySelectorAll(".per-btn").forEach(b => b.classList.toggle("active", b.dataset.period === currentPeriod));
     const loader = document.getElementById("loading");
@@ -328,7 +432,7 @@
       loader.style.display = "flex";
       loader.textContent = `Loading ${currentPeriod.toUpperCase()} peak Eclipse SUMO trajectories...`;
       try {
-        const res = await fetch(`sim_data/${key}.json?v=11`);
+        const res = await fetch(`sim_data/${key}.json?v=12`);
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const json = await res.json();
         const maps = json.frames.map(f => {
@@ -355,15 +459,20 @@
   function updateStaticHud() {
     if (!data) return;
     const m = data.metrics;
-    const tag = currentPeriod === "pm" ? "PM" : "AM";
-    document.getElementById("hudName").textContent = `${tag} · ${m.label}`;
+    const isPm = (currentPeriod === "pm");
+    const hp = document.getElementById("hudPeriod");
+    hp.textContent = isPm ? "PM PEAK · 5:30" : "AM PEAK · 8:30";
+    hp.className = "hud-period" + (isPm ? " pm" : "");
+    const rampTitle = currentBase === "baseline" ? "Existing Interchange Ramps" : (RAMP_NAMES[currentRamp] || currentRamp);
+    const baseTitle = BASE_NAMES[currentBase] || m.label;
+    document.getElementById("hudName").innerHTML = `${rampTitle}<span>${baseTitle}</span>`;
     const dEl = document.getElementById("stDelay");
     dEl.textContent = `${m.avg_delay_s}s/veh`;
     dEl.className = "v " + (m.avg_delay_s < 65 ? "good" : (m.avg_delay_s < 140 ? "warn" : "bad"));
     const pqEl = document.getElementById("stPeakQ");
     pqEl.textContent = `${m.peak_queue} cars`;
     pqEl.className = "v " + (m.peak_queue < 100 ? "good" : (m.peak_queue < 170 ? "warn" : "bad"));
-    const isWbwy = currentRamp === "wbwy";
+    const isWbwy = (currentBase !== "baseline" && currentRamp === "wbwy");
     document.getElementById("stRampLbl").textContent = isWbwy ? "WBwy On-Ramp" : "Kilby Ramp";
     const rv = isWbwy ? (m.onramp_veh_hr || 0) : (m.kilby_veh_hr || 0);
     const rs = isWbwy ? (m.onramp_avg_mph || 0) : (m.kilby_avg_mph || 0);
@@ -555,15 +664,18 @@
   document.querySelectorAll(".ramp-btn").forEach(btn => {
     btn.addEventListener("click", () => {
       const nextRamp = btn.dataset.ramp;
-      const nextBase = (nextRamp !== "kilby" && currentBase === "baseline") ? "3rb" : currentBase;
+      const nextBase = (currentBase === "baseline") ? "3rb" : currentBase;
       loadScenario(resolveId(nextRamp, nextBase), currentPeriod);
     });
   });
   document.querySelectorAll(".scen-btn").forEach(btn => {
     btn.addEventListener("click", () => {
       const base = btn.dataset.base;
-      const ramp = (base === "baseline") ? "kilby" : currentRamp;
-      loadScenario(resolveId(ramp, base), currentPeriod);
+      if (base === "baseline") {
+        loadScenario("corridor_baseline", currentPeriod);
+      } else {
+        loadScenario(resolveId(currentRamp, base), currentPeriod);
+      }
     });
   });
   document.querySelectorAll(".per-btn").forEach(btn => {

@@ -27,18 +27,31 @@ def render_simple_html(asset_fn, video_fn, include_adv_link: bool = True) -> str
     vid_a_vs_b = video_fn(VIZ_DIR / "nyack_sumo_dutch_vs_roundabout.mp4")
 
     sim_embed = (
-        """    <h3>Explore the Live Interactive Traffic Simulation Map</h3>
-    <p>Pan and zoom freely across the entire corridor—from <strong>West Broadway</strong>, Exit 11, and the <strong>Kilby Street Thruway on-ramp</strong> all the way east to <strong>Route 59 &amp; US-9W</strong> and <strong>High Avenue &amp; US-9W</strong>. Toggle between <strong>Kilby + Exit 11</strong>, <strong>NYSTA West Broadway Ramps</strong>, and the <strong>Hybrid Best-of-Both-Worlds (Kilby On + West Broadway Off)</strong>—all verified on the exact same <code>--seed 42</code> traffic stream.</p>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 12px;">
-      <a href="sim.html" target="_blank" style="background:#003A70;color:#fff;padding:8px 14px;border-radius:7px;font-size:13.5px;font-weight:700;text-decoration:none;">Open Full-Screen Interactive Map &nearr;</a>
-      <a href="sim.html?view=overview&amp;scen=hybrid_3rb" target="_blank" style="background:#15803d;color:#fff;padding:8px 13px;border-radius:7px;font-size:13px;font-weight:700;text-decoration:none;">Hybrid (Kilby On + WBwy Off) ★ &rarr;</a>
-      <a href="sim.html?period=pm&amp;scen=corridor_3rb" target="_blank" style="background:#d97706;color:#fff;padding:8px 13px;border-radius:7px;font-size:13px;font-weight:700;text-decoration:none;">PM Evening Peak (5:30 PM) &rarr;</a>
-      <a href="sim.html?view=wbwy&amp;scen=wbwy_3rb" target="_blank" style="background:#7c3aed;color:#fff;padding:8px 13px;border-radius:7px;font-size:13px;font-weight:700;text-decoration:none;">NYSTA West Broadway Ramps &rarr;</a>
-      <a href="sim.html?view=kilby&amp;scen=corridor_3rb" target="_blank" style="background:#0367A6;color:#fff;padding:8px 13px;border-radius:7px;font-size:13px;font-weight:600;text-decoration:none;">Kilby St On-Ramp &rarr;</a>
-      <a href="sim.html?view=rt59_9w&amp;scen=corridor_3rb" target="_blank" style="background:#4B7D43;color:#fff;padding:8px 13px;border-radius:7px;font-size:13px;font-weight:600;text-decoration:none;">RT 59 &amp; US-9W &rarr;</a>
-    </div>
-    <div style="border:2px solid #003A70;border-radius:10px;overflow:hidden;background:#0b131e;margin-bottom:18px;">
-      <iframe src="sim.html?embed=1" title="Interactive Nyack Route 59 and US-9W SUMO Traffic Simulation" style="width:100%;height:560px;border:0;display:block;" loading="lazy"></iframe>
+        """    <div class="sim-card">
+      <div class="sim-card-head">
+        <div>
+          <h3 style="margin:0 0 4px;">Explore the Live Interactive Traffic Simulation Map</h3>
+          <p style="margin:0;font-size:14px;color:var(--muted);">Click a highway ramp plan below to load it in the map, then switch <strong>AM / PM Rush Hour</strong> (top-right of the map) or <strong>Intersections</strong> independently—all running on the exact same <code>--seed 42</code> traffic stream.</p>
+        </div>
+        <a href="sim.html" target="_blank" rel="noopener" class="sim-full-btn">Open Full-Screen Map &nearr;</a>
+      </div>
+      <div class="sim-picker">
+        <a href="sim.html?embed=1&amp;scen=corridor_3rb&amp;view=overview" target="simFrame" class="sim-opt opt-kilby">
+          <div class="sim-opt-top"><span class="sim-opt-name">Kilby + Exit 11</span><span class="sim-opt-stat">48s AM · 78s PM</span></div>
+          <div class="sim-opt-desc">Kilby right-diverge ON-ramp + 5-leg Exit 11 roundabout</div>
+        </a>
+        <a href="sim.html?embed=1&amp;scen=wbwy_3rb&amp;view=wbwy" target="simFrame" class="sim-opt opt-wbwy">
+          <div class="sim-opt-top"><span class="sim-opt-name">NYSTA West Broadway</span><span class="sim-opt-stat">147s AM · 185s PM</span></div>
+          <div class="sim-opt-desc">Both ramps moved to West Broadway (no Kilby ramp)</div>
+        </a>
+        <a href="sim.html?embed=1&amp;scen=hybrid_3rb&amp;view=overview" target="simFrame" class="sim-opt opt-hybrid">
+          <div class="sim-opt-top"><span class="sim-opt-name">Hybrid ★</span><span class="sim-opt-stat">34–43s AM · 86s PM</span></div>
+          <div class="sim-opt-desc">Kilby ON-ramp + West Broadway OFF-ramp (4-leg Waldron)</div>
+        </a>
+      </div>
+      <div style="border:2px solid #003A70;border-radius:10px;overflow:hidden;background:#0b131e;">
+        <iframe name="simFrame" src="sim.html?embed=1" title="Interactive Nyack Route 59 and US-9W SUMO Traffic Simulation" style="width:100%;height:600px;border:0;display:block;" loading="lazy"></iframe>
+      </div>
     </div>"""
         if include_adv_link
         else ""
@@ -254,6 +267,59 @@ def render_simple_html(asset_fn, video_fn, include_adv_link: bool = True) -> str
   }}
   .adv-link a:hover {{ text-decoration: underline; }}
 
+  .sim-card {{
+    background: #f4f7fb;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    margin: 20px 0;
+  }}
+  .sim-card-head {{
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }}
+  .sim-full-btn {{
+    background: var(--nyack-navy);
+    color: #fff;
+    padding: 8px 14px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+  }}
+  .sim-full-btn:hover {{ background: var(--nyack-blue); }}
+  .sim-picker {{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 12px;
+  }}
+  .sim-opt {{
+    display: block;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--nyack-blue);
+    border-radius: 8px;
+    padding: 10px 12px;
+    text-decoration: none;
+    color: var(--ink);
+    transition: transform 0.12s, box-shadow 0.12s;
+  }}
+  .sim-opt:hover {{ transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,58,112,0.12); }}
+  .sim-opt.opt-wbwy {{ border-top-color: #7c3aed; }}
+  .sim-opt.opt-hybrid {{ border-top-color: #15803d; }}
+  .sim-opt-top {{ display: flex; justify-content: space-between; align-items: baseline; gap: 6px; margin-bottom: 3px; }}
+  .sim-opt-name {{ font-weight: 700; font-size: 13.5px; color: var(--nyack-navy); }}
+  .sim-opt.opt-wbwy .sim-opt-name {{ color: #6d28d9; }}
+  .sim-opt.opt-hybrid .sim-opt-name {{ color: #15803d; }}
+  .sim-opt-stat {{ font-size: 11px; font-weight: 700; color: var(--muted); white-space: nowrap; }}
+  .sim-opt-desc {{ font-size: 12px; color: var(--muted); line-height: 1.35; }}
+
   footer {{
     background: var(--nyack-deep);
     color: #c8dceb;
@@ -264,7 +330,7 @@ def render_simple_html(asset_fn, video_fn, include_adv_link: bool = True) -> str
   footer a {{ color: #e9c46a; }}
   @media (max-width: 720px) {{
     .kpi-row {{ grid-template-columns: repeat(2, 1fr); margin-top: 0; }}
-    .grid-2 {{ grid-template-columns: 1fr; }}
+    .grid-2, .sim-picker {{ grid-template-columns: 1fr; }}
     header h1 {{ font-size: 28px; }}
     section.card {{ padding: 20px 18px; }}
   }}
@@ -749,7 +815,7 @@ def main():
         cur_web = cur_web.replace("    <div class=\"callout green\">\n      <strong>The Policy Masterstroke", safety_callout_adv + "    <div class=\"callout green\">\n      <strong>The Policy Masterstroke", 1)
     if "Dedicated Bus-Stop Setback Lanes for Egress" not in cur_web:
         cur_web = cur_web.replace("  </section>\n\n  <!-- SECTION 3: HOUSING & CLT -->", bus_callout + "  </section>\n\n  <!-- SECTION 3: HOUSING & CLT -->", 1)
-    if "Interactive Live Simulation Map" not in cur_web:
+    if "sim.html?embed=1" not in cur_web:
         cur_web = cur_web.replace("  </section>\n\n  <!-- SECTION 3: HOUSING & CLT -->", corridor_9w_adv + "  </section>\n\n  <!-- SECTION 3: HOUSING & CLT -->", 1)
     adv_web.write_text(cur_web, encoding="utf-8")
 

@@ -211,6 +211,58 @@
     grid-template-columns: 1fr 1fr;
     gap: 20px;
   }
+  .sim-card {
+    background: #f4f7fb;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    margin: 14px 0 18px;
+  }
+  .sim-card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .sim-full-btn {
+    background: var(--nyack-navy);
+    color: #fff;
+    padding: 8px 14px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .sim-full-btn:hover { background: var(--nyack-blue); }
+  .sim-picker {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .sim-opt {
+    display: block;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--nyack-blue);
+    border-radius: 8px;
+    padding: 9px 11px;
+    text-decoration: none;
+    color: var(--ink);
+    transition: transform 0.12s, box-shadow 0.12s;
+  }
+  .sim-opt:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,58,112,0.12); }
+  .sim-opt.opt-wbwy { border-top-color: #7c3aed; }
+  .sim-opt.opt-hybrid { border-top-color: #15803d; }
+  .sim-opt-top { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; margin-bottom: 3px; }
+  .sim-opt-name { font-weight: 700; font-size: 13px; color: var(--nyack-navy); }
+  .sim-opt.opt-wbwy .sim-opt-name { color: #6d28d9; }
+  .sim-opt.opt-hybrid .sim-opt-name { color: #15803d; }
+  .sim-opt-stat { font-size: 11px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+  .sim-opt-desc { font-size: 11.5px; color: var(--muted); line-height: 1.35; }
   footer {
     background: var(--nyack-deep);
     color: #c8dceb;
@@ -220,7 +272,7 @@
   }
   @media (max-width: 720px) {
     .kpi-row { grid-template-columns: repeat(2, 1fr); margin-top: 0; }
-    .grid-2 { grid-template-columns: 1fr; }
+    .grid-2, .sim-picker { grid-template-columns: 1fr; }
     header h1 { font-size: 27px; }
   }
   @media print {
@@ -290,17 +342,28 @@
 
     <h3>1A. Interactive 3-Way Live Simulation Map &amp; Full-Corridor US-9W Results (Kilby + Exit 11)</h3>
     <p>To answer stakeholder questions on the <strong>Kilby Street I-287 EB on-ramp geometry</strong> and the steering committee’s secondary goal of extending roundabouts along US-9W (modeled on NYSDOT’s NY-9 roundabout corridor in Westchester), we ran an 8-scenario AM &amp; PM Eclipse SUMO 1.29 full-corridor simulation calibrated to official NYSDOT AADT counts (<strong>NY-59 E: 20,865</strong>; <strong>Main St: 9,972</strong>; <strong>US-9W N: 9,747</strong>; <strong>US-9W S: 6,079</strong>) and verified via an automated QA audit (continuous 2-lane loops with zero circulating yields across all 3 roundabouts, zero wrong-way/reversing vehicles, exact lane counts, calibrated 25–32 mph village speeds, and zero Upper Depew Ave cut-throughs).</p>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 12px;">
-      <a href="sim.html" target="_blank" style="background:#003A70;color:#fff;padding:8px 14px;border-radius:7px;font-size:13px;font-weight:700;text-decoration:none;">Open Full-Screen Interactive Map &nearr;</a>
-      <a href="sim.html?view=overview&amp;scen=hybrid_3rb" target="_blank" style="background:#15803d;color:#fff;padding:8px 12px;border-radius:7px;font-size:12.5px;font-weight:700;text-decoration:none;">Hybrid (Kilby On + WBwy Off) ★ &rarr;</a>
-      <a href="sim.html?period=pm&amp;scen=corridor_3rb" target="_blank" style="background:#d97706;color:#fff;padding:8px 12px;border-radius:7px;font-size:12.5px;font-weight:700;text-decoration:none;">PM Evening Peak (5:30 PM) &rarr;</a>
-      <a href="sim.html?view=wbwy&amp;scen=wbwy_3rb" target="_blank" style="background:#7c3aed;color:#fff;padding:8px 12px;border-radius:7px;font-size:12.5px;font-weight:700;text-decoration:none;">NYSTA West Broadway Ramps &rarr;</a>
-      <a href="sim.html?view=kilby&amp;scen=corridor_3rb" target="_blank" style="background:#0367A6;color:#fff;padding:8px 12px;border-radius:7px;font-size:12.5px;font-weight:600;text-decoration:none;">Kilby On-Ramp &rarr;</a>
-      <a href="sim.html?view=rt59_9w&amp;scen=corridor_3rb" target="_blank" style="background:#4B7D43;color:#fff;padding:8px 12px;border-radius:7px;font-size:12.5px;font-weight:600;text-decoration:none;">RT 59 &amp; US-9W &rarr;</a>
-      <a href="sim.html?view=downtown&amp;scen=corridor_3rb" target="_blank" style="background:#264653;color:#fff;padding:8px 12px;border-radius:7px;font-size:12.5px;font-weight:600;text-decoration:none;">Downtown Main St &rarr;</a>
-    </div>
-    <div style="border:2px solid #003A70;border-radius:10px;overflow:hidden;background:#0b131e;margin-bottom:16px;">
-      <iframe src="sim.html?embed=1" title="Interactive Nyack Route 59 and US-9W SUMO Traffic Simulation" style="width:100%;height:560px;border:0;display:block;" loading="lazy"></iframe>
+    <div class="sim-card">
+      <div class="sim-card-head">
+        <span style="font-size:13.5px;color:var(--muted);">Pick a ramp plan to load in-place below, then toggle <strong>AM / PM Rush Hour</strong> (top-right of the map) or <strong>Intersections</strong> independently:</span>
+        <a href="sim.html" target="_blank" rel="noopener" class="sim-full-btn">Open Full-Screen Map &nearr;</a>
+      </div>
+      <div class="sim-picker">
+        <a href="sim.html?embed=1&amp;scen=corridor_3rb&amp;view=overview" target="simFrame" class="sim-opt opt-kilby">
+          <div class="sim-opt-top"><span class="sim-opt-name">Kilby + Exit 11</span><span class="sim-opt-stat">48.2s AM · 78.4s PM</span></div>
+          <div class="sim-opt-desc">Kilby right-diverge ON-ramp + 5-leg Exit 11 roundabout</div>
+        </a>
+        <a href="sim.html?embed=1&amp;scen=wbwy_3rb&amp;view=wbwy" target="simFrame" class="sim-opt opt-wbwy">
+          <div class="sim-opt-top"><span class="sim-opt-name">NYSTA West Broadway</span><span class="sim-opt-stat">146.6s AM · 185.4s PM</span></div>
+          <div class="sim-opt-desc">Both ramps moved to West Broadway (no Kilby ramp)</div>
+        </a>
+        <a href="sim.html?embed=1&amp;scen=hybrid_3rb&amp;view=overview" target="simFrame" class="sim-opt opt-hybrid">
+          <div class="sim-opt-top"><span class="sim-opt-name">Hybrid ★</span><span class="sim-opt-stat">33.6–43.3s AM · 86.2s PM</span></div>
+          <div class="sim-opt-desc">Kilby ON-ramp + West Broadway OFF-ramp (4-leg Waldron)</div>
+        </a>
+      </div>
+      <div style="border:2px solid #003A70;border-radius:10px;overflow:hidden;background:#0b131e;">
+        <iframe name="simFrame" src="sim.html?embed=1" title="Interactive Nyack Route 59 and US-9W SUMO Traffic Simulation" style="width:100%;height:600px;border:0;display:block;" loading="lazy"></iframe>
+      </div>
     </div>
     <div class="table-wrap">
     <table class="compact-table">
