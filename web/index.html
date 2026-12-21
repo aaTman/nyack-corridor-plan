@@ -366,10 +366,11 @@
     </div>
 
         <h3>Explore the Live Interactive Traffic Simulation Map</h3>
-    <p>Pan and zoom freely across the entire corridor—from Exit 11 and the <strong>Kilby Street Thruway on-ramp</strong> all the way east to <strong>Route 59 &amp; US-9W</strong> and <strong>High Avenue &amp; US-9W</strong>. Switch between all four modeled designs live, scrub peak-hour time, and jump directly to any intersection.</p>
+    <p>Pan and zoom freely across the entire corridor—from <strong>West Broadway</strong>, Exit 11, and the <strong>Kilby Street Thruway on-ramp</strong> all the way east to <strong>Route 59 &amp; US-9W</strong> and <strong>High Avenue &amp; US-9W</strong>. Toggle between <strong>Kilby + Exit 11 Ramps</strong> and <strong>NYSTA West Broadway Ramps</strong>, switch morning vs. evening rush hour, and jump directly to any intersection.</p>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 12px;">
       <a href="sim.html" target="_blank" style="background:#003A70;color:#fff;padding:8px 14px;border-radius:7px;font-size:13.5px;font-weight:700;text-decoration:none;">Open Full-Screen Interactive Map &nearr;</a>
       <a href="sim.html?period=pm&amp;scen=corridor_3rb" target="_blank" style="background:#d97706;color:#fff;padding:8px 13px;border-radius:7px;font-size:13px;font-weight:700;text-decoration:none;">PM Evening Peak (5:30 PM) &rarr;</a>
+      <a href="sim.html?view=wbwy&amp;scen=wbwy_3rb" target="_blank" style="background:#7c3aed;color:#fff;padding:8px 13px;border-radius:7px;font-size:13px;font-weight:700;text-decoration:none;">NYSTA West Broadway Ramps &rarr;</a>
       <a href="sim.html?view=kilby&amp;scen=corridor_3rb" target="_blank" style="background:#0367A6;color:#fff;padding:8px 13px;border-radius:7px;font-size:13px;font-weight:600;text-decoration:none;">Kilby St On-Ramp &rarr;</a>
       <a href="sim.html?view=rt59_9w&amp;scen=corridor_3rb" target="_blank" style="background:#4B7D43;color:#fff;padding:8px 13px;border-radius:7px;font-size:13px;font-weight:600;text-decoration:none;">RT 59 &amp; US-9W &rarr;</a>
       <a href="sim.html?view=downtown&amp;scen=corridor_3rb" target="_blank" style="background:#264653;color:#fff;padding:8px 13px;border-radius:7px;font-size:13px;font-weight:600;text-decoration:none;">Downtown Main St &rarr;</a>
@@ -439,6 +440,56 @@
           </tr>
         </tbody>
       </table>
+    </div>
+
+    <h3>Alternative Tested: NYSTA’s West Broadway Ramps Plan (vs. Kilby Street)</h3>
+    <p>We also simulated an alternative Thruway Authority concept that eliminates both ramps at Mountainview/Waldron (removing the &ldquo;5th leg&rdquo;) and places <strong>both the I-87 SB off-ramp and the I-287 EB on-ramp directly opposite West Broadway</strong>—complete with <strong>2 eastbound left-turn lanes</strong> and <strong>2 receiving lanes</strong> on the new on-ramp, and no Kilby Street ramp. Both US-9W roundabouts remain 100% signal-free; only the Exit 11 gateway roundabout retains peak-only queue metering (our A/B test confirmed removing it increases Exit 11 AM side-street/off-ramp waits 7–8× and PM corridor delay 3.5×).</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>West Broadway Ramps Scenario (AM / PM)</th>
+            <th>AM Peak Wait</th>
+            <th>PM Peak Wait</th>
+            <th>Peak Queued<br/><em>(AM / PM)</em></th>
+            <th>On-Ramp / Hr<br/><em>(AM / PM)</em></th>
+            <th>I-87 Off-Ramp<br/><em>(AM / PM)</em></th>
+            <th>Corridor CO₂<br/><em>(AM / PM)</em></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Option A</strong> · West Broadway + 4-Leg Dutch Signal</td>
+            <td><span class="badge bg-b">187s</span></td>
+            <td><span class="badge bg-b">292s</span></td>
+            <td>143 / 260</td>
+            <td>468 / 424</td>
+            <td>67s / 111s</td>
+            <td>2,538 / 3,750 kg/hr</td>
+          </tr>
+          <tr>
+            <td><strong>Option B</strong> · West Broadway + 4-Leg Waldron RB</td>
+            <td><span class="badge bg-f">352s</span></td>
+            <td><span class="badge bg-b">307s</span></td>
+            <td>165 / 153</td>
+            <td>468 / 436</td>
+            <td>70s / 64s</td>
+            <td>2,969 / 3,159 kg/hr</td>
+          </tr>
+          <tr>
+            <td><strong>3-Roundabout Corridor</strong> · West Broadway Ramps</td>
+            <td><span class="badge bg-b">147s</span> <em>(vs. 48s Kilby)</em></td>
+            <td><span class="badge bg-b">185s</span> <em>(vs. 78s Kilby)</em></td>
+            <td>201 / 158</td>
+            <td>469 / 403</td>
+            <td><strong>57s / 42s</strong></td>
+            <td>2,378 / 3,384 kg/hr</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout">
+      <strong>Key Trade-Off Found by Simulation:</strong> Moving the <strong>I-87 SB off-ramp</strong> to West Broadway clears evening off-ramp traffic dramatically (<strong>42s vs. 694s</strong> in the 3-roundabout corridor) and makes Waldron/Mountainview a cleaner 4-leg circle. However, moving the <strong>on-ramp</strong> to West Broadway <em>relocates the eastbound left turn instead of eliminating it</em>—forcing a new 4-phase traffic signal on Route 59 that cuts AM on-ramp throughput (469 vs. 620/hr, <strong>654s</strong> delay vs. <strong>36s</strong> on Kilby), chokes evening westbound Route 59 traffic (<strong>305s vs. 34s</strong>), and raises corridor emissions <strong>36–62%</strong>. Compare both ramp plans live in the <a href="sim.html?view=wbwy&amp;scen=wbwy_3rb" target="_blank" style="color:#0367A6;font-weight:700;">interactive simulator &nearr;</a>.
     </div>
   </section>
 

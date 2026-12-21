@@ -1,0 +1,138 @@
+{
+  "am": {
+    "wbwy_option_a": {
+      "id": "wbwy_option_a",
+      "period": "am",
+      "label": "WBwy Ramps + Option A (Dutch Signal)",
+      "step_s": 0.5,
+      "avg_delay_s": 186.6,
+      "served_local": 3422,
+      "unfinished_local": 240,
+      "peak_queue": 143,
+      "co2_kg_hr": 2538.0,
+      "onramp_veh_hr": 468,
+      "onramp_avg_mph": 33.9,
+      "groups": {
+        "waldron_nb": 48.7,
+        "high_ave": 54.4,
+        "i87_offramp": 66.5,
+        "other_local": 147.1,
+        "us9w_thru": 182.5,
+        "corridor_59_9w": 142.9,
+        "to_i287_ramp": 670.6
+      }
+    },
+    "wbwy_option_b": {
+      "id": "wbwy_option_b",
+      "period": "am",
+      "label": "WBwy Ramps + Option B (4-Leg Waldron RB)",
+      "step_s": 0.5,
+      "avg_delay_s": 352.2,
+      "served_local": 3022,
+      "unfinished_local": 285,
+      "peak_queue": 165,
+      "co2_kg_hr": 2969.0,
+      "onramp_veh_hr": 468,
+      "onramp_avg_mph": 34.0,
+      "groups": {
+        "waldron_nb": 42.5,
+        "high_ave": 154.8,
+        "i87_offramp": 70.1,
+        "other_local": 401.9,
+        "corridor_59_9w": 383.1,
+        "us9w_thru": 1205.1,
+        "to_i287_ramp": 664.3
+      }
+    },
+    "wbwy_3rb": {
+      "id": "wbwy_3rb",
+      "period": "am",
+      "label": "WBwy Ramps + 3-Roundabout Corridor",
+      "step_s": 0.5,
+      "avg_delay_s": 146.6,
+      "served_local": 3528,
+      "unfinished_local": 178,
+      "peak_queue": 201,
+      "co2_kg_hr": 2378.0,
+      "onramp_veh_hr": 469,
+      "onramp_avg_mph": 34.0,
+      "groups": {
+        "high_ave": 59.7,
+        "waldron_nb": 37.2,
+        "us9w_thru": 72.7,
+        "i87_offramp": 57.0,
+        "other_local": 88.5,
+        "corridor_59_9w": 78.0,
+        "to_i287_ramp": 653.5
+      }
+    }
+  },
+  "pm": {
+    "wbwy_option_a": {
+      "id": "wbwy_option_a",
+      "period": "pm",
+      "label": "WBwy Ramps + Option A (Dutch Signal)",
+      "step_s": 0.5,
+      "avg_delay_s": 291.8,
+      "served_local": 3957,
+      "unfinished_local": 421,
+      "peak_queue": 260,
+      "co2_kg_hr": 3750.0,
+      "onramp_veh_hr": 424,
+      "onramp_avg_mph": 36.2,
+      "groups": {
+        "high_ave": 96.3,
+        "i87_offramp": 111.4,
+        "waldron_nb": 242.8,
+        "other_local": 334.7,
+        "us9w_thru": 809.8,
+        "corridor_59_9w": 424.3,
+        "to_i287_ramp": 153.5
+      }
+    },
+    "wbwy_option_b": {
+      "id": "wbwy_option_b",
+      "period": "pm",
+      "label": "WBwy Ramps + Option B (4-Leg Waldron RB)",
+      "step_s": 0.5,
+      "avg_delay_s": 306.8,
+      "served_local": 3617,
+      "unfinished_local": 289,
+      "peak_queue": 153,
+      "co2_kg_hr": 3159.0,
+      "onramp_veh_hr": 436,
+      "onramp_avg_mph": 36.3,
+      "groups": {
+        "waldron_nb": 48.3,
+        "i87_offramp": 63.5,
+        "high_ave": 247.3,
+        "other_local": 417.2,
+        "corridor_59_9w": 438.6,
+        "to_i287_ramp": 80.9,
+        "us9w_thru": 1352.3
+      }
+    },
+    "wbwy_3rb": {
+      "id": "wbwy_3rb",
+      "period": "pm",
+      "label": "WBwy Ramps + 3-Roundabout Corridor",
+      "step_s": 0.5,
+      "avg_delay_s": 185.4,
+      "served_local": 4002,
+      "unfinished_local": 331,
+      "peak_queue": 158,
+      "co2_kg_hr": 3384.0,
+      "onramp_veh_hr": 403,
+      "onramp_avg_mph": 36.0,
+      "groups": {
+        "high_ave": 137.6,
+        "i87_offramp": 41.7,
+        "waldron_nb": 89.7,
+        "other_local": 200.6,
+        "corridor_59_9w": 305.1,
+        "us9w_thru": 64.9,
+        "to_i287_ramp": 146.4
+      }
+    }
+  }
+}
