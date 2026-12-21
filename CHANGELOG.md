@@ -6,6 +6,19 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) an
 
 ---
 
+## [1.2.0] - 2026-12-21
+
+### Added
+- **Hybrid Best-of-Both-Worlds Alternative (`microsim/build_and_run_hybrid.py`)**: Simulated all 3 corridor designs (Option A 4-Leg Dutch Signal, Option B 4-Leg Waldron Roundabout, and Full 3-Roundabout Corridor) combining the **Kilby Street right-diverge I-287 EB ON-ramp** with the **West Broadway I-87 SB OFF-ramp** across both AM (8:30 AM) and PM (5:30 PM) peaks:
+  - **100% Signal-Free Roundabouts (`hybrid_3rb`)**: **`43.3s` AM (−95%)** / **`136.2s` PM (−79%)**, cutting PM I-87 off-ramp wait by **91%** (`694.3s → 59.5s`).
+  - **With Single Peak-Only EB Metering Head at Waldron (`hybrid_3rb_mtr`)**: **`33.6s` AM (−96%, lowest delay of all tested plans, peak Q = 27 cars)** / **`86.2s` PM (−87%, peak Q = 74 cars)**, serving **`3,717` AM / `4,395` PM** local vehicles/hr with **`46.8–52.3s`** I-87 off-ramp wait in both peaks.
+  - **Hybrid Option A (4-Leg Dutch Signal)**: Cuts PM delay **30%** vs. Kilby Option A (`306.4s → 216.1s`, peak Q `280 → 157`).
+- **3-Way Ramp Switcher (`Hybrid (Kilby On + WBwy Off) ★`)** in the live interactive simulator (`web/sim.html`, cache-busted `?v=11`) with 6 exported trajectory files (`web/sim_data/hybrid_*.json`).
+- **Deterministic `--seed 42` Vehicle Parity Verification**: Audited exact `(id, depart, type)` equality across all `16,922` AM and `19,113` PM vehicles in Kilby, West Broadway, and Hybrid simulations (`True` across both peaks).
+- **Updated Executive Summary (`web/index.html` / `build_simple_brief.py`), Technical Edition (`web/advanced.html`), and `README.md`** with full 3-way comparison tables, Hybrid KPI updates, and direct simulator links.
+
+---
+
 ## [1.1.0] - 2026-12-21
 
 ### Added
@@ -89,6 +102,7 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) an
   - **Real 6-inch NYS Aerial Site Visualizations** for the Exit 11 ramp relocation to Kilby Street, Dutch-style Option A protected signal vs. Option B roundabout, walkable **Community Land Trust (CLT) Cottage Courts** (~22.3 gross acres, 130–185 units), and the **3,591 LF Upper Depew / I-287 cut-crest acoustic sound barrier** (`−10 to −14.5 dBA`, unlocked via FHWA 23 CFR Part 772 Type I bundling).
   - **Verified Corridor Safety Analysis** from NHTSA FARS (2010–2024) and NYS DMV Open Data (`e8ky-4vqe`, 2021–2024), plus **dedicated far-side recessed bus-stop setback lanes for egress**.
 
+[1.2.0]: https://github.com/aaTman/nyack-corridor-plan/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/aaTman/nyack-corridor-plan/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/aaTman/nyack-corridor-plan/compare/v0.5.0...v1.0.0
 [0.5.0]: https://github.com/aaTman/nyack-corridor-plan/compare/v0.4.0...v0.5.0

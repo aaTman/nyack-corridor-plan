@@ -249,8 +249,8 @@
     </div>
     <div class="kpi green">
       <div class="lbl">3-Roundabout Corridor Delay</div>
-      <div class="val">48s AM / 78s PM</div>
-      <div class="sub">−94% AM &amp; −88% PM vs. baseline · CO₂ −39–45% · PM Peak Q −85% (222→34)</div>
+      <div class="val">34–48s AM / 78–86s PM</div>
+      <div class="sub">−94–96% AM &amp; −87–88% PM vs. baseline · Hybrid AM Peak Q −88% (230→27)</div>
     </div>
     <div class="kpi gold">
       <div class="lbl">CLT &amp; Social Housing</div>
@@ -488,6 +488,7 @@
     <p>To answer stakeholder questions on the <strong>Kilby Street I-287 EB on-ramp geometry</strong> and the steering committee’s secondary goal of extending roundabouts along US-9W (modeled on NYSDOT’s NY-9 roundabout corridor in Westchester), we ran an 8-scenario AM &amp; PM Eclipse SUMO 1.29 full-corridor simulation calibrated to official NYSDOT AADT counts (<strong>NY-59 E: 20,865</strong>; <strong>Main St: 9,972</strong>; <strong>US-9W N: 9,747</strong>; <strong>US-9W S: 6,079</strong>) and verified via an automated QA audit (continuous 2-lane loops with zero circulating yields across all 3 roundabouts, zero wrong-way/reversing vehicles, exact lane counts, calibrated 25–32 mph village speeds, and zero Upper Depew Ave cut-throughs).</p>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 12px;">
       <a href="sim.html" target="_blank" style="background:#003A70;color:#fff;padding:8px 14px;border-radius:7px;font-size:13px;font-weight:700;text-decoration:none;">Open Full-Screen Interactive Map &nearr;</a>
+      <a href="sim.html?view=overview&amp;scen=hybrid_3rb" target="_blank" style="background:#15803d;color:#fff;padding:8px 12px;border-radius:7px;font-size:12.5px;font-weight:700;text-decoration:none;">Hybrid (Kilby On + WBwy Off) ★ &rarr;</a>
       <a href="sim.html?period=pm&amp;scen=corridor_3rb" target="_blank" style="background:#d97706;color:#fff;padding:8px 12px;border-radius:7px;font-size:12.5px;font-weight:700;text-decoration:none;">PM Evening Peak (5:30 PM) &rarr;</a>
       <a href="sim.html?view=wbwy&amp;scen=wbwy_3rb" target="_blank" style="background:#7c3aed;color:#fff;padding:8px 12px;border-radius:7px;font-size:12.5px;font-weight:700;text-decoration:none;">NYSTA West Broadway Ramps &rarr;</a>
       <a href="sim.html?view=kilby&amp;scen=corridor_3rb" target="_blank" style="background:#0367A6;color:#fff;padding:8px 12px;border-radius:7px;font-size:12.5px;font-weight:600;text-decoration:none;">Kilby On-Ramp &rarr;</a>
@@ -530,6 +531,23 @@
       (1) <strong>Why Kilby outperforms West Broadway overall (3.0× faster AM, 2.4× faster PM, −36–62% CO₂):</strong> Relocating the on-ramp to West Broadway keeps a 500 vph AM eastbound left turn across NY-59 WB, requiring a 4-phase interchange signal that limits on-ramp throughput to 469/hr (<strong>653.5s</strong> delay vs. <strong>36.2s</strong> on Kilby) and cuts PM NY-59 WB green time to ~30% (spiking NY-59&harr;9W PM wait from <strong>34.3s &rarr; 305.1s</strong> and spilling back into Waldron).
       (2) <strong>Where West Broadway shines:</strong> Moving the I-87 SB off-ramp out of Mountainview eliminates the 5th leg and cuts PM off-ramp delay by <strong>94% (694.3s &rarr; 41.7s)</strong>.
       (3) <strong>Roundabout Metering Sensitivity Test:</strong> Both US-9W roundabouts (59/9W and High/9W) are <strong>100% signal-free</strong>. Testing removal of the two dark-off-peak FHWA metering heads at Exit 11 degrades Kilby 3-RB AM delay from <strong>48.2s &rarr; 89.3s</strong> (Waldron NB 50.2s &rarr; 345.0s, off-ramp 69.5s &rarr; 551.5s) and PM delay <strong>3.5× (78.4s &rarr; 275.5s, peak Q 34 &rarr; 180)</strong>, confirming peak-only metering at Exit 11 delivers massive network relief.
+    </div>
+
+    <h3>Stage 4: Best-of-Both-Worlds Hybrid — Kilby ON-Ramp + West Broadway OFF-Ramp (<code>--seed 42</code> Exact Parity)</h3>
+    <p>Pairing the <strong>Kilby Street right-diverge I-287 EB ON-ramp</strong> (zero eastbound left turns across NY-59; West Broadway becomes a simple high-capacity 55%-green arterial signal instead of a 4-phase dual-left interchange) with the <strong>West Broadway I-87 SB OFF-ramp</strong> (eliminating the &ldquo;5th leg&rdquo; at Mountainview/Waldron) was tested across all 3 designs using the <strong>exact same <code>--seed 42</code> vehicle stream</strong> (verified 100% identical <code>(id, depart, type)</code> across all 16,922 AM and 19,113 PM vehicles):</p>
+    <div class="table-wrap">
+    <table class="compact-table">
+      <thead><tr><th>Hybrid Scenario (Kilby On + WBwy Off)</th><th>AM Wait</th><th>PM Wait</th><th>Peak Q (AM/PM)</th><th>Kilby Ramp</th><th>I-87 Off / Waldron</th><th>Served (AM/PM)</th><th>CO₂ kg/hr</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Hybrid Option A</strong> (4-Leg Dutch Sig + 9W Sigs)</td><td><span class="badge bg-b">118.2s</span></td><td><span class="badge bg-b">216.1s</span></td><td>116 / 157</td><td>617 / 442</td><td>Off: 96s/125s · W: 39s/84s</td><td>3,560 / 4,138</td><td>2,325 / 2,891</td></tr>
+        <tr><td><strong>Hybrid Option B</strong> (4-Leg RB Signal-Free + 9W Sigs)</td><td><span class="badge bg-b">243.4s</span></td><td><span class="badge bg-b">311.7s</span></td><td>126 / 152</td><td>617 / 439</td><td>Off: 71s/66s · W: 46s/49s</td><td>3,212 / 3,590</td><td>2,677 / 3,011</td></tr>
+        <tr><td><strong>Hybrid 3-RB</strong> (<strong>100% Signal-Free Roundabouts</strong>)</td><td><span class="badge bg-a">43.3s (−95%)</span></td><td><span class="badge bg-b">136.2s (−79%)</span></td><td>159 / 200</td><td>616 / 416</td><td><strong>Off: 51s/60s</strong> · W: 33s/47s</td><td>3,713 / 4,174</td><td>2,000 / 2,512</td></tr>
+        <tr><td><strong>Hybrid 3-RB ★</strong> (+ Single EB Peak Meter at Waldron)</td><td><span class="badge bg-a">33.6s (−96%)</span></td><td><span class="badge bg-a">86.2s (−87%)</span></td><td><strong>27 / 74</strong></td><td><strong>618 / 417 @ 36–37 mph</strong></td><td><strong>Off: 52s/47s · W: 25s/24s</strong></td><td><strong>3,717 / 4,395</strong></td><td><strong>1,839 / 2,317</strong></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="callout green">
+      <strong>Hybrid Breakthrough:</strong> With <strong>zero signals on all 3 roundabouts</strong>, Hybrid 3-RB already achieves <strong>43.3s AM (−95%)</strong> and <strong>59.5s PM off-ramp</strong> (down from 694.3s in Kilby). Adding just one dark-off-peak EB metering head at Waldron slashes AM peak queue by <strong>83% (159 &rarr; 27 cars)</strong>, cuts AM delay to <strong>33.6s (−96%, lowest of any tested plan)</strong>, cuts PM delay from <strong>136.2s &rarr; 86.2s (−87%)</strong>, keeps I-87 off-ramp wait at <strong>47–52s</strong> in both peaks, and delivers the highest throughput of all tested plans (<strong>3,717 AM / 4,395 PM local vehicles/hr</strong>).
     </div>
   </section>
 

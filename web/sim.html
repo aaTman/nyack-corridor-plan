@@ -77,6 +77,7 @@
   .ramp-btn:hover { color: #fff; background: rgba(255,255,255,0.1); }
   .ramp-btn.active { background: #0367A6; color: #fff; }
   .ramp-btn.active.wbwy { background: #7c3aed; color: #fff; }
+  .ramp-btn.active.hybrid { background: #15803d; color: #fff; }
   .scen-btn:disabled { opacity: 0.35; cursor: not-allowed; }
 
   /* Map Stage */
@@ -169,8 +170,9 @@
         <button class="per-btn pm" data-period="pm">PM Peak (5:30 PM)</button>
       </div>
       <div class="period-wrap" id="rampBar" title="Switch Highway Ramp Configuration">
-        <button class="ramp-btn active" data-ramp="kilby">Kilby + Exit 11 Ramps</button>
-        <button class="ramp-btn wbwy" data-ramp="wbwy">West Broadway Ramps</button>
+        <button class="ramp-btn active" data-ramp="kilby">Kilby + Exit 11</button>
+        <button class="ramp-btn wbwy" data-ramp="wbwy">West Broadway</button>
+        <button class="ramp-btn hybrid" data-ramp="hybrid">Hybrid (Kilby On + WBwy Off) ★</button>
       </div>
       <button class="scen-btn" data-base="baseline" data-id="corridor_baseline">Today (Signals)</button>
       <button class="scen-btn" data-base="option_a" data-id="corridor_option_a">Option A: Dutch Signal</button>
@@ -201,7 +203,7 @@
         <div class="stat"><div class="k">Live Stopped</div><div class="v" id="stLiveQ">--</div></div>
         <div class="stat"><div class="k" id="stRampLbl">Kilby Ramp</div><div class="v sky" id="stKilby">--</div></div>
       </div>
-      <div class="hud-note" id="hudNote">Pan &amp; zoom freely. Switch between <strong>Kilby + Exit 11</strong> and <strong>West Broadway Ramps</strong> above, or click any quick-jump button to inspect individual interchanges.</div>
+      <div class="hud-note" id="hudNote">Pan &amp; zoom freely. Switch between <strong>Kilby + Exit 11</strong>, <strong>West Broadway</strong>, and <strong>Hybrid (Kilby On + WBwy Off, 100% signal-free roundabouts) ★</strong>—all scenarios run on the exact same <code>--seed 42</code> traffic stream.</div>
     </div>
 
     <div id="loading">Loading Eclipse SUMO trajectory data...</div>
@@ -282,8 +284,8 @@
   const cache = {};
   let currentId = params.get("scen") || "corridor_3rb";
   let currentPeriod = (params.get("period") === "pm") ? "pm" : "am";
-  let currentRamp = currentId.startsWith("wbwy_") ? "wbwy" : "kilby";
-  let currentBase = currentId.replace(/^(corridor|wbwy)_/, "");
+  let currentRamp = currentId.startsWith("wbwy_") ? "wbwy" : (currentId.startsWith("hybrid_") ? "hybrid" : "kilby");
+  let currentBase = currentId.replace(/^(corridor|wbwy|hybrid)_/, "");
   let data = null;
   let frameMaps = [];
   let stepS = 0.5;
@@ -304,19 +306,21 @@
 
   function resolveId(ramp, base) {
     if (base === "baseline") return "corridor_baseline";
-    return `${ramp === "wbwy" ? "wbwy" : "corridor"}_${base}`;
+    if (ramp === "wbwy") return `wbwy_${base}`;
+    if (ramp === "hybrid") return `hybrid_${base}`;
+    return `corridor_${base}`;
   }
 
   async function loadScenario(id, period) {
     currentId = id;
     currentPeriod = period || currentPeriod;
-    currentRamp = currentId.startsWith("wbwy_") ? "wbwy" : (currentId === "corridor_baseline" ? "kilby" : "kilby");
-    currentBase = currentId.replace(/^(corridor|wbwy)_/, "");
+    currentRamp = currentId.startsWith("wbwy_") ? "wbwy" : (currentId.startsWith("hybrid_") ? "hybrid" : "kilby");
+    currentBase = currentId.replace(/^(corridor|wbwy|hybrid)_/, "");
     const key = `${currentId}_${currentPeriod}`;
     document.querySelectorAll(".ramp-btn").forEach(b => b.classList.toggle("active", b.dataset.ramp === currentRamp));
     document.querySelectorAll(".scen-btn").forEach(b => {
       b.classList.toggle("active", b.dataset.base === currentBase);
-      if (b.dataset.base === "baseline") b.disabled = (currentRamp === "wbwy");
+      if (b.dataset.base === "baseline") b.disabled = (currentRamp !== "kilby");
     });
     document.querySelectorAll(".per-btn").forEach(b => b.classList.toggle("active", b.dataset.period === currentPeriod));
     const loader = document.getElementById("loading");
@@ -324,7 +328,7 @@
       loader.style.display = "flex";
       loader.textContent = `Loading ${currentPeriod.toUpperCase()} peak Eclipse SUMO trajectories...`;
       try {
-        const res = await fetch(`sim_data/${key}.json?v=10`);
+        const res = await fetch(`sim_data/${key}.json?v=11`);
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const json = await res.json();
         const maps = json.frames.map(f => {
@@ -551,7 +555,7 @@
   document.querySelectorAll(".ramp-btn").forEach(btn => {
     btn.addEventListener("click", () => {
       const nextRamp = btn.dataset.ramp;
-      const nextBase = (nextRamp === "wbwy" && currentBase === "baseline") ? "3rb" : currentBase;
+      const nextBase = (nextRamp !== "kilby" && currentBase === "baseline") ? "3rb" : currentBase;
       loadScenario(resolveId(nextRamp, nextBase), currentPeriod);
     });
   });

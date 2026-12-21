@@ -43,7 +43,20 @@ Eliminates both ramps at Mountainview/Waldron ("5th leg") and places both the I-
 | **Option B** (WBwy + 4-Leg Waldron RB + 9W Sigs) | 352.2s | 306.8s | 165 / 153 | 468 / 436 | 3,022 / 3,617 | 2,969 / 3,159 |
 | **Full 3-Roundabout Corridor** (WBwy Ramps) | 146.6s | 185.4s | 201 / 158 | 469 / 403 | 3,528 / 4,002 | 2,378 / 3,384 |
 
-*Trade-off:* West Broadway cuts PM I-87 SB off-ramp wait from `694s → 42s`, but relocating the EB left-turn on-ramp to a new 4-phase West Broadway signal cuts AM on-ramp throughput (`469` vs `620/hr`, `654s` vs `36s`), chokes PM NY-59 WB (`305s` vs `34s`), and raises corridor CO₂ by `36–62%`. Both ramp plans can be compared live on https://nyack.espr.ai/sim.html.
+*Trade-off:* West Broadway cuts PM I-87 SB off-ramp wait from `694s → 42s`, but relocating the EB left-turn on-ramp to a new 4-phase West Broadway signal cuts AM on-ramp throughput (`469` vs `620/hr`, `654s` vs `36s`), chokes PM NY-59 WB (`305s` vs `34s`), and raises corridor CO₂ by `36–62%`.
+
+### Best-of-Both-Worlds Hybrid: Kilby Street ON-Ramp + West Broadway OFF-Ramp ★
+
+Keeps the free-flow Kilby right-diverge I-287 EB ON-ramp (zero eastbound left turns across NY-59) while relocating only the I-87 SB OFF-ramp to West Broadway (eliminating the "5th leg" at Mountainview/Waldron). Verified on the **exact same `--seed 42` vehicle stream** (`16,922` AM / `19,113` PM identical vehicle IDs, types, and departure times across all 3 ramp plans):
+
+| Hybrid Scenario (Kilby On + WBwy Off) | AM Peak Wait | PM Peak Wait | Peak Queued (AM / PM) | Kilby Ramp (AM / PM) | I-87 Off-Ramp (AM / PM) | Served / Hr (AM / PM) | CO₂ kg/hr (AM / PM) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| **Hybrid Option A** (4-Leg Dutch Sig + 9W Sigs) | 118.2s | 216.1s | 116 / 157 | 617 / 442 | 96.2s / 125.2s | 3,560 / 4,138 | 2,325 / 2,891 |
+| **Hybrid Option B** (4-Leg RB Signal-Free + 9W Sigs) | 243.4s | 311.7s | 126 / 152 | 617 / 439 | 70.9s / 65.6s | 3,212 / 3,590 | 2,677 / 3,011 |
+| **Hybrid 3-RB** (100% Signal-Free Roundabouts) | **43.3s (−95%)** | 136.2s (−79%) | 159 / 200 | 616 / 416 | **51.0s / 59.5s** | 3,713 / 4,174 | 2,000 / 2,512 |
+| **Hybrid 3-RB ★** (+ Peak-Only EB Meter at Waldron) | **33.6s (−96%)** | **86.2s (−87%)** | **27 / 74** | **618 / 417 @ 36–37 mph** | **52.3s / 46.8s** | **3,717 / 4,395** | **1,839 / 2,317** |
+
+All three ramp plans (`Kilby + Exit 11`, `West Broadway`, and `Hybrid`) can be compared live on https://nyack.espr.ai/sim.html.
 
 ---
 

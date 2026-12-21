@@ -1,0 +1,182 @@
+{
+  "am": {
+    "hybrid_option_a": {
+      "id": "hybrid_option_a",
+      "period": "am",
+      "label": "Hybrid (Kilby On + WBwy Off) \u00b7 Opt A",
+      "step_s": 0.5,
+      "avg_delay_s": 118.2,
+      "served_local": 3560,
+      "unfinished_local": 250,
+      "peak_queue": 116,
+      "co2_kg_hr": 2325.0,
+      "kilby_veh_hr": 617,
+      "kilby_avg_mph": 36.3,
+      "groups": {
+        "waldron_nb": 39.4,
+        "high_ave": 62.1,
+        "other_local": 145.1,
+        "i87_offramp": 96.2,
+        "us9w_thru": 231.4,
+        "corridor_59_9w": 156.8,
+        "to_i287_ramp": 73.2
+      }
+    },
+    "hybrid_option_b": {
+      "id": "hybrid_option_b",
+      "period": "am",
+      "label": "Hybrid (Kilby On + WBwy Off) \u00b7 Opt B",
+      "step_s": 0.5,
+      "avg_delay_s": 243.4,
+      "served_local": 3212,
+      "unfinished_local": 251,
+      "peak_queue": 126,
+      "co2_kg_hr": 2677.0,
+      "kilby_veh_hr": 617,
+      "kilby_avg_mph": 35.7,
+      "groups": {
+        "waldron_nb": 46.3,
+        "high_ave": 151.7,
+        "other_local": 351.6,
+        "i87_offramp": 70.9,
+        "corridor_59_9w": 379.0,
+        "to_i287_ramp": 41.5,
+        "us9w_thru": 1167.4
+      }
+    },
+    "hybrid_3rb": {
+      "id": "hybrid_3rb",
+      "period": "am",
+      "label": "Hybrid (Kilby On + WBwy Off) \u00b7 3-RB",
+      "step_s": 0.5,
+      "avg_delay_s": 43.3,
+      "served_local": 3713,
+      "unfinished_local": 146,
+      "peak_queue": 159,
+      "co2_kg_hr": 2000.0,
+      "kilby_veh_hr": 616,
+      "kilby_avg_mph": 35.1,
+      "groups": {
+        "waldron_nb": 32.7,
+        "high_ave": 23.9,
+        "other_local": 45.6,
+        "i87_offramp": 51.0,
+        "us9w_thru": 40.5,
+        "corridor_59_9w": 44.3,
+        "to_i287_ramp": 53.5
+      }
+    },
+    "hybrid_3rb_mtr": {
+      "id": "hybrid_3rb_mtr",
+      "period": "am",
+      "label": "Hybrid 3-RB (with EB meter check)",
+      "step_s": 0.5,
+      "avg_delay_s": 33.6,
+      "served_local": 3717,
+      "unfinished_local": 142,
+      "peak_queue": 27,
+      "co2_kg_hr": 1839.0,
+      "kilby_veh_hr": 618,
+      "kilby_avg_mph": 35.5,
+      "groups": {
+        "waldron_nb": 24.9,
+        "high_ave": 12.5,
+        "us9w_thru": 16.5,
+        "other_local": 32.0,
+        "i87_offramp": 52.3,
+        "corridor_59_9w": 34.3,
+        "to_i287_ramp": 44.9
+      }
+    }
+  },
+  "pm": {
+    "hybrid_option_a": {
+      "id": "hybrid_option_a",
+      "period": "pm",
+      "label": "Hybrid (Kilby On + WBwy Off) \u00b7 Opt A",
+      "step_s": 0.5,
+      "avg_delay_s": 216.1,
+      "served_local": 4138,
+      "unfinished_local": 285,
+      "peak_queue": 157,
+      "co2_kg_hr": 2891.0,
+      "kilby_veh_hr": 442,
+      "kilby_avg_mph": 37.4,
+      "groups": {
+        "high_ave": 99.1,
+        "waldron_nb": 84.3,
+        "other_local": 252.6,
+        "i87_offramp": 125.2,
+        "to_i287_ramp": 48.1,
+        "us9w_thru": 801.6,
+        "corridor_59_9w": 285.4
+      }
+    },
+    "hybrid_option_b": {
+      "id": "hybrid_option_b",
+      "period": "pm",
+      "label": "Hybrid (Kilby On + WBwy Off) \u00b7 Opt B",
+      "step_s": 0.5,
+      "avg_delay_s": 311.7,
+      "served_local": 3590,
+      "unfinished_local": 258,
+      "peak_queue": 152,
+      "co2_kg_hr": 3011.0,
+      "kilby_veh_hr": 439,
+      "kilby_avg_mph": 36.9,
+      "groups": {
+        "high_ave": 310.1,
+        "other_local": 407.9,
+        "waldron_nb": 48.6,
+        "i87_offramp": 65.6,
+        "to_i287_ramp": 37.2,
+        "corridor_59_9w": 431.6,
+        "us9w_thru": 1519.7
+      }
+    },
+    "hybrid_3rb": {
+      "id": "hybrid_3rb",
+      "period": "pm",
+      "label": "Hybrid (Kilby On + WBwy Off) \u00b7 3-RB",
+      "step_s": 0.5,
+      "avg_delay_s": 136.2,
+      "served_local": 4174,
+      "unfinished_local": 382,
+      "peak_queue": 200,
+      "co2_kg_hr": 2512.0,
+      "kilby_veh_hr": 416,
+      "kilby_avg_mph": 36.7,
+      "groups": {
+        "high_ave": 54.9,
+        "other_local": 393.3,
+        "waldron_nb": 46.8,
+        "i87_offramp": 59.5,
+        "corridor_59_9w": 88.5,
+        "us9w_thru": 118.4,
+        "to_i287_ramp": 163.4
+      }
+    },
+    "hybrid_3rb_mtr": {
+      "id": "hybrid_3rb_mtr",
+      "period": "pm",
+      "label": "Hybrid 3-RB (with EB meter check)",
+      "step_s": 0.5,
+      "avg_delay_s": 86.2,
+      "served_local": 4395,
+      "unfinished_local": 189,
+      "peak_queue": 74,
+      "co2_kg_hr": 2317.0,
+      "kilby_veh_hr": 417,
+      "kilby_avg_mph": 36.9,
+      "groups": {
+        "high_ave": 31.3,
+        "other_local": 237.8,
+        "waldron_nb": 23.6,
+        "i87_offramp": 46.8,
+        "us9w_thru": 88.2,
+        "corridor_59_9w": 65.4,
+        "to_i287_ramp": 101.4
+      }
+    }
+  }
+}
