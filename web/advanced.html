@@ -489,6 +489,7 @@
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 12px;">
       <a href="sim.html" target="_blank" style="background:#003A70;color:#fff;padding:8px 14px;border-radius:7px;font-size:13px;font-weight:700;text-decoration:none;">Open Full-Screen Interactive Map &nearr;</a>
       <a href="sim.html?period=pm&amp;scen=corridor_3rb" target="_blank" style="background:#d97706;color:#fff;padding:8px 12px;border-radius:7px;font-size:12.5px;font-weight:700;text-decoration:none;">PM Evening Peak (5:30 PM) &rarr;</a>
+      <a href="sim.html?view=wbwy&amp;scen=wbwy_3rb" target="_blank" style="background:#7c3aed;color:#fff;padding:8px 12px;border-radius:7px;font-size:12.5px;font-weight:700;text-decoration:none;">NYSTA West Broadway Ramps &rarr;</a>
       <a href="sim.html?view=kilby&amp;scen=corridor_3rb" target="_blank" style="background:#0367A6;color:#fff;padding:8px 12px;border-radius:7px;font-size:12.5px;font-weight:600;text-decoration:none;">Kilby On-Ramp &rarr;</a>
       <a href="sim.html?view=rt59_9w&amp;scen=corridor_3rb" target="_blank" style="background:#4B7D43;color:#fff;padding:8px 12px;border-radius:7px;font-size:12.5px;font-weight:600;text-decoration:none;">RT 59 &amp; US-9W &rarr;</a>
       <a href="sim.html?view=downtown&amp;scen=corridor_3rb" target="_blank" style="background:#264653;color:#fff;padding:8px 12px;border-radius:7px;font-size:12.5px;font-weight:600;text-decoration:none;">Downtown Main St &rarr;</a>
@@ -510,6 +511,25 @@
         <tr><td><strong>Full 3-Roundabout Corridor ★</strong></td><td><span class="badge bg-a">48.2s (−94%)</span></td><td><span class="badge bg-a">78.4s (−88%)</span></td><td><strong>175 / 34</strong></td><td><strong>620 / 442 @ 35–37 mph</strong></td><td><strong>3,654 / 4,340</strong></td><td><strong>1,745 / 2,093 (−39–45%)</strong></td></tr>
       </tbody>
     </table>
+    </div>
+
+    <h3>Stage 3: Alternative Tested — NYSTA West Broadway Ramps Plan (No Kilby Ramp)</h3>
+    <p>To evaluate an alternative NYSTA interchange concept that eliminates the &ldquo;5th leg&rdquo; at Mountainview Avenue by placing <strong>both the I-87 SB off-ramp and I-287 EB on-ramp opposite West Broadway (node <code>261804244</code>)</strong>—with <strong>2 dedicated NY-59 EB left-turn lanes</strong>, <strong>2 receiving lanes</strong> on the new on-ramp tapering into a 4th add-lane on I-287 EB, a dedicated NY-59 WB right-turn lane, and a clean <strong>4-leg</strong> intersection at Waldron/Old Mountainview—we ran all 3 corridor designs across both AM and PM peaks on identical demand (<code>14,505 / 16,383 vph</code>, zero circulating yields, zero Upper Depew cut-throughs):</p>
+    <div class="table-wrap">
+    <table class="compact-table">
+      <thead><tr><th>West Broadway Ramps Scenario (AM / PM)</th><th>AM Wait</th><th>PM Wait</th><th>Peak Q (AM/PM)</th><th>WBwy On-Ramp</th><th>I-87 Off / On</th><th>CO₂ kg/hr (AM/PM)</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Option A</strong> (WBwy + 4-Leg Dutch Sig + 9W Sigs)</td><td><span class="badge bg-b">186.6s</span></td><td><span class="badge bg-b">291.8s</span></td><td>143 / 260</td><td>468 / 424</td><td>Off: 66.5s / 111.4s</td><td>2,538 / 3,750</td></tr>
+        <tr><td><strong>Option B</strong> (WBwy + 4-Leg Waldron RB + 9W Sigs)</td><td><span class="badge bg-f">352.2s</span></td><td><span class="badge bg-b">306.8s</span></td><td>165 / 153</td><td>468 / 436</td><td>Off: 70.1s / 63.5s</td><td>2,969 / 3,159</td></tr>
+        <tr><td><strong>Full 3-Roundabout Corridor</strong> (WBwy Ramps)</td><td><span class="badge bg-w">146.6s</span><span class="sub-stat">vs 48.2s Kilby</span></td><td><span class="badge bg-w">185.4s</span><span class="sub-stat">vs 78.4s Kilby</span></td><td>201 / 158<span class="sub-stat">vs 175 / 34</span></td><td>469 / 403<span class="sub-stat">@ 34–36 mph</span></td><td><strong>Off: 57.0s / 41.7s</strong><span class="sub-stat">On: 653.5s / 146.4s</span></td><td>2,378 / 3,384<span class="sub-stat">+36% / +62%</span></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="callout gold">
+      <strong>Engineering Synthesis (Kilby vs. West Broadway) &amp; Roundabout Metering A/B Audit:</strong>
+      (1) <strong>Why Kilby outperforms West Broadway overall (3.0× faster AM, 2.4× faster PM, −36–62% CO₂):</strong> Relocating the on-ramp to West Broadway keeps a 500 vph AM eastbound left turn across NY-59 WB, requiring a 4-phase interchange signal that limits on-ramp throughput to 469/hr (<strong>653.5s</strong> delay vs. <strong>36.2s</strong> on Kilby) and cuts PM NY-59 WB green time to ~30% (spiking NY-59&harr;9W PM wait from <strong>34.3s &rarr; 305.1s</strong> and spilling back into Waldron).
+      (2) <strong>Where West Broadway shines:</strong> Moving the I-87 SB off-ramp out of Mountainview eliminates the 5th leg and cuts PM off-ramp delay by <strong>94% (694.3s &rarr; 41.7s)</strong>.
+      (3) <strong>Roundabout Metering Sensitivity Test:</strong> Both US-9W roundabouts (59/9W and High/9W) are <strong>100% signal-free</strong>. Testing removal of the two dark-off-peak FHWA metering heads at Exit 11 degrades Kilby 3-RB AM delay from <strong>48.2s &rarr; 89.3s</strong> (Waldron NB 50.2s &rarr; 345.0s, off-ramp 69.5s &rarr; 551.5s) and PM delay <strong>3.5× (78.4s &rarr; 275.5s, peak Q 34 &rarr; 180)</strong>, confirming peak-only metering at Exit 11 delivers massive network relief.
     </div>
   </section>
 

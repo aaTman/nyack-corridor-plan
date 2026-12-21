@@ -33,6 +33,18 @@ An open-source traffic microsimulation, acoustic engineering, and land-use polic
 | **Option B (Exit 11 RB + 9W Signals)** | 238.6s (−71%) | 310.8s (−51%) | 114 / 128 | 625 / 443 | 3,210 / 3,589 | 2,435 / 2,802 |
 | **Full 3-Roundabout Corridor ★** | **48.2s (−94%)** | **78.4s (−88%)** | **175 / 34** | **620 / 442 @ 35–37 mph** | **3,654 / 4,340** | **1,745 / 2,093** |
 
+### Alternative Tested: NYSTA West Broadway Ramps Plan (No Kilby Ramp)
+
+Eliminates both ramps at Mountainview/Waldron ("5th leg") and places both the I-87 SB off-ramp and I-287 EB on-ramp opposite West Broadway (2 EB left-turn lanes + 2 receiving lanes, clean 4-leg Waldron intersection; identical AM/PM demand):
+
+| West Broadway Scenario (AM 8:30 / PM 5:30) | AM Peak Wait | PM Peak Wait | Peak Queued (AM / PM) | On-Ramp / Hr (AM / PM) | Served / Hr (AM / PM) | CO₂ kg/hr (AM / PM) |
+|---|---:|---:|---:|---:|---:|---:|
+| **Option A** (WBwy + 4-Leg Dutch Signal + 9W Sigs) | 186.6s | 291.8s | 143 / 260 | 468 / 424 | 3,422 / 3,957 | 2,538 / 3,750 |
+| **Option B** (WBwy + 4-Leg Waldron RB + 9W Sigs) | 352.2s | 306.8s | 165 / 153 | 468 / 436 | 3,022 / 3,617 | 2,969 / 3,159 |
+| **Full 3-Roundabout Corridor** (WBwy Ramps) | 146.6s | 185.4s | 201 / 158 | 469 / 403 | 3,528 / 4,002 | 2,378 / 3,384 |
+
+*Trade-off:* West Broadway cuts PM I-87 SB off-ramp wait from `694s → 42s`, but relocating the EB left-turn on-ramp to a new 4-phase West Broadway signal cuts AM on-ramp throughput (`469` vs `620/hr`, `654s` vs `36s`), chokes PM NY-59 WB (`305s` vs `34s`), and raises corridor CO₂ by `36–62%`. Both ramp plans can be compared live on https://nyack.espr.ai/sim.html.
+
 ---
 
 ## Public Data Sources

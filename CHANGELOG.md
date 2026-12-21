@@ -6,6 +6,16 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) an
 
 ---
 
+## [1.1.0] - 2026-12-21
+
+### Added
+- **NYSTA West Broadway Ramps Alternative (`microsim/build_and_run_wbwy.py`)**: Simulated all 3 corridor designs (Option A Dutch Signal, Option B 4-Leg Waldron Roundabout, and Full 3-Roundabout Corridor) across both AM (8:30 AM) and PM (5:30 PM) peaks with both the I-87 SB off-ramp and I-287 EB on-ramp relocated opposite West Broadway (2 EB left-turn lanes + 2 receiving lanes, clean 4-leg Waldron/Old Mountainview intersection, no Kilby ramp).
+- **Ramp Plan Switcher & West Broadway Quick-Jump in Interactive Map (`web/sim.html`)**: Toggle live between `Kilby + Exit 11 Ramps` and `West Broadway Ramps`, jump directly to `West Broadway Ramps`, and inspect live West Broadway signal states (`wbw`) and on-ramp throughput (`wbwy_option_a/b/3rb` AM & PM JSONs, cache-busted `?v=10`).
+- **West Broadway Comparison Tables & Takeaways** on the Executive Policy Brief (`web/index.html` / `build_simple_brief.py`), Technical Edition (`web/advanced.html`), and `README.md`.
+- **Empirical Roundabout Metering A/B Audit** documented in `web/advanced.html` and `web/index.html`, confirming US-9W roundabouts (`59/9W` and `High/9W`) are 100% signal-free while peak-only Exit 11 metering prevents 3.5× PM corridor delay degradation (`78.4s → 275.5s`) and 7–8× AM minor-leg/off-ramp backups.
+
+---
+
 ## [1.0.0] - 2026-12-20
 
 ### Added
@@ -79,6 +89,7 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) an
   - **Real 6-inch NYS Aerial Site Visualizations** for the Exit 11 ramp relocation to Kilby Street, Dutch-style Option A protected signal vs. Option B roundabout, walkable **Community Land Trust (CLT) Cottage Courts** (~22.3 gross acres, 130–185 units), and the **3,591 LF Upper Depew / I-287 cut-crest acoustic sound barrier** (`−10 to −14.5 dBA`, unlocked via FHWA 23 CFR Part 772 Type I bundling).
   - **Verified Corridor Safety Analysis** from NHTSA FARS (2010–2024) and NYS DMV Open Data (`e8ky-4vqe`, 2021–2024), plus **dedicated far-side recessed bus-stop setback lanes for egress**.
 
+[1.1.0]: https://github.com/aaTman/nyack-corridor-plan/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/aaTman/nyack-corridor-plan/compare/v0.5.0...v1.0.0
 [0.5.0]: https://github.com/aaTman/nyack-corridor-plan/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/aaTman/nyack-corridor-plan/compare/v0.3.0...v0.4.0
