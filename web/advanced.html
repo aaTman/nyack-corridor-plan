@@ -286,132 +286,84 @@
       <h2>1. Eclipse SUMO Microsimulation &amp; Interchange Engineering</h2>
       <span class="tag">OpenStreetMap + NYSDOT AADT · Eclipse SUMO 1.29</span>
     </div>
-    <p>To move beyond spreadsheet estimates, we constructed a calibrated <strong>Eclipse SUMO 1.29 microscopic traffic simulation</strong> directly on Nyack’s real OpenStreetMap network (<code>nyack_corridor.osm</code>, 0.5 s physics step, Krauß + LC2013 dynamics), evaluated across both <strong>AM Morning Peak (8:30 AM, 14,505 vph corridor + Thruway)</strong> and <strong>PM Evening Peak (5:30 PM, 16,383 vph)</strong> using official NYSDOT AADT counts (<strong>NY-59 W: 25,314 AADT</strong>; <strong>NY-59 E: 20,865 AADT</strong>; <strong>Mountainview→I-87 SB ramp: 7,084 AADT</strong>; <strong>I-87 SB off-ramp: 6,132 AADT</strong>; <strong>I-87/I-287 mainline: 114,142–152,040 AADT</strong> with 11% heavy trucks) and calibrated <strong>25–32 mph</strong> village arterial speeds with zero residential cut-throughs on Upper Depew Avenue.</p>
+    <p>To move beyond spreadsheet estimates, we constructed a calibrated <strong>Eclipse SUMO 1.29 microscopic traffic simulation</strong> directly on Nyack’s real OpenStreetMap network (<code>nyack_corridor.osm</code>, 0.5 s physics step, Krauß + LC2013 dynamics), evaluated across both <strong>AM Morning Peak (8:30 AM, 14,505 vph corridor + Thruway)</strong> and <strong>PM Evening Peak (5:30 PM, 16,383 vph)</strong> using official NYSDOT AADT counts (<strong>NY-59 W: 25,314 AADT</strong>; <strong>NY-59 E: 20,865 AADT</strong>; <strong>Mountainview→I-87 SB ramp: 7,084 AADT</strong>; <strong>I-87 SB off-ramp: 6,132 AADT</strong>; <strong>I-87/I-287 mainline: 114,142–152,040 AADT</strong> with 11% heavy trucks) and calibrated <strong>25–32 mph</strong> village arterial speeds with zero residential cut-throughs on Upper Depew Avenue. All three highway ramp alternatives below run on the <strong>exact same deterministic <code>--seed 42</code> vehicle stream</strong> (16,922 AM / 19,113 PM identical vehicle IDs, types, and departure times).</p>
 
-    <figure>
-      <img src="assets/phase2_2x1_roundabout_mockup.png" alt="Architectural and Engineering Concept Mockup of the Exit 11 Gateway Roundabout with Waldron Slip Lane and Part-Time Metering"/>
-      <figcaption><strong>Exit 11 Gateway Roundabout Concept &amp; Final Simulated Geometry (on 6&quot; NYS Aerial Photo):</strong> Conceptual site mockup (~157 ft ICD) shifted into reclaimed ramp right-of-way, illustrating the Waldron Ave NB channelized right-turn slip lane with pedestrian refuge island, brick truck apron, RRFB crosswalks, green bike ring, and ~1.7-acre Gateway Park. In the final verified full-corridor SUMO model (live map &amp; videos below), this geometry is refined into a <strong>5-leg uniform 2-lane spiral roundabout</strong> with <strong>zero circulating ring yields</strong>, a <strong>separate 1-lane Old Mountainview Ave north leg</strong> (1 SB / 1 NB, no pre-roundabout merge), a <strong>2-lane I-87 SB off-ramp split</strong> into a <strong>390-ft dedicated NY-59 WB merge add-lane</strong> plus a dedicated NW roundabout leg, balanced <strong>2-lane NY-59 EB entry</strong>, and <strong>symmetric EB + WB FHWA NCHRP 672 queue-triggered metering</strong>.</figcaption>
-    </figure>
-
-    <div class="callout green">
-      <strong>Eliminating Minor-Leg &amp; Off-Ramp Starvation (Fix F2 + Symmetric EB/WB Metering):</strong> Because heavy NY-59 EB + WB flows cross the roundabout continuously, an unassisted ring starves minor legs (only 32% of Waldron Ave NB served in Scenario E). Our final Exit 11 design combines: (1) a <strong>12 ft Waldron NB channelized right-turn slip lane</strong> into the ~38 ft SE corner pocket; (2) a <strong>2-lane I-87 SB off-ramp split</strong> north of NY-59 where the right lane feeds a <strong>390-ft dedicated right-hand add-lane on NY-59 WB</strong> (3 lanes tapering to 2, eliminating any NY-59 WB crossing) while the left lane enters its own NW leg—kept completely separate from <strong>1-lane Old Mountainview Ave</strong>; (3) balanced <strong>2-lane NY-59 EB entry</strong> (63%/37%) into a uniform 2-lane spiral ring (zero circulating yields); and (4) <strong>symmetric FHWA NCHRP 672 part-time queue-triggered metering</strong> on both <strong>NY-59 EB</strong> (flushing Waldron NB) and <strong>NY-59 WB</strong> (metering WB lanes only while EB stays permanent green, flushing the I-87 SB off-ramp NW leg).
+    <h3>1A. Interactive 3-Way Live Simulation Map &amp; Full-Corridor US-9W Results (Kilby + Exit 11)</h3>
+    <p>To answer stakeholder questions on the <strong>Kilby Street I-287 EB on-ramp geometry</strong> and the steering committee’s secondary goal of extending roundabouts along US-9W (modeled on NYSDOT’s NY-9 roundabout corridor in Westchester), we ran an 8-scenario AM &amp; PM Eclipse SUMO 1.29 full-corridor simulation calibrated to official NYSDOT AADT counts (<strong>NY-59 E: 20,865</strong>; <strong>Main St: 9,972</strong>; <strong>US-9W N: 9,747</strong>; <strong>US-9W S: 6,079</strong>) and verified via an automated QA audit (continuous 2-lane loops with zero circulating yields across all 3 roundabouts, zero wrong-way/reversing vehicles, exact lane counts, calibrated 25–32 mph village speeds, and zero Upper Depew Ave cut-throughs).</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 12px;">
+      <a href="sim.html" target="_blank" style="background:#003A70;color:#fff;padding:8px 14px;border-radius:7px;font-size:13px;font-weight:700;text-decoration:none;">Open Full-Screen Interactive Map &nearr;</a>
+      <a href="sim.html?view=overview&amp;scen=hybrid_3rb" target="_blank" style="background:#15803d;color:#fff;padding:8px 12px;border-radius:7px;font-size:12.5px;font-weight:700;text-decoration:none;">Hybrid (Kilby On + WBwy Off) ★ &rarr;</a>
+      <a href="sim.html?period=pm&amp;scen=corridor_3rb" target="_blank" style="background:#d97706;color:#fff;padding:8px 12px;border-radius:7px;font-size:12.5px;font-weight:700;text-decoration:none;">PM Evening Peak (5:30 PM) &rarr;</a>
+      <a href="sim.html?view=wbwy&amp;scen=wbwy_3rb" target="_blank" style="background:#7c3aed;color:#fff;padding:8px 12px;border-radius:7px;font-size:12.5px;font-weight:700;text-decoration:none;">NYSTA West Broadway Ramps &rarr;</a>
+      <a href="sim.html?view=kilby&amp;scen=corridor_3rb" target="_blank" style="background:#0367A6;color:#fff;padding:8px 12px;border-radius:7px;font-size:12.5px;font-weight:600;text-decoration:none;">Kilby On-Ramp &rarr;</a>
+      <a href="sim.html?view=rt59_9w&amp;scen=corridor_3rb" target="_blank" style="background:#4B7D43;color:#fff;padding:8px 12px;border-radius:7px;font-size:12.5px;font-weight:600;text-decoration:none;">RT 59 &amp; US-9W &rarr;</a>
+      <a href="sim.html?view=downtown&amp;scen=corridor_3rb" target="_blank" style="background:#264653;color:#fff;padding:8px 12px;border-radius:7px;font-size:12.5px;font-weight:600;text-decoration:none;">Downtown Main St &rarr;</a>
     </div>
-
-    <figure>
-      <img src="assets/siteplan_1_roundabout_real_aerial.png" alt="Corridor-Wide Engineering Layout on Actual 6-inch NYS Aerial Orthophoto"/>
-      <figcaption><strong>Corridor-Wide Layout — Exit 11 Ramp Relocation &amp; Gateway Roundabout (NYS 6&quot; Orthoimagery):</strong> Full corridor context showing Mountainview ramp removal (red), ~1.7-acre reclaimed gateway park west of Old World Food Market (green), Exit 11 Gateway Roundabout + I-87 SB Off-Ramp Split (left), and the ~1.5% grade right-diverge Kilby on-ramp peeling off NY-59 EB onto I-287 EB (bottom-right).</figcaption>
-    </figure>
-
-    <h3>Stage 1: Exit 11 Isolated Interchange Design Progression (8 Tested Configurations, AM Peak)</h3>
-    <p style="font-size:13.5px;color:#525d68;margin-top:-6px;">Before expanding to the full Exit 11 &harr; US-9W corridor (Section 1B below), we systematically screened 8 Exit 11 intersection designs on an isolated AM peak network to isolate why single-lane rings fail, why unassisted roundabouts starve Waldron Avenue, and why Option A (Dutch Signal) and Option B (Fix F2 Roundabout) advanced as the two preferred gateway forms.</p>
+    <div style="border:2px solid #003A70;border-radius:10px;overflow:hidden;background:#0b131e;margin-bottom:16px;">
+      <iframe src="sim.html?embed=1" title="Interactive Nyack Route 59 and US-9W SUMO Traffic Simulation" style="width:100%;height:560px;border:0;display:block;" loading="lazy"></iframe>
+    </div>
     <div class="table-wrap">
     <table class="compact-table">
-      <thead>
-        <tr>
-          <th>Simulated Configuration</th>
-          <th>Corridor Delay</th>
-          <th>EB → I-287</th>
-          <th>I-87 Off-Ramp</th>
-          <th>Waldron NB (R / L-T)</th>
-          <th>Peak Q</th>
-          <th>Thruput</th>
-          <th>CO₂ (kg/hr)</th>
-        </tr>
-      </thead>
+      <thead><tr><th>Full-Corridor Scenario — Kilby + Exit 11 (AM / PM)</th><th>AM Wait</th><th>PM Wait</th><th>Peak Q (AM/PM)</th><th>Kilby Ramp (AM/PM)</th><th>Served (AM/PM)</th><th>CO₂ kg/hr (AM/PM)</th></tr></thead>
       <tbody>
-        <tr>
-          <td><strong>Baseline</strong><span class="sub-stat">Actuated signal + Mtnview ramp</span></td>
-          <td><strong>184.6s</strong></td>
-          <td><strong>403.2s</strong></td>
-          <td>176.4s<span class="sub-stat">449 served</span></td>
-          <td>516.5s avg<span class="sub-stat">92 served</span></td>
-          <td>149</td>
-          <td>2,303</td>
-          <td>2084</td>
-        </tr>
-        <tr>
-          <td><strong>Single-Lane Roundabout</strong><span class="sub-stat">5-leg, 120 ft ICD</span></td>
-          <td><span class="badge bg-f">98.8s</span></td>
-          <td>93.3s</td>
-          <td><span class="badge bg-f">1678s</span><span class="sub-stat">51 served!</span></td>
-          <td>337.7s avg<span class="sub-stat">142 served</span></td>
-          <td>59</td>
-          <td>2,303</td>
-          <td>1512</td>
-        </tr>
-        <tr>
-          <td><strong>Phase 1: Kilby + Signal</strong><span class="sub-stat">Re-timed actuated signal</span></td>
-          <td><span class="badge bg-b">135.1s</span></td>
-          <td>175.5s</td>
-          <td>150.0s<span class="sub-stat">497 served</span></td>
-          <td>459.2s avg<span class="sub-stat">108 served</span></td>
-          <td>127</td>
-          <td>2,730</td>
-          <td>1977</td>
-        </tr>
-        <tr>
-          <td><strong>5-Leg 2×1 Hybrid RB</strong><span class="sub-stat">Unmodified off-ramp</span></td>
-          <td><span class="badge bg-w">108.6s</span></td>
-          <td>138.2s</td>
-          <td><span class="badge bg-w">337.1s</span><span class="sub-stat">295 served</span></td>
-          <td>92.4s side avg</td>
-          <td>64</td>
-          <td>2,743</td>
-          <td>1712</td>
-        </tr>
-        <tr>
-          <td><strong>Scenario E: 4-Leg + Bypass</strong><span class="sub-stat">2×1 RB + off-ramp Y-split</span></td>
-          <td><span class="badge bg-b">38.6s</span><span class="sub-stat">-79%</span></td>
-          <td>63.8s</td>
-          <td><span class="badge bg-a">15.8s</span><span class="sub-stat">517 served</span></td>
-          <td><span class="badge bg-f">526s / 554s</span><span class="sub-stat">80 served</span></td>
-          <td>19</td>
-          <td>3,079</td>
-          <td>1313</td>
-        </tr>
-        <tr>
-          <td><strong>Fix F1: + Waldron Slip Only</strong><span class="sub-stat">Right-turn bypass, no meter</span></td>
-          <td><span class="badge bg-b">40.9s</span></td>
-          <td>51.9s</td>
-          <td><span class="badge bg-a">17.7s</span><span class="sub-stat">517 served</span></td>
-          <td>22.2s / <span class="badge bg-f">915s</span><span class="sub-stat">182 served</span></td>
-          <td>30</td>
-          <td>3,153</td>
-          <td>1386</td>
-        </tr>
-        <tr>
-          <td><strong>Option A: Dutch Signal</strong><span class="sub-stat">Protected 4-leg, 78s 2-phase</span></td>
-          <td><span class="badge bg-b">92.4s</span><span class="sub-stat">-50%</span></td>
-          <td>154.8s</td>
-          <td>164.4s<span class="sub-stat">491 served</span></td>
-          <td><span class="badge bg-a">13.5s / 32.4s</span><span class="sub-stat">100% served</span></td>
-          <td>72</td>
-          <td>2,989<span class="sub-stat">+30%</span></td>
-          <td>1725<span class="sub-stat">-17%</span></td>
-        </tr>
-        <tr>
-          <td><strong>Option B ★: Fix F2 RB</strong><span class="sub-stat">4-leg 2×1 + slip + metering</span></td>
-          <td><span class="badge bg-a">33.7s</span><span class="sub-stat">-82%</span></td>
-          <td><strong>59.8s</strong><span class="sub-stat">-85%</span></td>
-          <td><span class="badge bg-a">18.4s</span><span class="sub-stat">517 served</span></td>
-          <td><span class="badge bg-a">22.1s / 61.5s</span><span class="sub-stat">100% served</span></td>
-          <td><strong>20</strong><span class="sub-stat">−87%</span></td>
-          <td><strong>3,053</strong><span class="sub-stat">+33%</span></td>
-          <td><strong>1218</strong><span class="sub-stat">-42%</span></td>
-        </tr>
+        <tr><td><strong>Baseline (3 Signals + Mtnview)</strong></td><td><span class="badge bg-f">827.2s</span></td><td><span class="badge bg-f">639.6s</span></td><td>230 / 222</td><td>—</td><td>2,187 / 2,894</td><td>3,154 / 3,422</td></tr>
+        <tr><td><strong>Option A (Dutch Sig + 9W Sigs)</strong></td><td><span class="badge bg-b">105.0s</span></td><td><span class="badge bg-b">306.4s</span></td><td>102 / 280</td><td>621 / 417</td><td>3,601 / 3,811</td><td>2,171 / 3,239</td></tr>
+        <tr><td><strong>Option B (Exit 11 RB + 9W Sigs)</strong></td><td><span class="badge bg-b">238.6s</span></td><td><span class="badge bg-b">310.8s</span></td><td>114 / 128</td><td>625 / 443</td><td>3,210 / 3,589</td><td>2,435 / 2,802</td></tr>
+        <tr><td><strong>Full 3-Roundabout Corridor ★</strong></td><td><span class="badge bg-a">48.2s (−94%)</span></td><td><span class="badge bg-a">78.4s (−88%)</span></td><td><strong>175 / 34</strong></td><td><strong>620 / 442 @ 35–37 mph</strong></td><td><strong>3,654 / 4,340</strong></td><td><strong>1,745 / 2,093 (−39–45%)</strong></td></tr>
       </tbody>
     </table>
     </div>
 
-    <h3>Adversarial Policy Evaluation: Option A (Dutch Protected Signal) vs. Option B (Fix F2 Roundabout)</h3>
-    <p>Because <strong>~80% of the corridor’s transformation comes from relocating the Mountainview ramp to Kilby Street and Y-splitting the I-87 SB off-ramp</strong>, policymakers should weigh two rigorously tested intersection forms side-by-side:</p>
+    <h3>1B. Alternative Tested — NYSTA West Broadway Ramps Plan (No Kilby Ramp)</h3>
+    <p>To evaluate an alternative NYSTA interchange concept that eliminates the &ldquo;5th leg&rdquo; at Mountainview Avenue by placing <strong>both the I-87 SB off-ramp and I-287 EB on-ramp opposite West Broadway (node <code>261804244</code>)</strong>—with <strong>2 dedicated NY-59 EB left-turn lanes</strong>, <strong>2 receiving lanes</strong> on the new on-ramp tapering into a 4th add-lane on I-287 EB, a dedicated NY-59 WB right-turn lane, and a clean <strong>4-leg</strong> intersection at Waldron/Old Mountainview—we ran all 3 corridor designs across both AM and PM peaks on identical demand (<code>14,505 / 16,383 vph</code>, zero circulating yields, zero Upper Depew cut-throughs):</p>
+    <div class="table-wrap">
+    <table class="compact-table">
+      <thead><tr><th>West Broadway Ramps Scenario (AM / PM)</th><th>AM Wait</th><th>PM Wait</th><th>Peak Q (AM/PM)</th><th>WBwy On-Ramp</th><th>I-87 Off / On</th><th>CO₂ kg/hr (AM/PM)</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Option A</strong> (WBwy + 4-Leg Dutch Sig + 9W Sigs)</td><td><span class="badge bg-b">186.6s</span></td><td><span class="badge bg-b">291.8s</span></td><td>143 / 260</td><td>468 / 424</td><td>Off: 66.5s / 111.4s</td><td>2,538 / 3,750</td></tr>
+        <tr><td><strong>Option B</strong> (WBwy + 4-Leg Waldron RB + 9W Sigs)</td><td><span class="badge bg-f">352.2s</span></td><td><span class="badge bg-b">306.8s</span></td><td>165 / 153</td><td>468 / 436</td><td>Off: 70.1s / 63.5s</td><td>2,969 / 3,159</td></tr>
+        <tr><td><strong>Full 3-Roundabout Corridor</strong> (WBwy Ramps)</td><td><span class="badge bg-w">146.6s</span><span class="sub-stat">vs 48.2s Kilby</span></td><td><span class="badge bg-w">185.4s</span><span class="sub-stat">vs 78.4s Kilby</span></td><td>201 / 158<span class="sub-stat">vs 175 / 34</span></td><td>469 / 403<span class="sub-stat">@ 34–36 mph</span></td><td><strong>Off: 57.0s / 41.7s</strong><span class="sub-stat">On: 653.5s / 146.4s</span></td><td>2,378 / 3,384<span class="sub-stat">+36% / +62%</span></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="callout gold">
+      <strong>Engineering Synthesis (Kilby vs. West Broadway) &amp; Roundabout Metering A/B Audit:</strong>
+      (1) <strong>Why Kilby outperforms West Broadway overall (3.0× faster AM, 2.4× faster PM, −36–62% CO₂):</strong> Relocating the on-ramp to West Broadway keeps a 500 vph AM eastbound left turn across NY-59 WB, requiring a 4-phase interchange signal that limits on-ramp throughput to 469/hr (<strong>653.5s</strong> delay vs. <strong>36.2s</strong> on Kilby) and cuts PM NY-59 WB green time to ~30% (spiking NY-59&harr;9W PM wait from <strong>34.3s &rarr; 305.1s</strong> and spilling back into Waldron).
+      (2) <strong>Where West Broadway shines:</strong> Moving the I-87 SB off-ramp out of Mountainview eliminates the 5th leg and cuts PM off-ramp delay by <strong>94% (694.3s &rarr; 41.7s)</strong>.
+      (3) <strong>Roundabout Metering Sensitivity Test:</strong> Both US-9W roundabouts (59/9W and High/9W) are <strong>100% signal-free</strong>. Testing removal of the two dark-off-peak FHWA metering heads at Exit 11 degrades Kilby 3-RB AM delay from <strong>48.2s &rarr; 89.3s</strong> (Waldron NB 50.2s &rarr; 345.0s, off-ramp 69.5s &rarr; 551.5s) and PM delay <strong>3.5× (78.4s &rarr; 275.5s, peak Q 34 &rarr; 180)</strong>, confirming peak-only metering at Exit 11 delivers massive network relief.
+    </div>
+
+    <h3>1C. Best-of-Both-Worlds Hybrid — Kilby ON-Ramp + West Broadway OFF-Ramp ★ (<code>--seed 42</code> Exact Parity)</h3>
+    <p>Pairing the <strong>Kilby Street right-diverge I-287 EB ON-ramp</strong> (zero eastbound left turns across NY-59; West Broadway becomes a simple high-capacity 55%-green arterial signal instead of a 4-phase dual-left interchange) with the <strong>West Broadway I-87 SB OFF-ramp</strong> (eliminating the &ldquo;5th leg&rdquo; at Mountainview/Waldron) was tested across all 3 designs using the <strong>exact same <code>--seed 42</code> vehicle stream</strong> (verified 100% identical <code>(id, depart, type)</code> across all 16,922 AM and 19,113 PM vehicles):</p>
+    <div class="table-wrap">
+    <table class="compact-table">
+      <thead><tr><th>Hybrid Scenario (Kilby On + WBwy Off)</th><th>AM Wait</th><th>PM Wait</th><th>Peak Q (AM/PM)</th><th>Kilby Ramp</th><th>I-87 Off / Waldron</th><th>Served (AM/PM)</th><th>CO₂ kg/hr</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Hybrid Option A</strong> (4-Leg Dutch Sig + 9W Sigs)</td><td><span class="badge bg-b">118.2s</span></td><td><span class="badge bg-b">216.1s</span></td><td>116 / 157</td><td>617 / 442</td><td>Off: 96s/125s · W: 39s/84s</td><td>3,560 / 4,138</td><td>2,325 / 2,891</td></tr>
+        <tr><td><strong>Hybrid Option B</strong> (4-Leg RB Signal-Free + 9W Sigs)</td><td><span class="badge bg-b">243.4s</span></td><td><span class="badge bg-b">311.7s</span></td><td>126 / 152</td><td>617 / 439</td><td>Off: 71s/66s · W: 46s/49s</td><td>3,212 / 3,590</td><td>2,677 / 3,011</td></tr>
+        <tr><td><strong>Hybrid 3-RB</strong> (<strong>100% Signal-Free Roundabouts</strong>)</td><td><span class="badge bg-a">43.3s (−95%)</span></td><td><span class="badge bg-b">136.2s (−79%)</span></td><td>159 / 200</td><td>616 / 416</td><td><strong>Off: 51s/60s</strong> · W: 33s/47s</td><td>3,713 / 4,174</td><td>2,000 / 2,512</td></tr>
+        <tr><td><strong>Hybrid 3-RB ★</strong> (+ Single EB Peak Meter at Waldron)</td><td><span class="badge bg-a">33.6s (−96%)</span></td><td><span class="badge bg-a">86.2s (−87%)</span></td><td><strong>27 / 74</strong></td><td><strong>618 / 417 @ 36–37 mph</strong></td><td><strong>Off: 52s/47s · W: 25s/24s</strong></td><td><strong>3,717 / 4,395</strong></td><td><strong>1,839 / 2,317</strong></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="callout green">
+      <strong>Hybrid Breakthrough:</strong> With <strong>zero signals on all 3 roundabouts</strong>, Hybrid 3-RB already achieves <strong>43.3s AM (−95%)</strong> and <strong>59.5s PM off-ramp</strong> (down from 694.3s in Kilby). Adding just one dark-off-peak EB metering head at Waldron slashes AM peak queue by <strong>83% (159 &rarr; 27 cars)</strong>, cuts AM delay to <strong>33.6s (−96%, lowest of any tested plan)</strong>, cuts PM delay from <strong>136.2s &rarr; 86.2s (−87%)</strong>, keeps I-87 off-ramp wait at <strong>47–52s</strong> in both peaks, and delivers the highest throughput of all tested plans (<strong>3,717 AM / 4,395 PM local vehicles/hr</strong>).
+    </div>
+
+    <figure>
+      <img src="assets/kilby_and_9w_corridor_detail.png" alt="Zoomed satellite views of Kilby St Thruway On-Ramp and US-9W Roundabout Corridor"/>
+      <figcaption><strong>Kilby On-Ramp &amp; US-9W Roundabout Corridor (AM &amp; PM Peaks, Heavy Thruway 11% Trucks + Calibrated Village Speeds 25–32 mph):</strong> Left: 620–625 veh/hr AM / 442–443 veh/hr PM peeling off NY-59 EB (~210 ft NAVD88) along the Kilby St ROW into a ~450–500 ft parallel I-287 EB acceleration lane (~194.5 ft toward US-9W; 35.4–37.4 mph avg merge speed; 0 residential takes). Right: Compact uniform 2-lane spiral roundabouts at NY-59 &amp; US-9W (~125 ft ICD, shifted ~13 ft NW to clear the new SE mixed-use building) and High Ave &amp; US-9W (~105 ft ICD, shifted ~10 ft SW to clear historic corner homes; zero circulating ring yields, exact OSM road curvature preserved into downtown Main St &amp; High Ave, and zero residential street cut-throughs on Upper Depew Ave).</figcaption>
+    </figure>
+
+    <h3>1D. Adversarial Policy Evaluation: Option A (Dutch Signal) vs. Option B (Uniform 2-Lane Roundabout)</h3>
+    <p>Because <strong>~80% of the corridor’s transformation comes from relocating the Mountainview ramp to Kilby Street and eliminating the hazardous EB left turn</strong>, policymakers should weigh two rigorously tested intersection forms side-by-side at Waldron / Old Mountainview:</p>
     <div class="table-wrap">
     <table>
       <thead>
         <tr>
           <th>Policy &amp; Engineering Dimension</th>
           <th>Option A: Dutch-Style Protected 4-Leg Signal</th>
-          <th>Option B: 5-Leg Uniform 2-Lane Roundabout (Fix F2+)</th>
+          <th>Option B: Uniform 2-Lane Spiral Roundabout (4-Leg Hybrid or 5-Leg Exit 11)</th>
         </tr>
       </thead>
       <tbody>
@@ -422,13 +374,13 @@
         </tr>
         <tr>
           <td><strong>Traffic Delay &amp; Off-Ramp Flow</strong></td>
-          <td>Full corridor: 105s AM / 306s PM · Off-ramp: 223s AM / 564s PM (Stage 1 isolated: 92.4s)</td>
-          <td><strong>Off-ramp: 51s AM / 157s PM (4× faster)</strong> · Full 3-RB corridor: <strong>48.2s AM (−94%) / 78.4s PM (−88%)</strong></td>
+          <td>Kilby: 105s AM / 306s PM · Hybrid: 118s AM / <strong>216s PM</strong></td>
+          <td>Kilby 3-RB: <strong>48.2s AM / 78.4s PM</strong> · Hybrid 3-RB ★: <strong>33.6s AM / 86.2s PM</strong> (Off-ramp: <strong>47–52s</strong>)</td>
         </tr>
         <tr>
           <td><strong>Waldron &amp; Mountainview Equity</strong></td>
-          <td>Full corridor Waldron NB: <strong>43.9s AM</strong> / 121.8s PM (guaranteed green phase)</td>
-          <td>Full corridor Waldron NB: 65.4s AM / <strong>43.5s PM</strong> (<strong>50.2s AM / 22.4s PM</strong> w/ 3-RB corridor) · Separate 1-lane Old Mountainview leg</td>
+          <td>Kilby Waldron NB: 43.9s AM / 121.8s PM · Hybrid: <strong>39.4s AM / 84.3s PM</strong></td>
+          <td>Kilby 3-RB: 50.2s AM / <strong>22.4s PM</strong> · Hybrid 3-RB ★: <strong>24.9s AM / 23.6s PM</strong> · Separate 1-lane Old Mountainview leg</td>
         </tr>
         <tr>
           <td><strong>Pedestrian, Child &amp; ADA/PROWAG Safety</strong></td>
@@ -449,10 +401,9 @@
     </table>
     </div>
 
-    <figure>
-      <img src="assets/dutch_protected_signal_mockup.png" alt="Option A Dutch-Style Protected 4-Leg Compact Signal Mockup on Actual 6-inch NYS Aerial"/>
-      <figcaption><strong>Option A (Low-Cost / Pedestrian-First Alternative) — Dutch-Style Protected 4-Leg Signal Mockup:</strong> Combines the exact same Kilby ramp relocation, I-87 SB off-ramp Y-split, and Waldron right-turn slip lane with 4 raised Dutch corner refuge islands, set-back green bike lanes, 100% red-light protected zebra crosswalks with Leading Pedestrian Intervals (LPIs), Opticom Fire/Bus preemption, and a larger <strong>~2.2-acre reclaimed NE Gateway Park / CLT pad</strong> at ~3× lower cost ($1.8M–$3.0M).</figcaption>
-    </figure>
+    <div class="callout green">
+      <strong>Eliminating Minor-Leg &amp; Off-Ramp Starvation (Fix F2 + Symmetric EB/WB Metering):</strong> On the 5-leg Exit 11 roundabout (Kilby + Exit 11), our design combines: (1) a <strong>12 ft Waldron NB channelized right-turn slip lane</strong> into the ~38 ft SE corner pocket; (2) a <strong>2-lane I-87 SB off-ramp split</strong> north of NY-59 where the right lane feeds a <strong>390-ft dedicated right-hand add-lane on NY-59 WB</strong> (3 lanes tapering to 2, eliminating any NY-59 WB crossing) while the left lane enters its own NW leg—kept completely separate from <strong>1-lane Old Mountainview Ave</strong>; (3) balanced <strong>2-lane NY-59 EB entry</strong> (63%/37%) into a uniform 2-lane spiral ring (zero circulating yields); and (4) <strong>symmetric FHWA NCHRP 672 part-time queue-triggered metering</strong> on NY-59 EB (flushing Waldron NB) and NY-59 WB (metering WB lanes only while EB stays permanent green, flushing the I-87 SB off-ramp NW leg). In the <strong>Hybrid</strong> plan (moving the off-ramp to West Broadway), WB metering is completely eliminated—and even 100% signal-free roundabouts achieve 43.3s AM delay.
+    </div>
 
     <figure>
       <video controls autoplay loop muted playsinline preload="auto">
@@ -471,84 +422,135 @@
     </figure>
 
     <figure>
-      <img src="assets/sumo_aerial_snapshots.png" alt="Geo-Registered Eclipse SUMO Live Vehicle Snapshots on 6-inch Aerial Photo"/>
-      <figcaption><strong>Stage 1 Isolated Interchange Snapshots (t = 40 min) on Actual 6&quot; Aerial Imagery:</strong> Every simulated car and truck plotted at its exact WGS84 coordinates and speed class (red = stopped &lt;5 mph, amber = congested 5–18 mph, green = free-flow &gt;18 mph).</figcaption>
+      <img src="assets/siteplan_1_roundabout_real_aerial.png" alt="Corridor-Wide Engineering Layout on Actual 6-inch NYS Aerial Orthophoto"/>
+      <figcaption><strong>Corridor-Wide Conceptual Layout — Exit 11 Ramp Relocation &amp; Gateway Roundabout (NYS 6&quot; Orthoimagery):</strong> Illustrates the Kilby + Exit 11 concept: Mountainview ramp removal (red), ~1.7-acre reclaimed gateway park west of Old World Food Market (green), Exit 11 Gateway Roundabout + I-87 SB Off-Ramp Split (left), and the ~1.5% grade right-diverge Kilby on-ramp peeling off NY-59 EB onto I-287 EB (bottom-right). To inspect the West Broadway off-ramp and Hybrid layouts directly on satellite imagery, use the interactive 3-way map in Section 1A above.</figcaption>
     </figure>
 
-    <figure>
-      <img src="assets/sumo_metrics_dashboard.png" alt="4-Panel Eclipse SUMO Quantitative Results Dashboard"/>
-      <figcaption><strong>Stage 1 Exit 11 Quantitative Screening Dashboard:</strong> Comparing control delay by movement, minute-by-minute queue growth across the 60-minute peak, total throughput &amp; trapped vehicles, and HBEFA3 CO₂ emissions across the initial 8 Exit 11 configurations.</figcaption>
-    </figure>
+    <div class="grid-2">
+      <figure style="margin:0;">
+        <img src="assets/dutch_protected_signal_mockup.png" alt="Option A Dutch-Style Protected 4-Leg Compact Signal Mockup on Actual 6-inch NYS Aerial"/>
+        <figcaption><strong>Option A Conceptual Mockup — Dutch-Style Protected 4-Leg Signal ($1.8M–$3.0M):</strong> Raised corner bike refuge islands, 100% red-light protected zebra crosswalks with LPIs, Opticom Fire/Bus preemption, and a ~2.2-acre reclaimed NE Gateway Park / CLT pad.</figcaption>
+      </figure>
+      <figure style="margin:0;">
+        <img src="assets/phase2_2x1_roundabout_mockup.png" alt="Architectural and Engineering Concept Mockup of the Exit 11 Gateway Roundabout with Waldron Slip Lane and Part-Time Metering"/>
+        <figcaption><strong>Option B Conceptual Mockup — Exit 11 Gateway Roundabout (~157 ft ICD):</strong> Illustrates the brick truck apron, Waldron right-turn slip with pedestrian refuge island, RRFB crosswalks, green bike ring, and ~1.7-acre Gateway Park (refined in the live SUMO model into a uniform 2-lane spiral ring).</figcaption>
+      </figure>
+    </div>
 
     <div class="callout">
       <strong>Transit Integration — Dedicated Bus-Stop Setback Lanes for Egress:</strong> All NY-59 transit stops along the corridor (Hudson Link, TOR, and Coach USA stops near Waldron Ave and Old World Food Market) will be constructed as <strong>far-side recessed bus pull-out bays</strong> with 10–12 ft off-line boarding pads, deceleration entry tapers, and <strong>dedicated acceleration/egress tapers</strong> (per AASHTO <em>Guide for Geometric Design of Transit Facilities</em> and NYSDOT HDM). Moving stopped buses completely out of live NY-59 travel lanes prevents downstream queue spillback into either Option A (Protected Signal) or Option B (Uniform 2-Lane Roundabout) while giving buses safe, unobstructed merge-out egress (paired with optional yield-to-bus / transit signal priority).
     </div>
 
-    <h3>Stage 2: Interactive Live Simulation Map &amp; Full-Corridor US-9W Extension (Exit 11 + Kilby + 59/9W + High/9W)</h3>
-    <p>To answer stakeholder questions on the <strong>Kilby Street I-287 EB on-ramp geometry</strong> and the steering committee’s secondary goal of extending roundabouts along US-9W (modeled on NYSDOT’s NY-9 roundabout corridor in Westchester), we ran an 8-scenario AM &amp; PM Eclipse SUMO 1.29 full-corridor simulation calibrated to official NYSDOT AADT counts (<strong>NY-59 E: 20,865</strong>; <strong>Main St: 9,972</strong>; <strong>US-9W N: 9,747</strong>; <strong>US-9W S: 6,079</strong>) and verified via an automated QA audit (continuous 2-lane loops with zero circulating yields across all 3 roundabouts, zero wrong-way/reversing vehicles, exact lane counts, calibrated 25–32 mph village speeds, and zero Upper Depew Ave cut-throughs).</p>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 12px;">
-      <a href="sim.html" target="_blank" style="background:#003A70;color:#fff;padding:8px 14px;border-radius:7px;font-size:13px;font-weight:700;text-decoration:none;">Open Full-Screen Interactive Map &nearr;</a>
-      <a href="sim.html?view=overview&amp;scen=hybrid_3rb" target="_blank" style="background:#15803d;color:#fff;padding:8px 12px;border-radius:7px;font-size:12.5px;font-weight:700;text-decoration:none;">Hybrid (Kilby On + WBwy Off) ★ &rarr;</a>
-      <a href="sim.html?period=pm&amp;scen=corridor_3rb" target="_blank" style="background:#d97706;color:#fff;padding:8px 12px;border-radius:7px;font-size:12.5px;font-weight:700;text-decoration:none;">PM Evening Peak (5:30 PM) &rarr;</a>
-      <a href="sim.html?view=wbwy&amp;scen=wbwy_3rb" target="_blank" style="background:#7c3aed;color:#fff;padding:8px 12px;border-radius:7px;font-size:12.5px;font-weight:700;text-decoration:none;">NYSTA West Broadway Ramps &rarr;</a>
-      <a href="sim.html?view=kilby&amp;scen=corridor_3rb" target="_blank" style="background:#0367A6;color:#fff;padding:8px 12px;border-radius:7px;font-size:12.5px;font-weight:600;text-decoration:none;">Kilby On-Ramp &rarr;</a>
-      <a href="sim.html?view=rt59_9w&amp;scen=corridor_3rb" target="_blank" style="background:#4B7D43;color:#fff;padding:8px 12px;border-radius:7px;font-size:12.5px;font-weight:600;text-decoration:none;">RT 59 &amp; US-9W &rarr;</a>
-      <a href="sim.html?view=downtown&amp;scen=corridor_3rb" target="_blank" style="background:#264653;color:#fff;padding:8px 12px;border-radius:7px;font-size:12.5px;font-weight:600;text-decoration:none;">Downtown Main St &rarr;</a>
-    </div>
-    <div style="border:2px solid #003A70;border-radius:10px;overflow:hidden;background:#0b131e;margin-bottom:16px;">
-      <iframe src="sim.html?embed=1" title="Interactive Nyack Route 59 and US-9W SUMO Traffic Simulation" style="width:100%;height:560px;border:0;display:block;" loading="lazy"></iframe>
-    </div>
-    <figure>
-      <img src="assets/kilby_and_9w_corridor_detail.png" alt="Zoomed satellite views of Kilby St Thruway On-Ramp and US-9W Roundabout Corridor"/>
-      <figcaption><strong>Kilby On-Ramp &amp; US-9W Roundabout Corridor (AM &amp; PM Peaks, Heavy Thruway 11% Trucks + Calibrated Village Speeds 25–32 mph):</strong> Left: 620–625 veh/hr AM / 442–443 veh/hr PM peeling off NY-59 EB (~210 ft NAVD88) along the Kilby St ROW into a ~450–500 ft parallel I-287 EB acceleration lane (~194.5 ft toward US-9W; 35.4–37.4 mph avg merge speed; 0 residential takes). Right: Compact uniform 2-lane spiral roundabouts at NY-59 &amp; US-9W (~125 ft ICD, shifted ~13 ft NW to clear the new SE mixed-use building) and High Ave &amp; US-9W (~105 ft ICD, shifted ~10 ft SW to clear historic corner homes; zero circulating ring yields, exact OSM road curvature preserved into downtown Main St &amp; High Ave, and zero residential street cut-throughs on Upper Depew Ave).</figcaption>
-    </figure>
-    <div class="table-wrap">
-    <table class="compact-table">
-      <thead><tr><th>Full-Corridor Scenario (AM 8:30 / PM 5:30)</th><th>AM Wait</th><th>PM Wait</th><th>Peak Q (AM/PM)</th><th>Kilby Ramp (AM/PM)</th><th>Served (AM/PM)</th><th>CO₂ kg/hr (AM/PM)</th></tr></thead>
-      <tbody>
-        <tr><td><strong>Baseline (3 Signals + Mtnview)</strong></td><td><span class="badge bg-f">827.2s</span></td><td><span class="badge bg-f">639.6s</span></td><td>230 / 222</td><td>—</td><td>2,187 / 2,894</td><td>3,154 / 3,422</td></tr>
-        <tr><td><strong>Option A (Dutch Sig + 9W Sigs)</strong></td><td><span class="badge bg-b">105.0s</span></td><td><span class="badge bg-b">306.4s</span></td><td>102 / 280</td><td>621 / 417</td><td>3,601 / 3,811</td><td>2,171 / 3,239</td></tr>
-        <tr><td><strong>Option B (Exit 11 RB + 9W Sigs)</strong></td><td><span class="badge bg-b">238.6s</span></td><td><span class="badge bg-b">310.8s</span></td><td>114 / 128</td><td>625 / 443</td><td>3,210 / 3,589</td><td>2,435 / 2,802</td></tr>
-        <tr><td><strong>Full 3-Roundabout Corridor ★</strong></td><td><span class="badge bg-a">48.2s (−94%)</span></td><td><span class="badge bg-a">78.4s (−88%)</span></td><td><strong>175 / 34</strong></td><td><strong>620 / 442 @ 35–37 mph</strong></td><td><strong>3,654 / 4,340</strong></td><td><strong>1,745 / 2,093 (−39–45%)</strong></td></tr>
-      </tbody>
-    </table>
-    </div>
-
-    <h3>Stage 3: Alternative Tested — NYSTA West Broadway Ramps Plan (No Kilby Ramp)</h3>
-    <p>To evaluate an alternative NYSTA interchange concept that eliminates the &ldquo;5th leg&rdquo; at Mountainview Avenue by placing <strong>both the I-87 SB off-ramp and I-287 EB on-ramp opposite West Broadway (node <code>261804244</code>)</strong>—with <strong>2 dedicated NY-59 EB left-turn lanes</strong>, <strong>2 receiving lanes</strong> on the new on-ramp tapering into a 4th add-lane on I-287 EB, a dedicated NY-59 WB right-turn lane, and a clean <strong>4-leg</strong> intersection at Waldron/Old Mountainview—we ran all 3 corridor designs across both AM and PM peaks on identical demand (<code>14,505 / 16,383 vph</code>, zero circulating yields, zero Upper Depew cut-throughs):</p>
-    <div class="table-wrap">
-    <table class="compact-table">
-      <thead><tr><th>West Broadway Ramps Scenario (AM / PM)</th><th>AM Wait</th><th>PM Wait</th><th>Peak Q (AM/PM)</th><th>WBwy On-Ramp</th><th>I-87 Off / On</th><th>CO₂ kg/hr (AM/PM)</th></tr></thead>
-      <tbody>
-        <tr><td><strong>Option A</strong> (WBwy + 4-Leg Dutch Sig + 9W Sigs)</td><td><span class="badge bg-b">186.6s</span></td><td><span class="badge bg-b">291.8s</span></td><td>143 / 260</td><td>468 / 424</td><td>Off: 66.5s / 111.4s</td><td>2,538 / 3,750</td></tr>
-        <tr><td><strong>Option B</strong> (WBwy + 4-Leg Waldron RB + 9W Sigs)</td><td><span class="badge bg-f">352.2s</span></td><td><span class="badge bg-b">306.8s</span></td><td>165 / 153</td><td>468 / 436</td><td>Off: 70.1s / 63.5s</td><td>2,969 / 3,159</td></tr>
-        <tr><td><strong>Full 3-Roundabout Corridor</strong> (WBwy Ramps)</td><td><span class="badge bg-w">146.6s</span><span class="sub-stat">vs 48.2s Kilby</span></td><td><span class="badge bg-w">185.4s</span><span class="sub-stat">vs 78.4s Kilby</span></td><td>201 / 158<span class="sub-stat">vs 175 / 34</span></td><td>469 / 403<span class="sub-stat">@ 34–36 mph</span></td><td><strong>Off: 57.0s / 41.7s</strong><span class="sub-stat">On: 653.5s / 146.4s</span></td><td>2,378 / 3,384<span class="sub-stat">+36% / +62%</span></td></tr>
-      </tbody>
-    </table>
-    </div>
-    <div class="callout gold">
-      <strong>Engineering Synthesis (Kilby vs. West Broadway) &amp; Roundabout Metering A/B Audit:</strong>
-      (1) <strong>Why Kilby outperforms West Broadway overall (3.0× faster AM, 2.4× faster PM, −36–62% CO₂):</strong> Relocating the on-ramp to West Broadway keeps a 500 vph AM eastbound left turn across NY-59 WB, requiring a 4-phase interchange signal that limits on-ramp throughput to 469/hr (<strong>653.5s</strong> delay vs. <strong>36.2s</strong> on Kilby) and cuts PM NY-59 WB green time to ~30% (spiking NY-59&harr;9W PM wait from <strong>34.3s &rarr; 305.1s</strong> and spilling back into Waldron).
-      (2) <strong>Where West Broadway shines:</strong> Moving the I-87 SB off-ramp out of Mountainview eliminates the 5th leg and cuts PM off-ramp delay by <strong>94% (694.3s &rarr; 41.7s)</strong>.
-      (3) <strong>Roundabout Metering Sensitivity Test:</strong> Both US-9W roundabouts (59/9W and High/9W) are <strong>100% signal-free</strong>. Testing removal of the two dark-off-peak FHWA metering heads at Exit 11 degrades Kilby 3-RB AM delay from <strong>48.2s &rarr; 89.3s</strong> (Waldron NB 50.2s &rarr; 345.0s, off-ramp 69.5s &rarr; 551.5s) and PM delay <strong>3.5× (78.4s &rarr; 275.5s, peak Q 34 &rarr; 180)</strong>, confirming peak-only metering at Exit 11 delivers massive network relief.
-    </div>
-
-    <h3>Stage 4: Best-of-Both-Worlds Hybrid — Kilby ON-Ramp + West Broadway OFF-Ramp (<code>--seed 42</code> Exact Parity)</h3>
-    <p>Pairing the <strong>Kilby Street right-diverge I-287 EB ON-ramp</strong> (zero eastbound left turns across NY-59; West Broadway becomes a simple high-capacity 55%-green arterial signal instead of a 4-phase dual-left interchange) with the <strong>West Broadway I-87 SB OFF-ramp</strong> (eliminating the &ldquo;5th leg&rdquo; at Mountainview/Waldron) was tested across all 3 designs using the <strong>exact same <code>--seed 42</code> vehicle stream</strong> (verified 100% identical <code>(id, depart, type)</code> across all 16,922 AM and 19,113 PM vehicles):</p>
-    <div class="table-wrap">
-    <table class="compact-table">
-      <thead><tr><th>Hybrid Scenario (Kilby On + WBwy Off)</th><th>AM Wait</th><th>PM Wait</th><th>Peak Q (AM/PM)</th><th>Kilby Ramp</th><th>I-87 Off / Waldron</th><th>Served (AM/PM)</th><th>CO₂ kg/hr</th></tr></thead>
-      <tbody>
-        <tr><td><strong>Hybrid Option A</strong> (4-Leg Dutch Sig + 9W Sigs)</td><td><span class="badge bg-b">118.2s</span></td><td><span class="badge bg-b">216.1s</span></td><td>116 / 157</td><td>617 / 442</td><td>Off: 96s/125s · W: 39s/84s</td><td>3,560 / 4,138</td><td>2,325 / 2,891</td></tr>
-        <tr><td><strong>Hybrid Option B</strong> (4-Leg RB Signal-Free + 9W Sigs)</td><td><span class="badge bg-b">243.4s</span></td><td><span class="badge bg-b">311.7s</span></td><td>126 / 152</td><td>617 / 439</td><td>Off: 71s/66s · W: 46s/49s</td><td>3,212 / 3,590</td><td>2,677 / 3,011</td></tr>
-        <tr><td><strong>Hybrid 3-RB</strong> (<strong>100% Signal-Free Roundabouts</strong>)</td><td><span class="badge bg-a">43.3s (−95%)</span></td><td><span class="badge bg-b">136.2s (−79%)</span></td><td>159 / 200</td><td>616 / 416</td><td><strong>Off: 51s/60s</strong> · W: 33s/47s</td><td>3,713 / 4,174</td><td>2,000 / 2,512</td></tr>
-        <tr><td><strong>Hybrid 3-RB ★</strong> (+ Single EB Peak Meter at Waldron)</td><td><span class="badge bg-a">33.6s (−96%)</span></td><td><span class="badge bg-a">86.2s (−87%)</span></td><td><strong>27 / 74</strong></td><td><strong>618 / 417 @ 36–37 mph</strong></td><td><strong>Off: 52s/47s · W: 25s/24s</strong></td><td><strong>3,717 / 4,395</strong></td><td><strong>1,839 / 2,317</strong></td></tr>
-      </tbody>
-    </table>
-    </div>
-    <div class="callout green">
-      <strong>Hybrid Breakthrough:</strong> With <strong>zero signals on all 3 roundabouts</strong>, Hybrid 3-RB already achieves <strong>43.3s AM (−95%)</strong> and <strong>59.5s PM off-ramp</strong> (down from 694.3s in Kilby). Adding just one dark-off-peak EB metering head at Waldron slashes AM peak queue by <strong>83% (159 &rarr; 27 cars)</strong>, cuts AM delay to <strong>33.6s (−96%, lowest of any tested plan)</strong>, cuts PM delay from <strong>136.2s &rarr; 86.2s (−87%)</strong>, keeps I-87 off-ramp wait at <strong>47–52s</strong> in both peaks, and delivers the highest throughput of all tested plans (<strong>3,717 AM / 4,395 PM local vehicles/hr</strong>).
-    </div>
+    <details style="margin-top:18px;border:1px solid var(--border);border-radius:10px;padding:12px 16px;background:#fafbfd;">
+      <summary style="cursor:pointer;font-weight:700;color:var(--nyack-navy);font-size:15px;">Appendix: Stage 1 Isolated Exit 11 Design Screening History (8 AM-Peak Configurations &amp; Legacy Charts)</summary>
+      <p style="font-size:13.5px;color:#525d68;margin-top:10px;">Before expanding to the full Exit 11 &harr; US-9W corridor (Sections 1A–1C above), we systematically screened 8 Exit 11 intersection designs on an isolated AM peak network to establish why single-lane rings fail, why unassisted roundabouts starve Waldron Avenue, and why Option A (Dutch Signal) and Option B (Uniform 2-Lane Roundabout) advanced as the two preferred gateway forms.</p>
+      <div class="table-wrap">
+      <table class="compact-table">
+        <thead>
+          <tr>
+            <th>Stage 1 Isolated Configuration (AM Peak)</th>
+            <th>Intersection Delay</th>
+            <th>EB → I-287</th>
+            <th>I-87 Off-Ramp</th>
+            <th>Waldron NB (R / L-T)</th>
+            <th>Peak Q</th>
+            <th>Thruput</th>
+            <th>CO₂ (kg/hr)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Baseline</strong><span class="sub-stat">Actuated signal + Mtnview ramp</span></td>
+            <td><strong>184.6s</strong></td>
+            <td><strong>403.2s</strong></td>
+            <td>176.4s<span class="sub-stat">449 served</span></td>
+            <td>516.5s avg<span class="sub-stat">92 served</span></td>
+            <td>149</td>
+            <td>2,303</td>
+            <td>2084</td>
+          </tr>
+          <tr>
+            <td><strong>Single-Lane Roundabout</strong><span class="sub-stat">5-leg, 120 ft ICD</span></td>
+            <td><span class="badge bg-f">98.8s</span></td>
+            <td>93.3s</td>
+            <td><span class="badge bg-f">1678s</span><span class="sub-stat">51 served!</span></td>
+            <td>337.7s avg<span class="sub-stat">142 served</span></td>
+            <td>59</td>
+            <td>2,303</td>
+            <td>1512</td>
+          </tr>
+          <tr>
+            <td><strong>Phase 1: Kilby + Signal</strong><span class="sub-stat">Re-timed actuated signal</span></td>
+            <td><span class="badge bg-b">135.1s</span></td>
+            <td>175.5s</td>
+            <td>150.0s<span class="sub-stat">497 served</span></td>
+            <td>459.2s avg<span class="sub-stat">108 served</span></td>
+            <td>127</td>
+            <td>2,730</td>
+            <td>1977</td>
+          </tr>
+          <tr>
+            <td><strong>5-Leg 2×1 Hybrid RB</strong><span class="sub-stat">Unmodified off-ramp</span></td>
+            <td><span class="badge bg-w">108.6s</span></td>
+            <td>138.2s</td>
+            <td><span class="badge bg-w">337.1s</span><span class="sub-stat">295 served</span></td>
+            <td>92.4s side avg</td>
+            <td>64</td>
+            <td>2,743</td>
+            <td>1712</td>
+          </tr>
+          <tr>
+            <td><strong>Scenario E: 4-Leg + Bypass</strong><span class="sub-stat">2×1 RB + off-ramp Y-split</span></td>
+            <td><span class="badge bg-b">38.6s</span><span class="sub-stat">-79%</span></td>
+            <td>63.8s</td>
+            <td><span class="badge bg-a">15.8s</span><span class="sub-stat">517 served</span></td>
+            <td><span class="badge bg-f">526s / 554s</span><span class="sub-stat">80 served</span></td>
+            <td>19</td>
+            <td>3,079</td>
+            <td>1313</td>
+          </tr>
+          <tr>
+            <td><strong>Fix F1: + Waldron Slip Only</strong><span class="sub-stat">Right-turn bypass, no meter</span></td>
+            <td><span class="badge bg-b">40.9s</span></td>
+            <td>51.9s</td>
+            <td><span class="badge bg-a">17.7s</span><span class="sub-stat">517 served</span></td>
+            <td>22.2s / <span class="badge bg-f">915s</span><span class="sub-stat">182 served</span></td>
+            <td>30</td>
+            <td>3,153</td>
+            <td>1386</td>
+          </tr>
+          <tr>
+            <td><strong>Option A: Dutch Signal</strong><span class="sub-stat">Protected 4-leg, 78s 2-phase</span></td>
+            <td><span class="badge bg-b">92.4s</span><span class="sub-stat">-50%</span></td>
+            <td>154.8s</td>
+            <td>164.4s<span class="sub-stat">491 served</span></td>
+            <td><span class="badge bg-a">13.5s / 32.4s</span><span class="sub-stat">100% served</span></td>
+            <td>72</td>
+            <td>2,989<span class="sub-stat">+30%</span></td>
+            <td>1725<span class="sub-stat">-17%</span></td>
+          </tr>
+          <tr>
+            <td><strong>Option B ★: Fix F2 RB</strong><span class="sub-stat">4-leg 2×1 + slip + metering</span></td>
+            <td><span class="badge bg-a">33.7s</span><span class="sub-stat">-82%</span></td>
+            <td><strong>59.8s</strong><span class="sub-stat">-85%</span></td>
+            <td><span class="badge bg-a">18.4s</span><span class="sub-stat">517 served</span></td>
+            <td><span class="badge bg-a">22.1s / 61.5s</span><span class="sub-stat">100% served</span></td>
+            <td><strong>20</strong><span class="sub-stat">−87%</span></td>
+            <td><strong>3,053</strong><span class="sub-stat">+33%</span></td>
+            <td><strong>1218</strong><span class="sub-stat">-42%</span></td>
+          </tr>
+        </tbody>
+      </table>
+      </div>
+      <figure>
+        <img src="assets/sumo_aerial_snapshots.png" alt="Geo-Registered Eclipse SUMO Live Vehicle Snapshots on 6-inch Aerial Photo"/>
+        <figcaption><strong>Stage 1 Isolated Interchange Snapshots (t = 40 min) on Actual 6&quot; Aerial Imagery:</strong> Early isolated Exit 11 screening snapshots (red = stopped &lt;5 mph, amber = congested 5–18 mph, green = free-flow &gt;18 mph).</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/sumo_metrics_dashboard.png" alt="4-Panel Eclipse SUMO Quantitative Results Dashboard"/>
+        <figcaption><strong>Stage 1 Exit 11 Quantitative Screening Dashboard:</strong> Early 8-configuration screening dashboard motivating Fix F2 and Option A before full-corridor AM &amp; PM expansion in Sections 1A–1C above.</figcaption>
+      </figure>
+    </details>
   </section>
 
   <!-- SECTION 3: HOUSING & CLT -->
@@ -594,7 +596,7 @@
 
     <figure>
       <img src="assets/siteplan_3_noise_barrier_real_aerial.png" alt="Acoustic Barrier Alignment and Noise Reduction Shadow on Actual 6-inch NYS Aerial Photo"/>
-      <figcaption><strong>Real-Imagery Site Plan 3 — 3,591 LF Cut-Crest Acoustic Barrier &amp; Noise Reduction Contours (NYS 6&quot; Orthoimagery):</strong> Continuous 18 ft absorptive barrier aligned along the real I-287 southwest embankment crest past Upper Depew Ave, the South Highland Ave bridge, and Nyack Middle School—delivering −10 to −14.5 dBA insertion loss (&gt;50% reduction in perceived loudness) across the entire residential hillside.</figcaption>
+      <figcaption><strong>Real-Imagery Site Plan 3 — 3,591 LF Cut-Crest Acoustic Barrier &amp; Noise Reduction Contours (NYS 6&quot; Orthoimagery):</strong> Continuous 18 ft absorptive barrier following the north wooded ridge of <strong>Upper Depew Avenue</strong> cleanly behind the Route 59 commercial strip (zero buildings impacted), then running along the I-287 cut crest past South Highland Avenue and Nyack Middle School—delivering −10 to −14.5 dBA insertion loss (&gt;50% reduction in perceived loudness) across the entire residential hillside.</figcaption>
     </figure>
 
     <div class="callout crimson">
@@ -627,13 +629,13 @@
         </tr>
         <tr>
           <td><strong>Phase 1 (Years 1–3)</strong><br/>Interchange &amp; Type I Wall</td>
-          <td>Submit NYSTA/NYSDOT Interchange Modification Report (IMR) bundling Mountainview ramp removal + Kilby right-diverge ramp + <strong>Type I</strong> cut-crest sound barrier; re-time Waldron/NY-59 actuated signal.</td>
+          <td>Submit NYSTA/NYSDOT Interchange Modification Report (IMR) bundling Mountainview ramp removal + Kilby right-diverge ON-ramp + <strong>optional West Broadway I-87 SB OFF-ramp (Hybrid)</strong> + <strong>Type I</strong> cut-crest sound barrier; re-time Waldron/NY-59 actuated signal.</td>
           <td>NYSTA, NYSDOT, Rockland County</td>
           <td>USDOT Reconnecting Communities Pilot, NYSTA Capital, STBG/CMAQ</td>
         </tr>
         <tr>
           <td><strong>Phase 2 (Years 2–5)</strong><br/>Gateway Roundabout &amp; CLT</td>
-          <td>Construct Uniform 2-Lane Gateway Roundabout (with 390-ft WB off-ramp add-lane, separate 1-lane Old Mountainview leg, Waldron slip, symmetric EB/WB peak metering, recessed bus-stop setback lanes, and RRFB crosswalks) on reclaimed ramp ROW; launch Phase 1 CLT Cottage Courts &amp; mixed-use social housing via VONHA/CLT partnership on catalytic parcels.</td>
+          <td>Construct Uniform 2-Lane Gateway Roundabout (clean 4-leg circle under Hybrid, or 5-leg with 390-ft WB off-ramp add-lane under Kilby + Exit 11; separate 1-lane Old Mountainview leg, Waldron slip, peak-only metering, recessed bus-stop setback lanes, and RRFB crosswalks) on reclaimed ramp ROW—with optional extension to US-9W roundabouts; launch Phase 1 CLT Cottage Courts &amp; mixed-use social housing via VONHA/CLT partnership on catalytic parcels.</td>
           <td>Village of Nyack, VONHA, Rockland/Nyack CLT, NYSDOT</td>
           <td>NYS HCR CLT Support &amp; LIHTC, Pro-Housing Capital, NY Forward</td>
         </tr>
