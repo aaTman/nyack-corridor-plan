@@ -6,6 +6,18 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) an
 
 ---
 
+## [1.3.1] - 2026-12-21
+
+### Added
+- **Prominent Top-Right Header Action Buttons** across `web/index.html` (`build_simple_brief.py`), `web/advanced.html`, and `web/sim.html`:
+  - **`Official Uptown Gateway Plan ↗`** gold CTA button linking directly to Nyack’s official ArcGIS Hub (`https://nyackuptowngateway-pea-dpc.hub.arcgis.com/`) plus inline lead-paragraph links and a `README.md` link.
+  - **`GitHub Repo & SUMO Model ↗`** high-contrast white button with GitHub Octocat icon linking directly to `https://github.com/aaTman/nyack-corridor-plan`.
+
+### Changed
+- **Incremental Smooth Scroll Zoom (`web/sim.html`)**: Tuned Leaflet map zoom to fractional `0.25` steps (`zoomSnap: 0.25`, `zoomDelta: 0.25`, `wheelPxPerZoomLevel: 260`, `wheelDebounceTime: 40`) so a single mousewheel click zooms gently instead of jumping a full 2× integer level.
+
+---
+
 ## [1.3.0] - 2026-12-21
 
 ### Changed
@@ -126,6 +138,7 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) an
   - **Real 6-inch NYS Aerial Site Visualizations** for the Exit 11 ramp relocation to Kilby Street, Dutch-style Option A protected signal vs. Option B roundabout, walkable **Community Land Trust (CLT) Cottage Courts** (~22.3 gross acres, 130–185 units), and the **3,591 LF Upper Depew / I-287 cut-crest acoustic sound barrier** (`−10 to −14.5 dBA`, unlocked via FHWA 23 CFR Part 772 Type I bundling).
   - **Verified Corridor Safety Analysis** from NHTSA FARS (2010–2024) and NYS DMV Open Data (`e8ky-4vqe`, 2021–2024), plus **dedicated far-side recessed bus-stop setback lanes for egress**.
 
+[1.3.1]: https://github.com/aaTman/nyack-corridor-plan/compare/v1.3.0...v1.3.1
 [1.3.0]: https://github.com/aaTman/nyack-corridor-plan/compare/v1.2.1...v1.3.0
 [1.2.1]: https://github.com/aaTman/nyack-corridor-plan/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/aaTman/nyack-corridor-plan/compare/v1.1.0...v1.2.0
